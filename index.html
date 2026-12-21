@@ -1514,6 +1514,7 @@ html body .wrap.infight main>.fight.pnl>.hbar>.hend{background:#2F5E9E!important
 html body .wrap.infight main>.fight.pnl>.hbar>.hend.htreat{background:#F2B705!important;color:#2A2000!important}
 html body .wrap.infight main>.fight.pnl>.hbar>.hdisc{background:#B8431F!important}
 html body .wrap.infight main>.fight.pnl>.hbar>button:disabled{opacity:.4!important}
+.tile,.lgc,.mc,.gift{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}.lgcards>.lgc{touch-action:pan-y;cursor:grab}.shopv .tile.own{cursor:grab}
 </style>
 
 <div class="wrap">
@@ -4739,6 +4740,25 @@ const sdUp=e=>{if(!sdrag)return;const d=sdrag;sdrag=null;if(d.sit)clearTimeout(d
   const hit=e.type==='pointerup'&&far&&d.I.ok&&inBox(d.I.zone==='box'?'.dropbox':'.myleg',e.clientX,e.clientY);sdEnd();
   if(hit){sdDo(d.pop);}else if(e.type==='pointerup'&&!d.I.ok&&inBox(d.I.zone==='box'?'.dropbox':'.myleg',e.clientX,e.clientY))ui.msg=d.I.why;render();};
 document.addEventListener('pointerup',sdUp);document.addEventListener('pointercancel',sdUp);
+/* Legendary cats change places by dragging before and during a match too, as in the shop (owner on a Mac: "still can't drag legends", 21 December 2026). */
+let ldrag=null;
+const lgTiles=()=>[...document.querySelectorAll('.lgcards>.lgc[data-zi^="leg:"]')].filter(t=>!t.classList.contains('sghost'));
+const lgAt=(x,y,id)=>{const all=lgTiles().map(t=>({t,r:t.getBoundingClientRect()})).sort((a,b)=>a.r.left-b.r.left);if(all.length<2)return null;const f=all[0],l=all[all.length-1];if(y<f.r.top-30||y>f.r.bottom+30)return null;
+  for(const o of all)if(o.t.dataset.zi!=='leg:'+id&&x>=o.r.left-3&&x<=o.r.right+3)return o.t;const e=x>l.r.right?l:x<f.r.left?f:null;return e&&e.t.dataset.zi!=='leg:'+id?e.t:null;};
+const ldEnd=()=>{document.querySelectorAll('.sghost').forEach(g=>g.remove());document.querySelectorAll('.lifted2,.sdto').forEach(x=>x.classList.remove('lifted2','sdto'));};
+document.addEventListener('pointerdown',e=>{ldrag=null;if(e.button>0||!RUN||!ui.inrun||ui.tab!=='play'||RUN.phase!=='fight'||ui.ovl||ui.busy||(RUN.legs||[]).length<2)return;
+  const el=e.target.closest('.lgcards>.lgc[data-zi^="leg:"]');if(!el||!(RUN.legs||[]).includes(el.dataset.zi.slice(4)))return;ldrag={x:e.clientX,y:e.clientY,el,id:el.dataset.zi.slice(4),ghost:null};});
+document.addEventListener('pointermove',e=>{if(!ldrag)return;
+  if(!ldrag.ghost){const m=Math.hypot(e.clientX-ldrag.x,e.clientY-ldrag.y);if(m<10)return;if(lp&&lp.fired){if(m<24)return;closeZoom();}if(lp){clearTimeout(lp.t);}
+    const el=ldrag.el=lgTiles().find(t=>t.dataset.zi==='leg:'+ldrag.id)||ldrag.el,g=el.cloneNode(true);ldrag.w=el.offsetWidth;ldrag.h=el.offsetHeight;g.style.cssText+=`;width:${ldrag.w}px;height:${ldrag.h}px`;g.classList.add('sghost','lgghost');g.removeAttribute('data-zi');document.body.appendChild(g);ldrag.ghost=g;el.classList.add('lifted2');}
+  ldrag.ghost.style.transform=`translate(${e.clientX-ldrag.w/2}px,${e.clientY-ldrag.h*.6}px) rotate(-3deg)`;
+  const t=lgAt(e.clientX,e.clientY,ldrag.id);document.querySelectorAll('.sdto').forEach(x=>{if(x!==t)x.classList.remove('sdto');});if(t)t.classList.add('sdto');e.preventDefault();},{passive:false});
+const ldUp=e=>{if(!ldrag)return;const d=ldrag;ldrag=null;if(!d.ghost)return;noClick=Date.now();const t=e.type==='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>=40?lgAt(e.clientX,e.clientY,d.id):null;ldEnd();
+  if(t){const on=new Set(LEGS);if(placeLeg(RUN,d.id,t.dataset.zi.slice(4))){LEGS=RUN.legs.filter(k=>on.has(k));keep();}}render();};
+document.addEventListener('pointerup',ldUp);document.addEventListener('pointercancel',ldUp);
+/* A real mouse can start the browser's own drag or a text selection on a tile, which stops ours (seen as "cannot drag" on a Mac). */
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>{if(sdrag||ldrag||(e.target.closest&&e.target.closest('.tile,.lgc,.mc,.gift')))e.preventDefault();});
 document.addEventListener('contextmenu',e=>{const sd=e.target.closest('[data-sdk]');if(sd&&ui.pick){e.preventDefault();ui.sdk=sd.dataset.sdk;noClick=Date.now();render();return;}const el=e.target.closest(HOLDSEL);if(!el)return;e.preventDefault();if(lp)clearTimeout(lp.t);lp=null;holdDo(el);});
 // Double-click (Mac) or double-tap (phone) a card to open it large, the same as a long press or a right-click.
 let tap2={k:'',t:0};
