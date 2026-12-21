@@ -1474,6 +1474,11 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 @media (orientation:landscape) and (max-height:520px){.infight main>.fight.pnl>.frow.you{padding-inline:calc(var(--dkw,53px) - 22px + var(--s)*.2)!important}}
 
 button.reroll{background:#6FAE7F!important;color:#10241A!important}button.reroll .ti{color:#10241A!important}
+
+html body .wrap.infight main>.fight.pnl>.hbar{gap:5px}
+html body .wrap.infight main>.fight.pnl>.hbar>button{flex:0 0 auto!important;height:18px!important;min-height:0!important;width:70px!important;min-width:0!important;font-size:.66rem!important;padding:0 6px!important;text-transform:lowercase;line-height:1!important;white-space:nowrap}
+html body .wrap.infight main>.fight.pnl>.hbar>button small{font-size:.5rem!important;margin-left:3px;display:inline!important}
+html body .wrap.infight main>.fight.pnl>.hbar>.hsort1{width:44px!important;border-radius:7px;border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:800;cursor:pointer}
 </style>
 
 <div class="wrap">
@@ -4040,7 +4045,7 @@ function howView(){
      <li>Drag a cat from your hand onto a free place on your side of the table. Drag a trick onto the cat it is for, or onto your side of the table if it is for no cat in particular. A second copy of a cat can be stacked on the first: every number goes up by 1.</li>
      <li><b>A cat can act on the turn it arrives.</b> Each ready cat does one thing a turn: tap it, then <b>Scheme</b>, or tap a guard cat to challenge it. Tap several of your cats first to scheme with all of them at once.</li>
      <li><b>Discard:</b> ${SWAPS} times a match, tap up to ${DISCN} cards in your hand and press Discard to put them away and draw as many new ones. A discard always brings your hand back to at least ${DISCFILL} cards.</li><li><b>Several cards at once:</b> tap two or more cards in your hand, then <b>Play</b> or <b>Discard</b> them together. Tap a card again to leave it out.</li>
-     <li><b>Scheme with all</b>, beside End turn, schemes with every cat that can, in the best order (adding first, multiplying last).</li><li>Every bonus is listed in the strip above the score bar as it scores.</li><li>Press <b>End turn</b> (or the Enter key) to bank the turn’s score.</li></ol></section>
+     <li><b>scheme</b>, under your hand, schemes with every cat that can, in the best order (adding first, multiplying last).</li><li>Every bonus is listed in the strip above the score bar as it scores.</li><li>Press <b>next</b> (or the Enter key) to bank the turn’s score.</li></ol></section>
    <section><h2>Guard cats</h2><ul class="b">
      <li>From round 2 on, and against every boss, there are <b>guard cats</b> on the far side of the table. <b>Each guard still on guard when your turn is scored keeps a quarter of that turn’s score as a toll</b> (three quarters at most). The toll is bigger on higher levels: 33% a guard from Mouser (85% at most), 40% from Shadow (90% at most). Beat a guard in a challenge and its toll is gone.</li><li>Guards get tougher as the run goes on: more of them, bigger cats, and stacks of 2 and then 3 (every number and its Nerve go up by 1 for each card in the stack). Later matches have <b>waves</b>: once no guard is left on guard, more arrive at the start of your next turn.</li>
      <li>Challenge a guard with one of your cats. Your cat uses its Specialty (the badge); the guard defends with its number in the same trait. The loser loses Nerve equal to the gap; at 0 it goes for a nap. A tie costs both 1 Nerve.</li>
@@ -4320,7 +4325,7 @@ function fightView(){
   const hlive=F.state==='play'&&!ui.busy,hpd=hb?[schAll,hb.split('</button>').filter(Boolean).map(x=>x+'</button>')[1]]:[sch||schAll,`<button class="ghost" disabled>Discard${hlive?`<small>${F.swaps|0} left</small>`:''}</button>`];
   /* Nothing left to do (no card in hand can be paid for, no cat can scheme) and no hand card picked: the right box is End turn in place of Discard (owner, 20 December 2026). */
   const hdone=hlive&&!hb&&!me.table.some(c=>canScheme(G,'you',c))&&!me.hand.some(h=>costOf(G,'you',h)<=me.energy&&!blocked(F,h,false));
-  const hbar=`<div class="hbar">${hpd[0].replace('class="','class="hplay ')}<span class="hsort" role="group" aria-label="Keep your hand in order"><small>Sort hand</small><span><button class="${SV.hsort==='cost'?'on':''}" data-act="hsort" data-v="cost">Cost</button><button class="${SV.hsort==='fam'?'on':''}" data-act="hsort" data-v="fam">Family</button></span></span>${F.state==='won'?`<button class="hend go htreat" data-act="reward" aria-label="Collect your treats">${TI}</button>`:hb?hpd[1].replace('class="','class="hdisc '):`<button class="hend${hdone?' go':''}" data-act="end" ${F.state==='play'&&!ui.busy?'':'disabled'}>${F.turn>=F.turns?'End last turn':'End turn'}</button>`}</div>`;
+  const hbar=`<div class="hbar">${hpd[0].replace('class="','class="hplay ').replace(/>Scheme[^<]*</,'>scheme<')}<button class="hsort1${SV.hsort?' on':''}" data-act="hsort" data-v="${SV.hsort==='cost'?'fam':'cost'}" aria-label="Sort your hand by ${SV.hsort==='cost'?'family':'cost'}">sort</button>${F.state==='won'?`<button class="hend go htreat" data-act="reward" aria-label="Collect your treats">${TI}</button>`:hb?hpd[1].replace('class="','class="hdisc '):`<button class="hend${hdone?' go':''}" data-act="end" ${F.state==='play'&&!ui.busy?'':'disabled'}>next</button>`}</div>`;
   /* The left box under the hand is Play while a hand card is picked; otherwise it is Scheme (the picked cats) or Scheme all (owner, 20 December 2026). The panel keeps End turn. */
   const pacts=endm||ctx||'';
   return `<div class="fight pnl">${panelHTML({bd,kind:bd.boss?'boss':'',label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+bd.hn,name:rule?(F.bd.shapes&&!F.bd.loop?'Bakeneko as '+rule.b.replace(/^The /,'the '):rule.b):bd.name,rule:rule?`<button class="prule${ui.pinfo&&ui.pinfo.t==='rule'?' on':''}" data-act="rule">${rule.n}</button>`:'',score:sbar,acts:pacts,en:[me.energy,emax],turns:Math.max(0,F.turns-F.turn+1),disc:F.swaps|0,napped:F.lost|0})}${head}
@@ -4837,7 +4842,7 @@ document.addEventListener('click',e=>{
     case 'deck':ui.ovl='deck';break;
     case 'log':ui.ovl='log';break;case 'opts':ui.ovl='opts';break;case 'cpx':ui.pinfo=null;ui.toytip=null;break;
     case 'rollok':ui.roll=null;ui.note=null;break;
-    case 'hsort':SV.hsort=SV.hsort===ds.v?null:ds.v;ui.sel=null;save();break;
+    case 'hsort':SV.hsort=ds.v;ui.sel=null;save();break;
     case 'pats':ui.ovl='pats';break;
     case 'close':ui.ovl=null;break;
     case 'quit':if(ui.quit){RUN.over=true;RUN.phase='over';ui.quit=false;keep();}else ui.quit=true;break;
