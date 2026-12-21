@@ -4337,7 +4337,7 @@ function summaryView(){const w=RUN.won1,dots=n=>n>6?pks(n):`<span class="pkds" a
   const raw=WINPICKS+(w.left||0)+(w.big?1:0),cap=Math.min(MAXPICKS,raw),capcut=raw-cap,lvcut=Math.max(0,cap-w.base),total=w.now!=null?w.now:RUN.picks;
   const line=(a,b,n,cls)=>`<div class="sl${cls?' '+cls:''}"><span><b>${a}</b>${b?` <small>${b}</small>`:''}</span>${n==null?'':typeof n==='string'?`<span class="tn">${n}</span>`:dots(n)}</div>`;
   const bd=BOARDS[RUN.board]||BOARDS[BOARDS.length-1];
-  return `<div class="card-b intro i2 sumx${(RUN.legs||[]).length?'':' nl'}"><div class="iside">${runPanel({bd,label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+(bd.house<ROUNDS?bd.hn:roundLabel(bd)),rule:()=>'',paws:pawsHTML(),acts:''})}</div>
+  return `<div class="card-b intro i2 sumx${(RUN.legs||[]).length?'':' nl'}"><div class="iside">${(()=>{const k=RUN.picks;RUN.picks=Math.max(0,k-(w.picks||0));try{return runPanel({bd,label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+(bd.house<ROUNDS?bd.hn:roundLabel(bd)),rule:()=>'',paws:pawsHTML(),acts:''})}finally{RUN.picks=k}})()}</div>
     <div class="sumbox"><button class="go sumgo" data-act="collect">Collect ${pks(w.picks)}</button>
     <div class="sumhd">${faceHTML(bd,'lg')}<span class="sumnm"><b>${w.boss?'Boss beaten':'Match won'}</b><small>${w.name||''}</small></span><span class="sumsc"><small>Target ${fmt(w.target)}</small><b>${fmt(w.score)}</b></span></div>
     ${w.quest&&w.quest.open?`<div class="sumnews"><span><b>New legendary cat unlocked: The Cat with Nine Lives.</b></span></div>`:''}
