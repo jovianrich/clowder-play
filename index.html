@@ -1467,7 +1467,7 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 
 @media (orientation:landscape) and (max-height:520px){.infight main>.fight.pnl>.frow.you{padding-inline:calc(var(--dkw,53px) - 22px)!important;box-sizing:border-box}.infight main>.fight.pnl>.frow.you>.slot{flex:1 1 0!important;min-width:0!important;max-width:var(--s)}}
 
-@media (orientation:landscape) and (max-height:520px){.infight main>.fight.pnl:not(:has(.frow.riv .slot:not(.empty)))>.frow.you{--s:min(170px,34vh,calc((100vw - 32px - max(200px,(100vw - 32px)*.31) - 70px - 2*(var(--dkw,53px) - 22px))/5*1.4))!important;align-self:center!important}}
+@media (orientation:landscape) and (max-height:520px){.infight main>.fight.pnl>.frow.you>.slot{translate:0 var(--my,0px)}}
 </style>
 
 <div class="wrap">
@@ -4403,7 +4403,12 @@ function showUnlock(){const c=COL(),q=(c.fresh||[]).filter(k=>LEG[k]);if(!q.leng
 function fitClear(){const dk=document.querySelector('.card-b.clr>.dk');if(!dk)return;dk.style.removeProperty('--s');if(!matchMedia('(orientation:landscape) and (max-height:520px)').matches)return;
   const cs=getComputedStyle(dk),n=dk.children.length,W=dk.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=dk.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),g=6;for(let s=92;s>=22;s-=1){const w=s*5/7,cols=Math.max(1,Math.floor((W+g)/(w+g))),rows=Math.ceil(n/cols);if(rows*(s+g)-g<=H||s===22){dk.style.setProperty('--s',s+'px');break;}}}
 if(typeof window!=='undefined')window.addEventListener('resize',()=>{try{fitClear();}catch(e){}});
-function render(){render0();if(EGGQ){EGGQ=0;meow();}fitClear();alignLegs();{const d=document.querySelector('.fdeck'),h=document.querySelector('.fhand .mc')||document.querySelector('.lgc:not(.empty)');if(d&&h&&h.offsetWidth)document.documentElement.style.setProperty('--dkw',h.offsetWidth+'px');}placePop();placeCpop();if(ui.tab==='col'){fitLines();fitBinder();}showUnlock();
+function midRow(){const y=document.querySelector('.infight .fight.pnl>.frow.you');if(!y)return;y.style.setProperty('--my','0px');
+  if(!matchMedia('(orientation:landscape) and (max-height:520px)').matches||document.querySelector('.frow.riv .slot:not(.empty)'))return;
+  const sl=y.querySelector('.slot'),lg=document.querySelector('.lgc:not(.empty)'),fh=document.querySelector('.fhand');if(!sl||!fh)return;
+  const hs=[...fh.querySelectorAll('.mc')].map(e=>e.getBoundingClientRect().top),hT=hs.length?Math.min(...hs):fh.getBoundingClientRect().top,lB=lg?lg.getBoundingClientRect().bottom:y.parentNode.getBoundingClientRect().top,r=sl.getBoundingClientRect();
+  y.style.setProperty('--my',Math.round((lB+hT)/2-(r.top+r.bottom)/2)+'px');}
+function render(){render0();if(EGGQ){EGGQ=0;meow();}fitClear();alignLegs();{const d=document.querySelector('.fdeck'),h=document.querySelector('.fhand .mc')||document.querySelector('.lgc:not(.empty)');if(d&&h&&h.offsetWidth)document.documentElement.style.setProperty('--dkw',h.offsetWidth+'px');}midRow();placePop();placeCpop();if(ui.tab==='col'){fitLines();fitBinder();}showUnlock();
   // An Epic that has just arrived through The Lost Chapter is shown as a whole card at once.
   if(RUN&&RUN.epicNew&&LEG[RUN.epicNew]&&ui.inrun&&ui.tab==='play'){const id=RUN.epicNew;RUN.epicNew=null;save();openZoomItem('leg:'+id);}}
 // The legendary cats stand in line with the places on your side of the table: one above each place while there are no
