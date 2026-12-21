@@ -1092,7 +1092,7 @@ svg.grin{width:74%;height:auto;display:block;margin:auto;opacity:.9}.tile.slot:h
  .infight .fight.pnl>.fhand{align-self:end}
 }
 @media (orientation:landscape) and (max-height:520px){
- .infight main>.fight.pnl{grid-template-columns:minmax(200px,31%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+ .infight main>.fight.pnl{grid-template-columns:var(--pw) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
  :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan){grid-column:1;grid-row:1/-1;padding:5px;gap:3px;border-radius:10px;overflow:hidden;position:relative;z-index:7}
  .infight main>.fight.pnl>.lgcards{grid-column:2;grid-row:1}
  .infight main>.fight.pnl>.frow.riv{grid-column:2;grid-row:2}.infight main>.fight.pnl>.frow.you{grid-column:2;grid-row:3}
@@ -1132,7 +1132,7 @@ svg.grin{width:74%;height:auto;display:block;margin:auto;opacity:.9}.tile.slot:h
 }
 
 .ptoast{position:absolute;z-index:18;left:50%;bottom:calc(min(150px,16vh) + 26px);transform:translateX(-50%);max-width:min(340px,60%);background:var(--ink);color:var(--surface);border-radius:99px;padding:4px 14px;font-size:.78rem;font-weight:600;text-align:center;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-@media (orientation:landscape) and (max-height:520px){.ptoast{left:calc(31% + (69% / 2));font-size:.7rem;padding:3px 12px}}
+@media (orientation:landscape) and (max-height:520px){.ptoast{left:var(--cx);font-size:.7rem;padding:3px 12px}}
 @media (min-width:760px) and (min-height:521px){.ptoast{left:calc(290px + (100% - 290px)/2)}}
 
 /* Treats stand out: a gold box, first in the row, with a larger number. */
@@ -1322,7 +1322,7 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 
 /* The pre-match and shop panels sit exactly where the match panel sits. */
 @media (orientation:landscape) and (max-height:520px){
-.iside>.ipan,.sside>.ipan{position:fixed!important;left:16px;top:4px;width:max(200px,calc((100vw - 32px)*.31));height:calc(100dvh - 8px);box-sizing:border-box;margin:0}
+.iside>.ipan,.sside>.ipan{position:fixed!important;left:16px;top:4px;width:var(--pw);height:calc(100dvh - 8px);box-sizing:border-box;margin:0}
 .ipan .phead.sign{padding:0;border:0;display:flex;justify-content:center}
 .ipan .phead.sign .sban.cat{height:100%!important;margin:0}
 .ipan .phead.sign svg{height:100%;width:auto}
@@ -1423,7 +1423,7 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .infight main>.fight.pnl>.fhand,.infight main>.fight.pnl>.hbar{margin-left:0;margin-right:36px}
 .infight main>.fight.pnl>.frow{margin-left:0!important;margin-right:36px!important}
 /* Legends and guards are centred as a group, however many there are; the guards' band is only as wide as the guards still there. */
-:root{--cx:calc((8px + max(200px,(100vw - 32px)*.31) + 100vw)/2 - 18px)}   /* the middle of the space between the panel and the strip kept free on the right for toys and the deck */
+:root{--pw:max(184px,calc((100vw - 32px)*.27));--cx:calc((8px + var(--pw) + 100vw)/2 - 18px)}   /* the middle of the space between the panel and the strip kept free on the right for toys and the deck */
 .infight main>.fight>.lgcards .lgc.empty,.intro .mine>.lgcards .lgc.empty,.shopv .shoprow.myleg>.tw:has(.tile.slot),.packv .shoprow.myleg>.tw:has(.tile.slot){display:none!important}
 .infight main>.fight>.lgcards,.intro .mine>.lgcards,.shopv .shoprow.myleg,.packv .shoprow.myleg{left:var(--cx)!important;right:auto!important;transform:translateX(-50%)!important;margin-left:0!important;width:max-content!important}
 .infight main>.fight>.lgcards:not(.n6):not(.n7):not(.n8)>*+*,.intro .mine>.lgcards:not(.n6):not(.n7):not(.n8)>*+*,.shoprow.myleg>*+*{margin-left:8px!important}
@@ -1462,7 +1462,7 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .sumx .sls{display:flex;flex-direction:column;gap:2px;flex:none}.sumx .sl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;padding:1px 0}
 .sumx .sumnews{font-size:.74rem;flex:none}
 @media (orientation:landscape) and (max-height:520px){
- .sumx>.sumbox{position:fixed;left:var(--cx);transform:translateX(-50%);top:calc(var(--lgh) + 30px);width:min(380px,calc(100vw - max(200px,(100vw - 32px)*.31) - 110px));max-height:calc(100dvh - var(--lgh) - 38px)}
+ .sumx>.sumbox{position:fixed;left:var(--cx);transform:translateX(-50%);top:calc(var(--lgh) + 30px);width:min(380px,calc(100vw - var(--pw) - 110px));max-height:calc(100dvh - var(--lgh) - 38px)}
 }
 
 @media (orientation:landscape) and (max-height:520px){.infight main>.fight.pnl>.frow.you{padding-inline:calc(var(--dkw,53px) - 22px)!important;box-sizing:border-box}.infight main>.fight.pnl>.frow.you>.slot{flex:1 1 0!important;min-width:0!important;max-width:var(--s)}}
@@ -1479,6 +1479,33 @@ html body .wrap.infight main>.fight.pnl>.hbar{gap:5px}
 html body .wrap.infight main>.fight.pnl>.hbar>button{flex:0 0 auto!important;height:18px!important;min-height:0!important;width:70px!important;min-width:0!important;font-size:.66rem!important;padding:0 6px!important;text-transform:lowercase;line-height:1!important;white-space:nowrap}
 html body .wrap.infight main>.fight.pnl>.hbar>button small{font-size:.5rem!important;margin-left:3px;display:inline!important}
 html body .wrap.infight main>.fight.pnl>.hbar>.hsort1{width:44px!important;border-radius:7px;border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:800;cursor:pointer}
+
+@media (orientation:landscape) and (max-height:520px){
+ :root{--lgh:20.5vh}
+ .infight main>.fight.pnl>.fhand{--s:min(160px,20vh)!important;margin-left:calc(var(--dkw,50px) - 22px)!important;margin-right:calc(var(--dkw,50px) + 14px)!important}
+ .infight main>.fight.pnl>.frow.you{--s:min(128px,calc((68vw - 48px)/var(--n)),19vh)}
+ .infight main>.fight.pnl:not(:has(.frow.riv .slot:not(.empty)))>.frow.you{--s:min(160px,calc((68vw - 48px)/var(--n)*1.4),20vh)!important}
+ .infight main>.fight.pnl>.frow.you{padding-inline:calc(var(--s)*.14)!important}
+ .infight main>.fight.pnl>.fdeck{grid-row:4/6!important;align-self:end;justify-self:end;margin:0 2px 3px 0}
+ html body .wrap.infight main>.fight.pnl>.hbar>button{height:26px!important;font-size:.74rem!important;width:76px!important;border-radius:9px}
+ html body .wrap.infight main>.fight.pnl>.hbar>.hsort1{width:50px!important}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+ .ipan .phead .ptop{display:flex;align-items:center;gap:5px;min-width:0}
+ .ipan .phead .ptop>small{flex:0 1 auto;min-width:2.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ipan .phead .ptop>.prule{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:0!important;font-size:.58rem!important;padding:0 6px!important;line-height:1.5}
+}
+
+@media (orientation:landscape) and (max-height:290px){
+ .ipan .phead:not(.sign){display:flex!important;flex-direction:row-reverse!important;align-items:center;justify-content:flex-end;gap:5px}
+ .ipan .phead:not(.sign) .pnm{min-width:0;flex:0 1 auto}.ipan .phead:not(.sign) .pnm>b{font-size:.85rem!important}
+ .ipan .phead .ptop{flex:none}
+}
+
+.ipan .ptgt .paws{display:flex!important;width:100%;box-sizing:border-box;justify-content:space-between;gap:0!important;padding:0 2px;min-width:0}
+html body .wrap .ipan .ptgt .paws .paw:not(#z#z){padding:0!important;flex:0 0 auto!important;height:min(16px,calc((var(--pw) - 40px)/9))!important;min-height:0!important;width:min(16px,calc((var(--pw) - 40px)/9))!important;min-width:0!important;margin:0!important}
+.ipan .ptgt .paws .paw svg{width:min(14px,calc((var(--pw) - 40px)/9 - 3px));height:auto}
 </style>
 
 <div class="wrap">
@@ -4218,7 +4245,7 @@ function panelHTML(o){const ct=(l,v,k)=>`<div class="pct ${k||''}"><b>${v}</b><s
   const tm=/<span class="sreq">[\s\S]*?<\/span>/.exec(o.score||''),tg=tm?tm[0].replace('class="sreq"','class="ptgt"').replace('>Target <b>','><small>Target</small><b>'):'',sc=tm?o.score.replace(tm[0],''):o.score;
   const TRK=/<span class="trk[^"]*">[\s\S]*?<\/span>/,tk=TRK.exec(sc||''),tg2=tg.replace(/<\/span>$/,(o.paws||(tk?tk[0]:''))+'</span>');
   return `<aside class="ipan" aria-label="Where you stand">
-    ${o.head?`<div class="phead sign">${o.head}</div>${tg2}`:`<div class="phead ${o.kind||''}"><small>${o.label}</small><span class="pnm"><b>${o.name}</b>${o.rule||''}</span></div>${tg2}`}${sc.replace(TRK,'')}<div class="pacts">${o.acts||''}</div>
+    ${o.head?`<div class="phead sign">${o.head}</div>${tg2}`:`<div class="phead ${o.kind||''}"><span class="ptop"><small>${o.rule?String(o.label).split(' · ')[0]:o.label}</small>${o.rule||''}</span><span class="pnm"><b>${o.name}</b></span></div>${tg2}`}${sc.replace(TRK,'')}<div class="pacts">${o.acts||''}</div>
     <div class="pwide"><div class="pw">${pipRow('en','<i class="ep"></i>','<i class="ep off"></i>',o.en[0],o.en[1],'Energy')}</div><div class="pw">${pipRow('he','<i class="hp">♥</i>','<i class="hp off">♥</i>',RUN.lives,maxLives(RUN),'Hearts')}</div></div>
     <div class="pcts">${ct('Hands',o.turns,'di')}<div class="pct tr" role="img" aria-label="${RUN.picks||0} treats"><b>${RUN.picks||0}</b>${TI}</div>${ct('Discards',o.disc,'di')}</div>
     <div class="pbtns"><button class="ghost small" data-act="pats">Run info</button><button class="ghost small" data-act="opts">Options</button></div>
