@@ -1452,6 +1452,18 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 }
 
 @media (orientation:landscape) and (max-height:520px){.shopv.s2>.smain{padding-left:6px;box-sizing:border-box}}
+
+.sumx>.sumbox{display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,currentColor 7%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-sizing:border-box;min-height:0;overflow-y:auto}
+.sumx .sumgo{position:sticky;top:0;z-index:2;width:100%;margin:0;padding:8px 10px;font-size:1.05rem;font-weight:800;border-radius:10px;flex:none}
+.sumx .sumhd{display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:2px dotted color-mix(in srgb,currentColor 35%,transparent);flex:none}
+.sumx .sumhd .rface{width:30px;height:30px;flex:none}
+.sumx .sumnm{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1}.sumx .sumnm b{font-size:.92rem}.sumx .sumnm small{font-size:.66rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumx .sumsc{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.sumx .sumsc small{font-size:.62rem;opacity:.7}.sumx .sumsc b{font-size:1.05rem}
+.sumx .sls{display:flex;flex-direction:column;gap:2px;flex:none}.sumx .sl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;padding:1px 0}
+.sumx .sumnews{font-size:.74rem;flex:none}
+@media (orientation:landscape) and (max-height:520px){
+ .sumx>.sumbox{position:fixed;left:var(--cx);transform:translateX(-50%);top:calc(var(--lgh) + 30px);width:min(380px,calc(100vw - max(200px,(100vw - 32px)*.31) - 110px));max-height:calc(100dvh - var(--lgh) - 38px)}
+}
 </style>
 
 <div class="wrap">
@@ -4324,12 +4336,15 @@ function packView(){const o=RUN.open,P=PACKS[o.t],full=legFull(RUN);
 function summaryView(){const w=RUN.won1,dots=n=>n>6?pks(n):`<span class="pkds" aria-label="${pkw(n)}">${'<i class="pkd"></i>'.repeat(Math.max(0,n))}</span>`;
   const raw=WINPICKS+(w.left||0)+(w.big?1:0),cap=Math.min(MAXPICKS,raw),capcut=raw-cap,lvcut=Math.max(0,cap-w.base),total=w.now!=null?w.now:RUN.picks;
   const line=(a,b,n,cls)=>`<div class="sl${cls?' '+cls:''}"><span><b>${a}</b>${b?` <small>${b}</small>`:''}</span>${n==null?'':typeof n==='string'?`<span class="tn">${n}</span>`:dots(n)}</div>`;
-  return `<div class="card-b sumv">
-    <div class="sumhead"><b class="sumt">${w.boss?'Boss beaten':'Match won'}</b><span class="label">${w.name||''}</span><div class="sumscore"><b>${fmt(w.score)}</b><small>of ${fmt(w.target)}</small></div></div>
+  const bd=BOARDS[RUN.board]||BOARDS[BOARDS.length-1];
+  return `<div class="card-b intro i2 sumx${(RUN.legs||[]).length?'':' nl'}"><div class="iside">${runPanel({bd,label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+(bd.house<ROUNDS?bd.hn:roundLabel(bd)),rule:()=>'',paws:pawsHTML(),acts:''})}</div>
+    <div class="sumbox"><button class="go sumgo" data-act="collect">Collect ${pks(w.picks)}</button>
+    <div class="sumhd">${faceHTML(bd,'lg')}<span class="sumnm"><b>${w.boss?'Boss beaten':'Match won'}</b><small>${w.name||''}</small></span><span class="sumsc"><small>Target ${fmt(w.target)}</small><b>${fmt(w.score)}</b></span></div>
     ${w.quest&&w.quest.open?`<div class="sumnews"><span><b>New legendary cat unlocked: The Cat with Nine Lives.</b></span></div>`:''}
     ${w.stow?`<div class="sumnews"><span><b>A stowaway! The Stowaway has slipped in among your legendary cats.</b></span></div>`:''}
     ${w.became||(w.gone||[]).length?`<div class="sumnews">${w.became?`<span><b>${w.became[0]} has become the ${w.became[1]}.</b></span>`:''}${(w.gone||[]).length?`<span><b>${w.gone.join(' and ')} ${w.gone.length>1?'have':'has'} moved on.</b></span>`:''}</div>`:''}
-    <div class="sls">${line('Match won','',WINPICKS)}${w.left?line(`${w.left} turn${w.left>1?'s':''} to spare`,'',w.left):''}${w.big?line('Score 1.5× the target','',1):''}${capcut>0?line(`${MAXPICKS} at most from a match`,'','−'+capcut,'dim'):''}${lvcut>0?line('First match of the round','','−'+lvcut,'dim'):''}${w.pig?line('Maneki-neko','',w.pig):''}${w.harv?line('The Harvest Cats','',w.harv):''}${w.purse?line('The Boss’s Purse','',w.purse):''}${w.tin?line('Biscuit Tin','',w.tin):''}${w.bells?line('Bell collars','',w.bells):''}</div><button class="go sumgo" data-act="collect">Collect ${pks(w.picks)}</button></div>`;}
+    <div class="sls">${line('Match won','',WINPICKS)}${w.left?line(`${w.left} turn${w.left>1?'s':''} to spare`,'',w.left):''}${w.big?line('Score 1.5× the target','',1):''}${capcut>0?line(`${MAXPICKS} at most from a match`,'','−'+capcut,'dim'):''}${lvcut>0?line('First match of the round','','−'+lvcut,'dim'):''}${w.pig?line('Maneki-neko','',w.pig):''}${w.harv?line('The Harvest Cats','',w.harv):''}${w.purse?line('The Boss’s Purse','',w.purse):''}${w.tin?line('Biscuit Tin','',w.tin):''}${w.bells?line('Bell collars','',w.bells):''}</div></div>
+    <div class="mine">${(RUN.legs||[]).length?legCardsHTML(null,ui.legtip?{t:'l',id:ui.legtip}:null):''}${ui.legtip&&LEG[ui.legtip]&&LEGS.includes(ui.legtip)?legInfo(ui.legtip,null):''}</div>${overlay()}</div>`;}
 function rewardView(){
   if(RUN.won1&&RUN.won1.sum)return summaryView();
   const w=RUN.won1||{spare:1,score:9,target:9,left:0,lost:0,picks:1,choices:3},nb=BOARDS[RUN.board+(RUN.pre?0:1)],bs=nb?bossOf(nb.house):null,br=bs&&bs.rule?RULES[bs.rule]:null;
@@ -4399,7 +4414,7 @@ function alignLegs(){const R=document.documentElement,sl=[...document.querySelec
 function render0(){
   if(typeof document!=='undefined'&&(!document.body.dataset.drag||!(RUN&&ui.inrun&&ui.tab==='play'&&RUN.phase==='fight'&&FT&&FT.state==='play'))){document.querySelectorAll('.dragghost').forEach(g=>g.remove());delete document.body.dataset.drag;}
   tabs();const v=document.getElementById('view');
-  const inF=ui.tab!=='how'&&RUN&&ui.inrun&&RUN.phase==='fight'&&!ui.intro;document.querySelector('.wrap').classList.toggle('infight',!!inF);document.querySelector('.wrap').classList.toggle('inprof',ui.tab!=='how'&&ui.tab!=='col'&&!!(ui.prof||!SV.me));document.querySelector('.wrap').classList.toggle('inintro',!!(ui.tab!=='how'&&RUN&&ui.inrun&&RUN.phase==='fight'&&ui.intro));
+  const inF=ui.tab!=='how'&&RUN&&ui.inrun&&RUN.phase==='fight'&&!ui.intro;document.querySelector('.wrap').classList.toggle('infight',!!inF);document.querySelector('.wrap').classList.toggle('inprof',ui.tab!=='how'&&ui.tab!=='col'&&!!(ui.prof||!SV.me));document.querySelector('.wrap').classList.toggle('inintro',!!(ui.tab!=='how'&&RUN&&ui.inrun&&(RUN.phase==='fight'&&ui.intro||RUN.phase==='reward'&&RUN.won1&&RUN.won1.sum&&!RUN.open&&ui.apply==null)));
   const keepFeed=()=>{const f=v.querySelector('.feed');if(f)f.scrollLeft=f.scrollWidth;};
   v.innerHTML=ui.tab==='how'?howView():ui.tab==='col'?colView():ui.prof||!SV.me?profView():ui.pick?starterView():!RUN||!ui.inrun?homeView():RUN.phase==='over'?overView():RUN.phase==='crown'?crownView():RUN.phase==='pack'&&RUN.open?packView():RUN.phase==='reward'?rewardView():RUN.phase==='treat'?treatView():RUN.phase==='gift'?giftView():RUN.phase==='toy'?toyView():ui.intro?introView():fightView()+famPickHTML();
   keepFeed();tween(v);
