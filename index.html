@@ -1086,14 +1086,14 @@ svg.grin{width:74%;height:auto;display:block;margin:auto;opacity:.9}.tile.slot:h
 .midrow.fdonly{flex:none;min-height:0;justify-content:space-between}
 @media (min-width:760px) and (min-height:521px){
  .infight .fight.pnl{display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);gap:6px 14px;align-content:start}
- .infight .fight.pnl>.ipan{grid-column:1;grid-row:1/-1;align-self:start;padding:10px;gap:8px}
+ :is(.infight .fight.pnl>.ipan,.iside>.ipan,.sside>.ipan){grid-column:1;grid-row:1/-1;align-self:start;padding:10px;gap:8px}
  .infight .fight.pnl>*:not(.ipan):not(.cpop):not(.ovl):not(.toycol){grid-column:2}
  .infight .fight.pnl>.frow{--s:min(128px,calc((100vw - 380px)/var(--n)),13vh)}
  .infight .fight.pnl>.fhand{align-self:end}
 }
 @media (orientation:landscape) and (max-height:520px){
  .infight main>.fight.pnl{grid-template-columns:minmax(200px,31%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
- .infight main>.fight.pnl>.ipan{grid-column:1;grid-row:1/-1;padding:5px;gap:3px;border-radius:10px;overflow:hidden;position:relative;z-index:7}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan){grid-column:1;grid-row:1/-1;padding:5px;gap:3px;border-radius:10px;overflow:hidden;position:relative;z-index:7}
  .infight main>.fight.pnl>.lgcards{grid-column:2;grid-row:1}
  .infight main>.fight.pnl>.frow.riv{grid-column:2;grid-row:2}.infight main>.fight.pnl>.frow.you{grid-column:2;grid-row:3}
  .infight main>.fight.pnl>.fhand{grid-column:2;grid-row:4}
@@ -1107,12 +1107,12 @@ svg.grin{width:74%;height:auto;display:block;margin:auto;opacity:.9}.tile.slot:h
  .ipan .pbtns button{padding:3px 6px;font-size:.7rem}
  .cpop{font-size:.74rem;max-width:250px}
 }
-@media (orientation:landscape) and (max-height:340px){.infight .ipan .pwho{display:none}.infight main>.fight.pnl>.ipan{gap:2px}}
-@media (orientation:landscape) and (max-height:310px){.ipan .pw small{display:none}.ipan .pacts button small{display:none}.ipan .pacts>button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ipan .pwho{display:none}.infight main>.fight.pnl>.ipan{gap:2px;padding:4px}.ipan .pgrid,.ipan .pnum{min-height:0}.ipan .pgrid{grid-template-columns:repeat(8,auto);gap:1px 3px}.ipan .pw{padding:2px}.ipan .pct{padding:1px 2px}.ipan .pacts>button{padding:3px 4px}.infight main>.fight.pnl .ipan .scorebar{padding:2px 5px}.ipan .pbtns button{padding:2px 6px}}
+@media (orientation:landscape) and (max-height:340px){.infight .ipan .pwho{display:none}:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan){gap:2px}}
+@media (orientation:landscape) and (max-height:310px){.ipan .pw small{display:none}.ipan .pacts button small{display:none}.ipan .pacts>button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ipan .pwho{display:none}:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan){gap:2px;padding:4px}.ipan .pgrid,.ipan .pnum{min-height:0}.ipan .pgrid{grid-template-columns:repeat(8,auto);gap:1px 3px}.ipan .pw{padding:2px}.ipan .pct{padding:1px 2px}.ipan .pacts>button{padding:3px 4px}.infight main>.fight.pnl .ipan .scorebar{padding:2px 5px}.ipan .pbtns button{padding:2px 6px}}
 
 .tiles.dim{opacity:.35}
 .ipan .paws{margin-left:3px;min-width:0}
-.iside .ipan,.sside .ipan{border:0;padding:0;background:none;flex:none}.pwon{align-self:flex-start;padding:2px 9px;font-size:.7rem}
+.pwon{align-self:flex-start;padding:2px 9px;font-size:.7rem}
 .pav{display:inline-block;width:1.6em;height:1.6em;border-radius:50%;background:#F1EDDC;overflow:hidden;flex:none;color:#2b2320}.pav svg{width:100%;height:100%;display:block}.pav.big{width:104px;height:104px;border:3px solid var(--line)}
 .profv{display:grid;grid-template-columns:minmax(180px,230px) 1fr;gap:14px;align-items:start}
 .pfl{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}.pfl label{font-weight:700;font-size:.82rem;width:100%}.pfl input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:6px 8px;border:2px solid var(--ink);border-radius:9px;margin-top:3px;text-align:center;background:var(--surface);color:var(--ink)}
@@ -1249,14 +1249,14 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
  .ipan .phead small{font-size:.66rem;max-width:100%}
  .ipan .phead>b{font-size:1.2rem;line-height:1.05}
  .ipan .phead .prule{margin-left:0;font-size:.8rem!important;padding:1px 9px!important}
- .infight main>.fight.pnl>.ipan .phead{min-height:calc(var(--lgh) + 2px);box-sizing:border-box}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .phead{min-height:calc(var(--lgh) + 2px);box-sizing:border-box}
  .ipan .sban.cat{height:calc(var(--lgh) + 5px);margin-bottom:2px}
  .ipan .sban.cat svg{display:block;width:100%;height:100%;max-height:none}
 }
 @media (orientation:landscape) and (max-height:300px){.ipan .pwho{display:none!important}.ipan .phead>b{font-size:1.02rem}.ipan .phead small{font-size:.6rem}.ipan .phead .prule{font-size:.72rem!important;padding:0 8px!important}}
-@media (orientation:landscape) and (max-height:344px){.iside .ipan .pwho{display:none!important}}
+
 @media (orientation:landscape) and (max-height:300px){.iside .ipan .phead{display:block}.iside .ipan .phead>b{font-size:.92rem}.iside .ipan .phead .prule{margin-left:6px;font-size:.66rem!important;padding:0 7px!important}}
-@media (orientation:landscape) and (max-height:520px){.sside{align-self:stretch}.sside .ipan{flex:1 1 auto!important}.ipan .sban.cat{flex:none}}
+@media (orientation:landscape) and (max-height:520px){.sside{align-self:stretch}.ipan .sban.cat{flex:none}}
 /* 21 December 2026 (owner): no outlines for empty places; no band under the player's cats; the target in the heading;
    Refresh / Next match in the shop's For sale box; the shop panel's remaining parts fill the panel. */
 .slot.empty:not(.valid):not(.over) .ol,.tile.slot,.lgc.empty{border-color:transparent!important}
@@ -1273,17 +1273,8 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
  .ipan .phead .pnm>b{font-size:1.1rem;line-height:1.05;font-family:var(--display)}
  .ipan .phead .prule{font-size:.7rem!important;padding:0 7px!important}
  .ipan .phead{gap:3px}
- .infight main>.fight.pnl>.ipan{justify-content:space-between}
- .infight main>.fight.pnl>.ipan .pwho{margin-top:0}
- .sside .ipan .pwide{flex:1 1 0;max-height:22vh}
- .sside .ipan .pcts{flex:1.2 1 0;max-height:24vh}
- .sside .ipan .pbtns{flex:.5 1 0;max-height:11vh;min-height:24px}
- .sside .ipan .pbtns button{height:100%;font-size:.86rem}
- .sside .ipan .pw{font-size:1.5rem}
- .sside .ipan .pct b{font-size:1.25rem}
- .sside .ipan .pct.tr b{font-size:2rem!important}
- .sside .ipan .pct small{font-size:.62rem}
- .sside .ipan .pwho{margin-top:0}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan){justify-content:space-between}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .pwho{margin-top:0}
 }
 /* The target is its own box under the match's name, and its number lines up with the score's (owner, 21 December 2026). */
 .ipan .ptgt{display:grid;grid-template-columns:var(--lblw,3.6rem) auto 1fr;align-items:baseline;column-gap:7px;background:var(--bg);border-radius:9px;padding:3px 6px 4px;box-sizing:border-box;flex:none}
@@ -1293,16 +1284,16 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .ipan .scorebar .sbig small{text-align:right}
 .ipan .scorebar .sbig.xl small{display:block}
 @media (orientation:landscape) and (max-height:520px){
- .infight main>.fight.pnl>.ipan{justify-content:flex-start}
- .infight main>.fight.pnl>.ipan .phead{min-height:26px;flex:0 1 auto;height:calc(var(--lgh) - 24px);overflow:hidden}
- .infight main>.fight.pnl>.ipan .ptgt{height:26px}
- .infight main>.fight.pnl>.ipan>.pwide,.infight main>.fight.pnl>.ipan>.pcts,.infight main>.fight.pnl>.ipan>.pbtns,.infight main>.fight.pnl>.ipan>.pwho{margin-top:auto}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan){justify-content:flex-start}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .phead{min-height:26px;flex:0 1 auto;height:calc(var(--lgh) - 24px);overflow:hidden}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .ptgt{height:26px}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan)>.pwide,:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan)>.pcts,:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan)>.pbtns,:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan)>.pwho{margin-top:auto}
  .ipan:has(.pacts:not(:empty)) .pwho{display:none!important}
- .infight main>.fight.pnl>.ipan:has(.pacts:not(:empty)) .phead small{display:none}
+ :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan):has(.pacts:not(:empty)) .phead small{display:none}
 }
 @media (orientation:landscape) and (max-height:340px){.ipan:has(.pacts:not(:empty)) .scorebar .tiles{display:none!important}}
-@media (orientation:landscape) and (max-height:320px){.infight main>.fight.pnl>.ipan .ptgt{padding-left:5px}}
-@media (orientation:landscape) and (max-height:320px){.infight main>.fight.pnl>.ipan .phead:has(.prule) small{display:none}}
+@media (orientation:landscape) and (max-height:320px){:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .ptgt{padding-left:5px}}
+@media (orientation:landscape) and (max-height:320px){:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .phead:has(.prule) small{display:none}}
 /* A big hand closes up so the cards overlap a little and never run off either side of its own area (owner, 21 December 2026). */
 .fhand{container-type:inline-size}
 .fhand .mc+.mc{margin-left:min(5px,calc((100cqw - 30px - var(--w)*var(--n))/var(--m)))}
@@ -1310,12 +1301,6 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .pfb.on,.pfs.on{color:#17242D!important;border-color:#E0A92E!important}
 .pfb.on small,.pfs.on{font-weight:800}
 
-.sside .ipan .pwide{max-height:min(22vh,68px)}
-.sside .ipan .pcts{max-height:min(24vh,74px)}
-.sside .ipan .pbtns{max-height:min(11vh,36px)}
-.sside .ipan .pbtns button{font-size:min(.86rem,6.2cqw);padding:0 2px;white-space:nowrap;min-width:0}
-.sside .ipan{container-type:inline-size}
-.sside .ipan .pwho{margin-top:auto!important}
 .mc.stuck::before,.mc:has(>.mc-lv)::before{transform:translateZ(-1px) translateX(7%) rotate(11deg);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.45);filter:brightness(.9)}
 .mc>.bk3{transform:translateZ(-2px) translateX(-7%) rotate(-11deg);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.45)}
 
@@ -1333,6 +1318,93 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .hbar .hsort>small{display:block;font-size:.5rem;white-space:nowrap}
 .infight main>.fight.pnl>.hbar{align-items:center}
 .hbar>button small{display:inline;margin-left:4px}
+}
+
+/* The pre-match and shop panels sit exactly where the match panel sits. */
+@media (orientation:landscape) and (max-height:520px){
+.iside>.ipan,.sside>.ipan{position:fixed!important;left:16px;top:4px;width:max(200px,calc((100vw - 32px)*.31));height:calc(100dvh - 8px);box-sizing:border-box;margin:0}
+.ipan .phead.sign{padding:0;border:0;display:flex;justify-content:center}
+.ipan .phead.sign .sban.cat{height:100%!important;margin:0}
+.ipan .phead.sign svg{height:100%;width:auto}
+.ipan .scorebar .paws{font-size:.62rem;padding:2px 5px 0;margin-bottom:-2px}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .scorebar{height:27vh;flex:none;box-sizing:border-box}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan)>.pwide{height:11vh;flex:none}
+.ipan .scorebar .paws .paw.cur{outline-offset:1px}
+.ipan .scorebar.pre .sbig b{visibility:hidden}
+.ipan .scorebar.pre .tl b,.ipan .scorebar.pre .tt{visibility:hidden}
+}
+
+/* One panel, the same on every screen (owner, 21 December 2026): only the top slot changes (match name and Target with its bar, or the shop sign). Hands · Treats · Discards on one line; name and level by the avatar, Round bottom right. */
+@media (orientation:landscape) and (max-height:520px){
+.ipan .phead.sign{height:calc(var(--lgh) + 12px)!important;min-height:0!important;flex:none!important}
+.ipan .phead.sign+.ptgt{display:none}
+.ipan .ptgt{height:auto!important;row-gap:3px;padding-bottom:6px}
+.ipan .ptgt .trk,.ipan .ptgt .paws{grid-column:1/-1}
+.ipan .ptgt .trk{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.ipan .ptgt .trk i{background:var(--good);border-radius:99px}
+.ipan .ptgt .paws{font-size:.7rem;padding:0 3px}
+.ipan .ptgt .paws .paw.cur{outline-offset:1px}
+.ipan .tiles .tt,.ipan .tiles .tbtn>i:last-of-type{display:none!important}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .phead:not(.sign){height:calc(var(--lgh) - 30px)!important;min-height:0!important;flex:none!important}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .ptgt{height:40px!important;flex:none}
+.ipan .pwho{height:30px;flex:none!important;margin-top:auto!important}
+.ipan .pwho .pid{text-align:left;align-items:flex-start;margin-left:0!important;justify-self:start}
+.ipan .pwho .pid span,.ipan .pwho .prd{margin-left:0!important}
+.ipan .phead.sign svg{max-width:100%!important;width:100%!important}
+.ipan .ptgt .paws{font-size:.56rem!important;align-self:center}
+.ipan .ptgt .paws .paw.cur{outline-width:1.5px;outline-offset:0}
+.ipan .ptgt b{line-height:1}
+.ipan .ptgt:has(.paws){padding-top:1px;padding-bottom:4px;row-gap:0;overflow:visible}
+.ipan .pwho .pid b{font-size:.86rem}
+.ipan .tiles .tbtn{flex:1}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .scorebar{height:22vh}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan)>.pwide{height:13vh}
+.ipan .pcts{display:grid!important;grid-template-columns:1fr 1.3fr 1fr;gap:4px;height:13vh}
+.ipan .pcts .pct b{font-size:1.5rem}
+.ipan .pcts .pct small{font-size:.62rem}
+.ipan .pcts .pct.di b{color:#6FAE7F!important}
+.ipan .pwho{display:grid!important;grid-template-columns:auto 1fr auto;column-gap:7px;align-items:center}
+.ipan .pwho .pid{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.ipan .pwho .pid span{font-size:.62rem;color:var(--muted)}
+.ipan .pwho .prd{font-size:.62rem;color:var(--muted);text-align:right;line-height:1.1}
+.ipan .pwho .prd b{display:block;font-size:1.05rem;color:var(--ink)}
+.ipan .pwho .prd s{text-decoration:none;font-size:.7em;opacity:.7}
+}
+
+@media (orientation:landscape) and (max-height:335px){
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .ptgt{height:32px!important;padding-top:1px;padding-bottom:3px;row-gap:1px}
+.ipan .ptgt b{font-size:1.35em}
+.ipan .ptgt .trk{height:5px}
+.ipan .pwho{height:24px;padding-top:0!important;padding-bottom:0!important;display:grid!important}
+.ipan .pwho .pav{width:1.9em;height:1.9em}
+.ipan .pwho .pid b{font-size:.74rem}
+.ipan .pwho .pid span{font-size:.54rem}
+.ipan .pwho .prd{font-size:.52rem}
+.ipan .pwho .prd b{font-size:.86rem}
+.ipan .pcts .pct b{font-size:1.2rem}
+.ipan .pcts .pct small{font-size:.56rem}
+}
+@media (orientation:landscape) and (max-height:290px){
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .phead:not(.sign){height:24px!important}
+.ipan .phead:not(.sign) small{display:none}
+.ipan .phead.sign{height:59px!important}
+.ipan .phead:not(.sign) .pnm{display:flex!important;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0}
+.ipan .phead:not(.sign) .pnm>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ipan .phead:not(.sign) .prule{flex:none;white-space:nowrap}
+.ipan .pacts:not(:empty){height:25vh;font-size:.72rem;line-height:1.15}
+.ipan .pacts:not(:empty) button{padding:2px 10px;font-size:.78rem;min-height:0}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan):has(.pacts:not(:empty)) .phead small{display:none!important}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan) .scorebar{height:25vh}
+.ipan .pcts{height:12.5vh}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan)>.pwide{height:11.5vh}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan):has(.pacts:not(:empty)) .scorebar{display:none!important}
+.ipan .pacts:not(:empty){height:22vh;flex:none;overflow:hidden;box-sizing:border-box}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan):has(.pacts:not(:empty)) .tiles{display:none!important}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan):has(.pacts:not(:empty)) .pwho{display:grid!important}
+:is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan):has(.pacts:not(:empty)) .phead small{display:block}
 }
 </style>
 
@@ -4071,12 +4143,13 @@ const pipRow=(cls,on,off,have,of,lab)=>{of=Math.max(of,have);return of>10?`<span
 function panelHTML(o){const ct=(l,v,k)=>`<div class="pct ${k||''}"><b>${v}</b><small>${l}</small></div>`,bd=o.bd,me=typeof profOf==='function'?profOf():null;
   // The target sits in the heading, above the line, as big as the score (owner, 21 December 2026).
   const tm=/<span class="sreq">[\s\S]*?<\/span>/.exec(o.score||''),tg=tm?tm[0].replace('class="sreq"','class="ptgt"').replace('>Target <b>','><small>Target</small><b>'):'',sc=tm?o.score.replace(tm[0],''):o.score;
+  const TRK=/<span class="trk[^"]*">[\s\S]*?<\/span>/,tk=TRK.exec(sc||''),tg2=tg.replace(/<\/span>$/,(o.paws||(tk?tk[0]:''))+'</span>');
   return `<aside class="ipan" aria-label="Where you stand">
-    ${o.banner||''}${o.bare?'':`<div class="phead ${o.kind||''}"><small>${o.label}</small><span class="pnm"><b>${o.name}</b>${o.rule||''}</span></div>${tg}`}${o.extra||''}${o.bare?'':sc}<div class="pacts">${o.acts||''}</div>
+    ${o.head?`<div class="phead sign">${o.head}</div>${tg2}`:`<div class="phead ${o.kind||''}"><small>${o.label}</small><span class="pnm"><b>${o.name}</b>${o.rule||''}</span></div>${tg2}`}${sc.replace(TRK,'')}<div class="pacts">${o.acts||''}</div>
     <div class="pwide"><div class="pw">${pipRow('en','<i class="ep"></i>','<i class="ep off"></i>',o.en[0],o.en[1],'Energy')}</div><div class="pw">${pipRow('he','<i class="hp">♥</i>','<i class="hp off">♥</i>',RUN.lives,maxLives(RUN),'Hearts')}</div></div>
-    <div class="pcts"><div class="pct tr" role="img" aria-label="${RUN.picks||0} treats"><b>${RUN.picks||0}</b>${TI}</div>${ct('Turns',o.turns)}${ct('Discards',o.disc,'di')}${o.napped?ct('Napped',o.napped,'na'):''}${ct('Round',bd.house<ROUNDS?`${bd.house+1}<s> / ${ROUNDS}</s>`:'∞')}</div>
+    <div class="pcts">${ct('Hands',o.turns,'di')}<div class="pct tr" role="img" aria-label="${RUN.picks||0} treats"><b>${RUN.picks||0}</b>${TI}</div>${ct('Discards',o.disc,'di')}</div>
     <div class="pbtns"><button class="ghost small" data-act="pats">Run info</button><button class="ghost small" data-act="deck">Deck</button><button class="ghost small" data-act="opts">Options</button></div>
-    <div class="pwho">${me?avatarHTML(me)+`<b>${me.name}</b>`:''}<span>${lvlName(RUN.level|0)}</span></div></aside>`;}
+    <div class="pwho">${me?avatarHTML(me):'<i></i>'}<span class="pid"><b>${me?me.name:''}</b><span>${lvlName(RUN.level|0)}</span></span><span class="prd">Round<b>${bd.house<ROUNDS?`${bd.house+1}<s> / ${ROUNDS}</s>`:'∞'}</b></span></div></aside>`;}
 // The same panel away from a match: the score is 0 against the next target and Points × Purr is dimmed.
 const SHOPNAME='Meow Mart';   // the shop's name (owner, 20 December 2026)
 // The shop sign: a black cat's head with bright eyes and a tail, the shop's name across it (owner's pick, 20 December 2026).
@@ -4089,7 +4162,7 @@ const shopSign=(paws=SIGNPAWS)=>{const eye=x=>`<ellipse cx="${x}" cy="47" rx="13
 <text x="160" y="113" text-anchor="middle" font-size="40" textLength="252" lengthAdjust="spacingAndGlyphs" fill="#FFE08A">${SHOPNAME}</text></svg></div>`;};
 function runPanel(o){const bd=o.bd,sh=bossPlus(RUN,bd),R1=bd.boss&&bd.rule?RULES[bd.rule]:null;
   const score=`<div class="scorebar pre"><span class="sreq">Target <b>${fmt(sh.target)}</b></span><span class="sbig"><small>Score</small><b>0</b></span><span class="trk"><i style="width:0"></i></span><span class="tiles dim" aria-hidden="true"><span class="tbtn"><span class="tl kp"><b>0</b><small>Points</small></span><i>×</i><span class="tl ku"><b>1</b><small>Purr</small></span></span><span class="tt">= 0</span></span></div>`;
-  return panelHTML({bd,kind:o.kind||(bd.boss?'boss':''),label:o.label,name:(o.pre||'')+(R1?R1.b:bd.name),rule:o.rule?o.rule(R1):'',score,acts:o.acts,extra:o.extra,banner:o.banner,bare:o.bare,en:[E0,E0],turns:TURNS,disc:swapsOf(RUN)});}
+  return panelHTML({bd,kind:o.kind||(bd.boss?'boss':''),label:o.label,name:(o.pre||'')+(R1?R1.b:bd.name),rule:o.rule?o.rule(R1):'',score,acts:o.acts,head:o.head,paws:o.paws,en:[E0,E0],turns:TURNS,disc:swapsOf(RUN)});}
 // The pop-up for whatever is picked.
 const F_tollTxt=()=>{const t=tollLv(lvOf(RUN));return `Each guard still on guard keeps ${Math.round(t[0]*100)}% of a turn’s score (${Math.round(t[1]*100)}% at most); a guard stays on guard until it loses a challenge.`;};
 const cpopHTML=(h,rival,anc)=>h?`<div class="cpop${rival?' rival':''}" data-anc="${(anc||'').replace(/"/g,'&quot;')}" style="visibility:hidden">${rival?'':'<button class="cpx" data-act="cpx" aria-label="Close">×</button>'}<div class="mid2">${h}</div></div>`:'';
@@ -4182,7 +4255,7 @@ function fightView(){
   const hbar=`<div class="hbar">${hpd[0].replace('class="','class="hplay ')}<span class="hsort" role="group" aria-label="Keep your hand in order"><small>Sort hand</small><span><button class="${SV.hsort==='cost'?'on':''}" data-act="hsort" data-v="cost">Cost</button><button class="${SV.hsort==='fam'?'on':''}" data-act="hsort" data-v="fam">Family</button></span></span>${F.state==='won'?`<button class="hend go htreat" data-act="reward" aria-label="Collect your treats">${TI}</button>`:hb?hpd[1].replace('class="','class="hdisc '):`<button class="hend${hdone?' go':''}" data-act="end" ${F.state==='play'&&!ui.busy?'':'disabled'}>${F.turn>=F.turns?'End last turn':'End turn'}</button>`}</div>`;
   /* The left box under the hand is Play while a hand card is picked; otherwise it is Scheme (the picked cats) or Scheme all (owner, 20 December 2026). The panel keeps End turn. */
   const pacts=endm||ctx||'';
-  return `<div class="fight pnl">${panelHTML({bd,kind:bd.boss?'boss':'',label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+bd.hn,name:rule?(F.bd.shapes&&!F.bd.loop?'Bakeneko as '+rule.b.replace(/^The /,'the '):rule.b):bd.name,rule:rule?`<button class="prule${ui.pinfo&&ui.pinfo.t==='rule'?' on':''}" data-act="rule">${rule.n}</button>`:'',score:sbar,acts:pacts,en:[me.energy,emax],turns:`${F.turn}<s> of ${F.turns}</s>`,disc:F.swaps|0,napped:F.lost|0})}${head}
+  return `<div class="fight pnl">${panelHTML({bd,kind:bd.boss?'boss':'',label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+bd.hn,name:rule?(F.bd.shapes&&!F.bd.loop?'Bakeneko as '+rule.b.replace(/^The /,'the '):rule.b):bd.name,rule:rule?`<button class="prule${ui.pinfo&&ui.pinfo.t==='rule'?' on':''}" data-act="rule">${rule.n}</button>`:'',score:sbar,acts:pacts,en:[me.energy,emax],turns:Math.max(0,F.turns-F.turn+1),disc:F.swaps|0,napped:F.lost|0})}${head}
     ${legCardsHTML(F,sel)}
     <div class="frow riv" style="--n:${TABLE}" aria-label="The guard cats">${rrow}${empties(rv.table.length+((fx&&fx.rgone)||[]).length,TABLE)}</div>
     ${me.amb.length||rv.amb.length?`<div class="midrow fdonly">${me.amb.length?`<div class="fdcol" aria-label="Your face-down cards"><span class="label">Yours</span>${me.amb.map((a,i)=>miniHTML(CARD[a],{cls:'fdm'+(sel&&sel.t==='f'&&sel.k==='you:'+i?' sel2':''),attr:`data-fd="you:${i}"`})).join('')}</div>`:''}${rv.amb.length?`<div class="fdcol" aria-label="The rival’s face-down cards"><span class="label">Theirs</span>${rv.amb.map((a,i)=>toy('bell')?miniHTML(CARD[a],{cls:'fdm'+(sel&&sel.t==='f'&&sel.k==='riv:'+i?' sel2':''),attr:`data-fd="riv:${i}"`}):'<span class="fd" role="img" aria-label="A rival face-down card"></span>').join('')}</div>`:''}</div>`:''}
@@ -4225,7 +4298,7 @@ function rewardView(){
   if(ui.rm){const ds=RUN.deck.map(pk);
     return `<div class="fight"><div class="card-b pickv"><div class="pside"><h2>Remove a card</h2><p>Tap one card to take it out of your deck for the rest of the run. This uses one treat.</p>${soon}<div class="row"><button class="ghost" data-act="rmback">Back</button></div></div>
       <div class="dk">${ds.map((h,i)=>({h,i})).sort((x,y)=>CARD[x.h.id].cost-CARD[y.h.id].cost).map(({h,i})=>miniHTML(CARD[h.id],{foil:h.foil,h:h,hand:true,cost:CARD[h.id].cost,attr:`data-rm="${i}"`})).join('')}</div></div></div>`;}
-  return `<div class="fight"><div class="card-b shopv s2"><div class="sside">${runPanel({bd:nb||BOARDS[RUN.board],kind:'pshop',bare:true,banner:shopSign(),label:'',rule:()=>br?`<button class="prule" data-pop="boss:0">${nb&&nb.boss?br.n:'Boss: '+br.b}</button>`:'',acts:''})}${toyBarHTML(true,true)}${toyInfoHTML(null)}
+  return `<div class="fight"><div class="card-b shopv s2"><div class="sside">${runPanel({bd:nb||BOARDS[RUN.board],kind:'pshop',head:shopSign(),label:'',rule:()=>br?`<button class="prule" data-pop="boss:0">${nb&&nb.boss?br.n:'Boss: '+br.b}</button>`:'',acts:''})}${toyBarHTML(true,true)}${toyInfoHTML(null)}
     ${ui.roll||ui.note?'<div class="rollv" data-act="rollok" role="dialog">':''}${ui.roll?`<p class="rolled ${ui.roll.r}"><b>${ui.roll.r==='none'?'No luck.':ED[ui.roll.r].n+'!'}</b> ${ui.roll.r==='none'?`Your ${CARD[ui.roll.id].name} stays as it was.`:`Your ${CARD[ui.roll.id].name} is now ${ED[ui.roll.r].n}: ${ED[ui.roll.r].d}`}</p>`:ui.note?`<p class="rolled ok">${ui.note}</p>`:''}${ui.roll||ui.note?'</div>':''}
     <p class="turnhint">Turn your phone sideways to see the whole shop at once and to drag things.</p></div>
     <div class="smain">${myLegHTML()}
@@ -4379,7 +4452,7 @@ function introView(){
   else if(ui.itip==='plans'&&patOn(RUN))tip=`<div class="ovl" data-itip="plans">${runInfoHTML(RUN,'data-itip="plans"')}</div>`;
   else if(ui.itip==='plans'&&hasPlan)tip=`<div class="info itip"><div class="ih"><b>Plans</b><span class="muted">What you have rehearsed</span>${close}</div><p>${planLine(RUN)}</p></div>`;
   else if(ui.itip==='end'&&later.length)tip=`<div class="info itip"><div class="ih"><b>Waiting at the end</b><span class="muted">The three hardest bosses</span>${close}</div><ul>${later.map(b=>`<li><b>Round ${b.house+1}: ${RULES[b.rule].b}.</b> ${RULES[b.rule].n}: ${RULES[b.rule].t}</li>`).join('')}</ul></div>`;
-  return `<div class="card-b intro i2${(RUN.legs||[]).length?'':' nl'}"><div class="iside">${runPanel({bd,label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+(bd.house<ROUNDS?bd.hn:roundLabel(bd)),rule:R=>R?`<button class="prule${ui.itip==='m'+RUN.board?' on':''}" data-itip="m${RUN.board}">${R.n}</button>`:'',extra:pawsHTML(),acts:''})}</div>
+  return `<div class="card-b intro i2${(RUN.legs||[]).length?'':' nl'}"><div class="iside">${runPanel({bd,label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+(bd.house<ROUNDS?bd.hn:roundLabel(bd)),rule:R=>R?`<button class="prule${ui.itip==='m'+RUN.board?' on':''}" data-itip="m${RUN.board}">${R.n}</button>`:'',paws:pawsHTML(),acts:''})}</div>
     <div class="mpanels">${bl.map(panel).join('')}</div>
     <div class="mine">${(RUN.legs||[]).length?`<p class="label" style="margin:0">Your legendary cats</p>${legCardsHTML(null,ui.legtip?{t:'l',id:ui.legtip}:null)}`:''}${toyBarHTML(true,true)}${toyInfoHTML(null)}${ui.legtip&&LEG[ui.legtip]&&LEGS.includes(ui.legtip)?legInfo(ui.legtip,null):''}${tip}</div>
     ${overlay()}</div>`;
