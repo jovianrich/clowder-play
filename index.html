@@ -1420,15 +1420,15 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .hbar .hsort button{font-size:.58rem;padding:0 3px;line-height:1.3}
 .infight main>.fight.pnl>.frow{justify-content:center!important}
 .infight main>.fight.pnl>.lgcards{justify-content:center!important}
-.infight main>.fight.pnl>.fhand,.infight main>.fight.pnl>.hbar{margin-left:38px;margin-right:38px}
-.infight main>.fight.pnl>.frow{margin-left:38px!important;margin-right:38px!important}
+.infight main>.fight.pnl>.fhand,.infight main>.fight.pnl>.hbar{margin-left:0;margin-right:36px}
+.infight main>.fight.pnl>.frow{margin-left:0!important;margin-right:36px!important}
 /* Legends and guards are centred as a group, however many there are; the guards' band is only as wide as the guards still there. */
-:root{--cx:calc((8px + max(200px,(100vw - 32px)*.31) + 100vw)/2)}
+:root{--cx:calc((8px + max(200px,(100vw - 32px)*.31) + 100vw)/2 - 18px)}   /* the middle of the space between the panel and the strip kept free on the right for toys and the deck */
 .infight main>.fight>.lgcards .lgc.empty,.intro .mine>.lgcards .lgc.empty,.shopv .shoprow.myleg>.tw:has(.tile.slot),.packv .shoprow.myleg>.tw:has(.tile.slot){display:none!important}
 .infight main>.fight>.lgcards,.intro .mine>.lgcards,.shopv .shoprow.myleg,.packv .shoprow.myleg{left:var(--cx)!important;right:auto!important;transform:translateX(-50%)!important;margin-left:0!important;width:max-content!important}
 .infight main>.fight>.lgcards:not(.n6):not(.n7):not(.n8)>*+*,.intro .mine>.lgcards:not(.n6):not(.n7):not(.n8)>*+*,.shoprow.myleg>*+*{margin-left:8px!important}
 .infight main>.fight.pnl>.frow.riv .slot.empty{display:none!important}
-.infight main>.fight.pnl>.frow.riv{width:max-content;max-width:calc(100% - 76px);justify-self:center;margin-left:0!important;margin-right:0!important;padding-left:8px;padding-right:8px;border-radius:14px}
+.infight main>.fight.pnl>.frow.riv{width:max-content;max-width:calc(100% - 76px);justify-self:center;margin-left:0!important;margin-right:36px!important;padding-left:8px;padding-right:8px;border-radius:14px}
 .infight main>.fight.pnl>.frow.riv:not(:has(.slot:not(.empty))){visibility:hidden}
 /* The deck sits on the table beside the hand: a face-down pile with how many cards are left. */
 .fdeck{all:unset;cursor:pointer;grid-column:2;grid-row:4;justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:center;gap:1px;margin:0 3px 4px 0;position:relative;z-index:5}
@@ -1450,6 +1450,8 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 @media (orientation:landscape) and (max-height:520px){
 .infight main>.fight.pnl:not(:has(.frow.riv .slot:not(.empty)))>.frow.you{--s:min(160px,calc((68vw - 48px)/var(--n)*1.4),21.5vh)!important}
 }
+
+@media (orientation:landscape) and (max-height:520px){.shopv.s2>.smain{padding-left:6px;box-sizing:border-box}}
 </style>
 
 <div class="wrap">
