@@ -1407,6 +1407,9 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 :is(.infight main>.fight.pnl>.ipan,.iside>.ipan,.sside>.ipan):has(.pacts:not(:empty)) .phead small{display:block}
 }
 
+
+.fdeck{display:none}
+@media (orientation:landscape) and (max-height:520px){.infight main>.fight.pnl>.fdeck{display:flex}}
 /* Smaller buttons under the hand; guards, your cats and the legends centred over the hand (owner, 21 December 2026). */
 @media (orientation:landscape) and (max-height:520px){
 .hbar>button,.hbar .hend,.hbar .hsort{height:22px!important;min-height:22px!important}
@@ -1417,10 +1420,31 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .hbar .hsort button{font-size:.58rem;padding:0 3px;line-height:1.3}
 .infight main>.fight.pnl>.frow{justify-content:center!important}
 .infight main>.fight.pnl>.lgcards{justify-content:center!important}
-.infight main>.fight.pnl>.fhand,.infight main>.fight.pnl>.hbar{margin-right:36px}
+.infight main>.fight.pnl>.fhand,.infight main>.fight.pnl>.hbar{margin-left:38px;margin-right:38px}
+.infight main>.fight.pnl>.frow{margin-left:38px!important;margin-right:38px!important}
+/* Legends and guards are centred as a group, however many there are; the guards' band is only as wide as the guards still there. */
+:root{--cx:calc((8px + max(200px,(100vw - 32px)*.31) + 100vw)/2)}
+.infight main>.fight>.lgcards .lgc.empty,.intro .mine>.lgcards .lgc.empty,.shopv .shoprow.myleg>.tw:has(.tile.slot),.packv .shoprow.myleg>.tw:has(.tile.slot){display:none!important}
+.infight main>.fight>.lgcards,.intro .mine>.lgcards,.shopv .shoprow.myleg,.packv .shoprow.myleg{left:var(--cx)!important;right:auto!important;transform:translateX(-50%)!important;margin-left:0!important;width:max-content!important}
+.infight main>.fight>.lgcards:not(.n6):not(.n7):not(.n8)>*+*,.intro .mine>.lgcards:not(.n6):not(.n7):not(.n8)>*+*,.shoprow.myleg>*+*{margin-left:8px!important}
+.infight main>.fight.pnl>.frow.riv .slot.empty{display:none!important}
+.infight main>.fight.pnl>.frow.riv{width:max-content;max-width:calc(100% - 76px);justify-self:center;margin-left:0!important;margin-right:0!important;padding-left:8px;padding-right:8px;border-radius:14px}
+.infight main>.fight.pnl>.frow.riv:not(:has(.slot:not(.empty))){visibility:hidden}
+/* The deck sits on the table beside the hand: a face-down pile with how many cards are left. */
+.fdeck{all:unset;cursor:pointer;grid-column:2;grid-row:4;justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:center;gap:1px;margin:0 3px 4px 0;position:relative;z-index:5}
+.fdeck i{display:block;width:30px;aspect-ratio:5/7;border-radius:5px;background:repeating-linear-gradient(45deg,#3A2E5C 0 4px,#4A3C74 4px 8px);border:2px solid #E9E3F7;box-shadow:2px 2px 0 #2A2144,4px 4px 0 #1D1730}
+.fdeck small{font-size:.5rem;font-weight:800;color:var(--muted);margin-top:4px;white-space:nowrap}
 }
 
 @media (orientation:landscape) and (max-height:520px) and (max-width:640px){.hbar .hsort>small{display:none!important}.hbar>button{font-size:.62rem;padding:0 4px}.infight main>.fight.pnl>.hbar{gap:5px}}
+
+@media (orientation:landscape) and (max-height:520px){
+.ipan .phead:not(.sign) .pnm{display:flex!important;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0}
+.ipan .phead:not(.sign) .pnm>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ipan .phead:not(.sign) .prule{flex:none;white-space:nowrap}
+.infight main>.fight.pnl>.frow.riv .slot{width:auto!important;min-width:var(--s);flex:none}
+.infight main>.fight.pnl>.frow.riv{gap:10px}
+}
 </style>
 
 <div class="wrap">
@@ -4275,7 +4299,7 @@ function fightView(){
     <div class="frow riv" style="--n:${TABLE}" aria-label="The guard cats">${rrow}${empties(rv.table.length+((fx&&fx.rgone)||[]).length,TABLE)}</div>
     ${me.amb.length||rv.amb.length?`<div class="midrow fdonly">${me.amb.length?`<div class="fdcol" aria-label="Your face-down cards"><span class="label">Yours</span>${me.amb.map((a,i)=>miniHTML(CARD[a],{cls:'fdm'+(sel&&sel.t==='f'&&sel.k==='you:'+i?' sel2':''),attr:`data-fd="you:${i}"`})).join('')}</div>`:''}${rv.amb.length?`<div class="fdcol" aria-label="The rival’s face-down cards"><span class="label">Theirs</span>${rv.amb.map((a,i)=>toy('bell')?miniHTML(CARD[a],{cls:'fdm'+(sel&&sel.t==='f'&&sel.k==='riv:'+i?' sel2':''),attr:`data-fd="riv:${i}"`}):'<span class="fd" role="img" aria-label="A rival face-down card"></span>').join('')}</div>`:''}</div>`:''}
     <div class="frow you" style="--n:${TABLE}" aria-label="Your ${TABLE} places for cats">${yrow}</div>
-    <div class="fhand" style="--n:${hn};--m:${Math.max(1,hn-1)}">${hand||'<span class="muted" style="align-self:center">No cards in hand.</span>'}</div>
+    <div class="fhand" style="--n:${hn};--m:${Math.max(1,hn-1)}">${hand||'<span class="muted" style="align-self:center">No cards in hand.</span>'}</div><button class="fdeck" data-act="deck" aria-label="Your deck: ${G.you.deck.length} of ${(F.all||[]).length} cards left"><i></i><small>${G.you.deck.length}/${(F.all||[]).length}</small></button>
     ${hbar}${toyBarHTML(false,true)}${cpopHTML(mid,ui.busy,anc)}${note&&!mid?`<div class="ptoast" role="status">${note}</div>`:''}
     ${overlay()}</div>`;
 }
