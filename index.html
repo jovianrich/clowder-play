@@ -1318,6 +1318,8 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .sside .ipan .pwho{margin-top:auto!important}
 .mc.stuck::before,.mc:has(>.mc-lv)::before{transform:translateZ(-1px) translateX(7%) rotate(11deg);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.45);filter:brightness(.9)}
 .mc>.bk3{transform:translateZ(-2px) translateX(-7%) rotate(-11deg);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.45)}
+
+.frow.you .mc.valid{outline:3px solid #FFD84A!important;outline-offset:3px;box-shadow:0 0 0 2px #10141c,0 0 12px 6px rgba(255,216,74,.65)!important;z-index:3}
 </style>
 
 <div class="wrap">
@@ -4404,7 +4406,7 @@ function toyView(){const full=legFull(RUN);
    copy of itself in a phone-sized frame (STAGEH tall, between STAGEMIN and STAGEMAX times as wide) and scales the
    frame up to fill the window. The copy (INNER) is the game. If the copy does not start within 3 seconds, the page
    draws the game itself, in the old computer layout. */
-const STAGEH=375,STAGEMIN=1.78,STAGEMAX=2.3;
+const STAGEH=347,STAGEMIN=736/347,STAGEMAX=736/347;   // locked to the owner's phone shape (owner, 21 December 2026), so a computer shows exactly the phone view
 const INNER=typeof document!=='undefined'&&document.documentElement.hasAttribute('data-inner');
 const SHELL=typeof document!=='undefined'&&!INNER&&innerHeight>520&&innerWidth>innerHeight;
 function bootUI(){
