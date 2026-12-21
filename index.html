@@ -1476,7 +1476,7 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 button.reroll{background:#6FAE7F!important;color:#10241A!important}button.reroll .ti{color:#10241A!important}
 
 html body .wrap.infight main>.fight.pnl>.hbar{gap:5px}
-html body .wrap.infight main>.fight.pnl>.hbar>button{flex:0 0 auto!important;height:18px!important;min-height:0!important;width:70px!important;min-width:0!important;font-size:.66rem!important;padding:0 6px!important;text-transform:lowercase;line-height:1!important;white-space:nowrap}
+html body .wrap.infight main>.fight.pnl>.hbar>button{flex:0 0 auto!important;height:18px!important;min-height:0!important;width:70px!important;min-width:0!important;font-size:.66rem!important;padding:0 6px!important;line-height:1!important;white-space:nowrap}
 html body .wrap.infight main>.fight.pnl>.hbar>button small{font-size:.5rem!important;margin-left:3px;display:inline!important}
 html body .wrap.infight main>.fight.pnl>.hbar>.hsort1{width:44px!important;border-radius:7px;border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:800;cursor:pointer}
 
@@ -1506,6 +1506,14 @@ html body .wrap.infight main>.fight.pnl>.hbar>.hsort1{width:44px!important;borde
 .ipan .ptgt .paws{display:flex!important;width:100%;box-sizing:border-box;justify-content:space-between;gap:0!important;padding:0 2px;min-width:0}
 html body .wrap .ipan .ptgt .paws .paw:not(#z#z){padding:0!important;flex:0 0 auto!important;height:min(16px,calc((var(--pw) - 40px)/9))!important;min-height:0!important;width:min(16px,calc((var(--pw) - 40px)/9))!important;min-width:0!important;margin:0!important}
 .ipan .ptgt .paws .paw svg{width:min(14px,calc((var(--pw) - 40px)/9 - 3px));height:auto}
+
+html body .wrap.infight main>.fight.pnl>.hbar>button{box-shadow:none!important;border:0!important;text-shadow:none!important;filter:none!important;transform:none!important;color:#fff!important}
+html body .wrap.infight main>.fight.pnl>.hbar>.hplay{background:#7C3BC0!important}
+html body .wrap.infight main>.fight.pnl>.hbar>.hsort1{background:#1B6B6B!important}
+html body .wrap.infight main>.fight.pnl>.hbar>.hend{background:#2F5E9E!important}
+html body .wrap.infight main>.fight.pnl>.hbar>.hend.htreat{background:#F2B705!important;color:#2A2000!important}
+html body .wrap.infight main>.fight.pnl>.hbar>.hdisc{background:#B8431F!important}
+html body .wrap.infight main>.fight.pnl>.hbar>button:disabled{opacity:.4!important}
 </style>
 
 <div class="wrap">
@@ -4352,7 +4360,7 @@ function fightView(){
   const hlive=F.state==='play'&&!ui.busy,hpd=hb?[schAll,hb.split('</button>').filter(Boolean).map(x=>x+'</button>')[1]]:[sch||schAll,`<button class="ghost" disabled>Discard${hlive?`<small>${F.swaps|0} left</small>`:''}</button>`];
   /* Nothing left to do (no card in hand can be paid for, no cat can scheme) and no hand card picked: the right box is End turn in place of Discard (owner, 20 December 2026). */
   const hdone=hlive&&!hb&&!me.table.some(c=>canScheme(G,'you',c))&&!me.hand.some(h=>costOf(G,'you',h)<=me.energy&&!blocked(F,h,false));
-  const hbar=`<div class="hbar">${hpd[0].replace('class="','class="hplay ').replace(/>Scheme[^<]*</,'>scheme<')}<button class="hsort1${SV.hsort?' on':''}" data-act="hsort" data-v="${SV.hsort==='cost'?'fam':'cost'}" aria-label="Sort your hand by ${SV.hsort==='cost'?'family':'cost'}">sort</button>${F.state==='won'?`<button class="hend go htreat" data-act="reward" aria-label="Collect your treats">${TI}</button>`:hb?hpd[1].replace('class="','class="hdisc '):`<button class="hend${hdone?' go':''}" data-act="end" ${F.state==='play'&&!ui.busy?'':'disabled'}>next</button>`}</div>`;
+  const hbar=`<div class="hbar">${hpd[0].replace('class="','class="hplay ').replace(/>Scheme[^<]*</,'>Scheme<')}<button class="hsort1${SV.hsort?' on':''}" data-act="hsort" data-v="${SV.hsort==='cost'?'fam':'cost'}" aria-label="Sort your hand by ${SV.hsort==='cost'?'family':'cost'}">Sort</button>${F.state==='won'?`<button class="hend go htreat" data-act="reward" aria-label="Collect your treats">${TI}</button>`:hb?hpd[1].replace('class="','class="hdisc ').replace(/>Discard[^<]*(<small>[^<]*<\/small>)?</,'>'+(F.swaps|0)+' Discard<'):`<button class="hend${hdone?' go':''}" data-act="end" ${F.state==='play'&&!ui.busy?'':'disabled'}>Next</button>`}</div>`;
   /* The left box under the hand is Play while a hand card is picked; otherwise it is Scheme (the picked cats) or Scheme all (owner, 20 December 2026). The panel keeps End turn. */
   const pacts=endm||ctx||'';
   return `<div class="fight pnl">${panelHTML({bd,kind:bd.boss?'boss':'',label:(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+bd.hn,name:rule?(F.bd.shapes&&!F.bd.loop?'Bakeneko as '+rule.b.replace(/^The /,'the '):rule.b):bd.name,rule:rule?`<button class="prule${ui.pinfo&&ui.pinfo.t==='rule'?' on':''}" data-act="rule">${rule.n}</button>`:'',score:sbar,acts:pacts,en:[me.energy,emax],turns:Math.max(0,F.turns-F.turn+1),disc:F.swaps|0,napped:F.lost|0})}${head}
