@@ -1431,8 +1431,8 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .infight main>.fight.pnl>.frow.riv{width:max-content;max-width:calc(100% - 76px);justify-self:center;margin-left:0!important;margin-right:36px!important;padding-left:8px;padding-right:8px;border-radius:14px}
 .infight main>.fight.pnl>.frow.riv:not(:has(.slot:not(.empty))){visibility:hidden}
 /* The deck sits on the table beside the hand: a face-down pile with how many cards are left. */
-.fdeck{all:unset;cursor:pointer;grid-column:2;grid-row:4;justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:center;gap:1px;margin:0 3px 4px 0;position:relative;z-index:5}
-.fdeck i{display:block;width:30px;aspect-ratio:5/7;border-radius:5px;background:repeating-linear-gradient(45deg,#3A2E5C 0 4px,#4A3C74 4px 8px);border:2px solid #E9E3F7;box-shadow:2px 2px 0 #2A2144,4px 4px 0 #1D1730}
+.fdeck{all:unset;cursor:pointer;grid-column:2;grid-row:3;justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:center;gap:1px;margin:0 6px 2px 0;position:relative;z-index:2}
+.fdeck i{display:block;width:var(--dkw,53px);aspect-ratio:5/7;border-radius:5px;background:repeating-linear-gradient(45deg,#3A2E5C 0 4px,#4A3C74 4px 8px);border:2px solid #E9E3F7;box-shadow:2px 2px 0 #2A2144,4px 4px 0 #1D1730}
 .fdeck small{font-size:.5rem;font-weight:800;color:var(--muted);margin-top:4px;white-space:nowrap}
 }
 
@@ -4399,7 +4399,7 @@ function showUnlock(){const c=COL(),q=(c.fresh||[]).filter(k=>LEG[k]);if(!q.leng
 function fitClear(){const dk=document.querySelector('.card-b.clr>.dk');if(!dk)return;dk.style.removeProperty('--s');if(!matchMedia('(orientation:landscape) and (max-height:520px)').matches)return;
   const cs=getComputedStyle(dk),n=dk.children.length,W=dk.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=dk.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),g=6;for(let s=92;s>=22;s-=1){const w=s*5/7,cols=Math.max(1,Math.floor((W+g)/(w+g))),rows=Math.ceil(n/cols);if(rows*(s+g)-g<=H||s===22){dk.style.setProperty('--s',s+'px');break;}}}
 if(typeof window!=='undefined')window.addEventListener('resize',()=>{try{fitClear();}catch(e){}});
-function render(){render0();if(EGGQ){EGGQ=0;meow();}fitClear();alignLegs();placePop();placeCpop();if(ui.tab==='col'){fitLines();fitBinder();}showUnlock();
+function render(){render0();if(EGGQ){EGGQ=0;meow();}fitClear();alignLegs();{const d=document.querySelector('.fdeck'),h=document.querySelector('.fhand .mc')||document.querySelector('.lgc:not(.empty)');if(d&&h&&h.offsetWidth)d.style.setProperty('--dkw',h.offsetWidth+'px');}placePop();placeCpop();if(ui.tab==='col'){fitLines();fitBinder();}showUnlock();
   // An Epic that has just arrived through The Lost Chapter is shown as a whole card at once.
   if(RUN&&RUN.epicNew&&LEG[RUN.epicNew]&&ui.inrun&&ui.tab==='play'){const id=RUN.epicNew;RUN.epicNew=null;save();openZoomItem('leg:'+id);}}
 // The legendary cats stand in line with the places on your side of the table: one above each place while there are no
