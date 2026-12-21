@@ -1445,6 +1445,11 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .infight main>.fight.pnl>.frow.riv .slot{width:auto!important;min-width:var(--s);flex:none}
 .infight main>.fight.pnl>.frow.riv{gap:10px}
 }
+
+/* With no guards on the table your cats are drawn as large as the hand's cards (owner, 21 December 2026). */
+@media (orientation:landscape) and (max-height:520px){
+.infight main>.fight.pnl:not(:has(.frow.riv .slot:not(.empty)))>.frow.you{--s:min(160px,calc((68vw - 48px)/var(--n)*1.4),21.5vh)!important}
+}
 </style>
 
 <div class="wrap">
