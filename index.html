@@ -1466,6 +1466,8 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 }
 
 @media (orientation:landscape) and (max-height:520px){.infight main>.fight.pnl>.frow.you{padding-inline:calc(var(--dkw,53px) - 22px)!important;box-sizing:border-box}.infight main>.fight.pnl>.frow.you>.slot{flex:1 1 0!important;min-width:0!important;max-width:var(--s)}}
+
+@media (orientation:landscape) and (max-height:520px){.infight main>.fight.pnl:not(:has(.frow.riv .slot:not(.empty)))>.frow.you{--s:min(170px,34vh,calc((100vw - 32px - max(200px,(100vw - 32px)*.31) - 70px - 2*(var(--dkw,53px) - 22px))/5*1.4))!important;align-self:center!important}}
 </style>
 
 <div class="wrap">
