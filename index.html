@@ -4208,7 +4208,7 @@ function panelHTML(o){const ct=(l,v,k)=>`<div class="pct ${k||''}"><b>${v}</b><s
     ${o.head?`<div class="phead sign">${o.head}</div>${tg2}`:`<div class="phead ${o.kind||''}"><small>${o.label}</small><span class="pnm"><b>${o.name}</b>${o.rule||''}</span></div>${tg2}`}${sc.replace(TRK,'')}<div class="pacts">${o.acts||''}</div>
     <div class="pwide"><div class="pw">${pipRow('en','<i class="ep"></i>','<i class="ep off"></i>',o.en[0],o.en[1],'Energy')}</div><div class="pw">${pipRow('he','<i class="hp">♥</i>','<i class="hp off">♥</i>',RUN.lives,maxLives(RUN),'Hearts')}</div></div>
     <div class="pcts">${ct('Hands',o.turns,'di')}<div class="pct tr" role="img" aria-label="${RUN.picks||0} treats"><b>${RUN.picks||0}</b>${TI}</div>${ct('Discards',o.disc,'di')}</div>
-    <div class="pbtns"><button class="ghost small" data-act="pats">Run info</button><button class="ghost small" data-act="deck">Deck</button><button class="ghost small" data-act="opts">Options</button></div>
+    <div class="pbtns"><button class="ghost small" data-act="pats">Run info</button><button class="ghost small" data-act="opts">Options</button></div>
     <div class="pwho">${me?avatarHTML(me):'<i></i>'}<span class="pid"><b>${me?me.name:''}</b><span>${lvlName(RUN.level|0)}</span></span><span class="prd">Round<b>${bd.house<ROUNDS?`${bd.house+1}<s> / ${ROUNDS}</s>`:'∞'}</b></span></div></aside>`;}
 // The same panel away from a match: the score is 0 against the next target and Points × Purr is dimmed.
 const SHOPNAME='Meow Mart';   // the shop's name (owner, 20 December 2026)
