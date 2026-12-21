@@ -1324,6 +1324,16 @@ html.shell,html.shell body{overflow:hidden!important;height:100%;margin:0;paddin
 .ipan .paws{margin-left:0;width:100%;box-sizing:border-box;padding:0 5px;justify-content:space-between;gap:0}
 .ipan .paws .paw{flex:0 1 1.35em;min-width:0}
 @media (orientation:landscape) and (max-height:520px){.intro.i2 .lgcards{margin-left:13px!important}}
+
+@media (orientation:landscape) and (max-height:520px){
+.infight main>.fight.pnl>.hbar{justify-content:center;gap:8px}
+.hbar>button{min-height:27px;height:27px;flex:0 1 112px;font-size:.76rem;padding:0 8px;border-radius:8px}
+.hbar .hend{flex:0 1 112px;font-size:.8rem;border-radius:8px;height:27px;min-height:27px}
+.hbar .hsort{height:27px;min-height:27px;flex:0 0 auto;flex-direction:row;align-items:center;gap:4px;padding:0 5px;box-sizing:border-box}
+.hbar .hsort>small{display:block;font-size:.5rem;white-space:nowrap}
+.infight main>.fight.pnl>.hbar{align-items:center}
+.hbar>button small{display:inline;margin-left:4px}
+}
 </style>
 
 <div class="wrap">
@@ -4513,7 +4523,7 @@ function sdDo(pop){const [t,v]=pop.split(':'),i=+v;ui.pop=null;ui.dropsure=null;
 document.addEventListener('pointerdown',e=>{sdEnd();if(sdrag&&sdrag.sit)clearTimeout(sdrag.sit);sdrag=null;if(e.button>0||!RUN||!ui.inrun||ui.tab!=='play'||!['reward','toy','pack','gift'].includes(RUN.phase)||ui.rm||ui.gild||ui.apply!=null||ui.ovl)return;
   const el=e.target.closest('.shopv [data-pop],.packv [data-pop],.giftv [data-gsel]');if(!el)return;sdrag={x:e.clientX,y:e.clientY,el,pop:el.dataset.pop||'gift:'+el.dataset.gsel,ghost:null};});
 document.addEventListener('pointermove',e=>{if(!sdrag)return;
-  if(!sdrag.ghost){if(Math.hypot(e.clientX-sdrag.x,e.clientY-sdrag.y)<10||(lp&&lp.fired))return;
+  if(!sdrag.ghost){if(Math.hypot(e.clientX-sdrag.x,e.clientY-sdrag.y)<10)return;if(lp&&lp.fired){if(Math.hypot(e.clientX-sdrag.x,e.clientY-sdrag.y)<24)return;closeZoom();}   /* a press that paused long enough to open the large card can still become a drag (a mouse often pauses first) */
     const I=sdInfo(sdrag.pop);if(!I){sdrag=null;return;}sdrag.I=I;
     /* One box for everything, in the middle of the table (owner, 20 December 2026; before, legendary cats went up to the row and the box moved to the far side from the finger). A drop still needs a real drag of 40 pixels, so a wobbly tap takes nothing. */
     if(I.zone==='leg'){I.zone='box';I.head=I.head||'Keep this one';I.sub='Drop here to add it to your row';}
