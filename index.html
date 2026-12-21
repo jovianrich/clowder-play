@@ -4657,7 +4657,7 @@ function dropAt(x,y){
   // A card let go with at least half of it over your row counts as dropped on the row, at the nearest place or cat,
   // even when a hand card is under the finger (the hand overlaps the bottom of the row). Owner, 20 December 2026.
   if(src.t==='h'&&!on('.frow')&&!on('.mid2')){const row=document.querySelector('.frow.you'),R=row&&row.getBoundingClientRect(),h=drag.h||0;
-    if(R&&h&&Math.min(y+h*.4,R.bottom)-Math.max(y-h*.6,R.top)>=h*.45){let best=null,bd=1e9;row.querySelectorAll('[data-c],[data-slot]').forEach(el=>{const q=el.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-x);if(d<bd){bd=d;best=el;}});at=best||row;}}
+    if(R&&h&&x>=R.left-6&&x<=R.right+6&&Math.min(y+h*.4,R.bottom)-Math.max(y-h*.6,R.top)>=h*.45){let best=null,bd=1e9;row.querySelectorAll('[data-c],[data-slot]').forEach(el=>{const q=el.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-x);if(d<bd){bd=d;best=el;}});at=best||row;}}
   const rc=on('[data-r]'),yc=on('.frow.you [data-c]'),ruid=rc?+rc.dataset.r:null,yuid=yc?+yc.dataset.c:null;
   if(src.t==='c'){if(ruid!=null){ui.msg=fxDo(()=>fChallenge(F,src.uid,ruid));ui.sel=ui.msg?src:null;}else if(on('.scorebar')){ui.msg=fxDo(()=>fScheme(F,src.uid));ui.sel=ui.msg?src:null;}return;}
   const h=G.you.hand[src.i];if(!h)return;const d=CARD[h.id],tg=d.type==='trick'?soloTargets(h.id):null;
