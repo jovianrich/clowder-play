@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Clowder: Prototype C (three turns)</title><meta name="claude:search" content="A one-player card game about cat breeds, a prototype of Clowder. You play cat cards and scheme with them to beat a target score in three turns, through nine houses with a boss in each, and buy cards, packs and legendary cats between matches. Flat cartoon cat cards, laid out for a phone held sideways. A roguelike deck-builder."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clowder"><meta name="theme-color" content="#10141c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Clowder: Legends</title><meta name="claude:search" content="A one-player card game about cat breeds, an offshoot of Clowder. You play cat cards and scheme with them to beat a target score in three turns, through nine houses with a boss in each, and buy cards, packs and legendary cats between matches. Flat cartoon cat cards, laid out for a phone held sideways. A roguelike deck-builder."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clowder: Legends"><meta name="theme-color" content="#10141c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"></head><body>
 <style>
 /* Layout: a cat-show bench. Rival's household across the top, yours below, the match log and
    action bar between them, your hand as a strip along the bottom. Rarity is a show-ribbon band;
@@ -722,6 +722,13 @@ button.go.alt{background:#7C3BC0;color:#fff}button.go small,button.ghost small{d
 }
 @media (prefers-color-scheme:dark){.seec{color:#C9A6F5}}
 .basics{font-size:1.05rem;margin:0}
+.hline{margin:0}.hline button{border:0;background:none;padding:0 2px;color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap}
+/* the story by the fire: the same colours in light and dark; sizes from the screen */
+.tstory{position:fixed;inset:0;z-index:200;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:3vh max(5vw,env(safe-area-inset-right,0px)) 3vh max(5vw,env(safe-area-inset-left,0px));text-align:center;color:#FFF1DC;background:radial-gradient(ellipse 75% 60% at 50% 24%,#7A3A16,#3A1C1C 55%,#1E1426);animation:tsin .5s ease both}@keyframes tsin{from{opacity:.1}to{opacity:1}}@media (prefers-reduced-motion:reduce){.tstory{animation:none}}
+.tsart{--c:min(8.8vw,20vh);flex:none;display:flex;justify-content:center;align-items:flex-end;gap:min(1vw,10px)}.tsart i{display:block;flex:none;width:var(--c);height:var(--c);filter:brightness(.72) sepia(.25)}.tsart svg{display:block;width:100%;height:100%}.tsart .tsme,.tsart .tsfire{width:calc(var(--c)*1.5);height:calc(var(--c)*1.5);filter:none}.tsart .tsme .pav{width:100%!important;height:100%!important;background:none!important;border:0!important;border-radius:0}.tsart .tsfire{filter:drop-shadow(0 0 18px #F9A03F)}
+.tstx{max-width:640px;display:flex;flex-direction:column;align-items:center;gap:min(2.6vh,16px)}.tstory h2{margin:0;font-size:clamp(1rem,4.6vh,1.5rem);line-height:1.2;text-wrap:balance}.tstory p{margin:0;font-size:clamp(.84rem,3.8vh,1.1rem);line-height:1.35;text-wrap:pretty}.tstory .go{padding:9px 34px}
+@media (max-height:300px){.tsart{--c:min(8.8vw,15vh)}.tstory{gap:6px;padding-block:5px}.tstx{gap:5px}.tstory .go{padding:5px 28px}.stack.home.mid .hmain .basics{display:none}}
+@media (orientation:portrait){.tsart{--c:11vw}.tsart i:first-child,.tsart i:last-child{display:none}}
 .turnme{display:none;position:fixed;inset:0;z-index:300;background:var(--bg,#E8EDF0);color:var(--ink,#1D2730);flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
 .turnme h2{margin:0;font-size:1.5rem}.turnme p{margin:0;color:var(--muted)}
 .tph{width:120px;height:120px;display:grid;place-items:center}.tph i{display:block;width:54px;height:96px;border:5px solid currentColor;border-radius:12px;box-sizing:border-box;position:relative;animation:tphturn 2.4s ease-in-out infinite}
@@ -1515,12 +1522,27 @@ html body .wrap.infight main>.fight.pnl>.hbar>.hend.htreat{background:#F2B705!im
 html body .wrap.infight main>.fight.pnl>.hbar>.hdisc{background:#B8431F!important}
 html body .wrap.infight main>.fight.pnl>.hbar>button:disabled{opacity:.4!important}
 .tile,.lgc,.mc,.gift{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}.lgcards>.lgc{touch-action:pan-y;cursor:grab}.shopv .tile.own{cursor:grab}
+/* Challenge runs */
+.stack.home .hmain .row{flex-wrap:wrap!important}
+.chs{display:flex;flex-direction:column;gap:10px}.chs p{margin:0}.chg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cht1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:10px 6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:inherit;text-align:center;position:relative;font:inherit;cursor:pointer}
+.cht1 small{position:absolute;left:8px;top:5px;font-size:.7rem;font-weight:800;opacity:.6}.cht1 .rface{width:52px;height:52px}.cht1 b{font-size:.84rem;line-height:1.1}.cht1 em{font-style:normal;font-size:.68rem;line-height:1.1;opacity:.75}
+.cht1.lk{opacity:.55;cursor:default}.cht1.dn{border-color:#2E9E5B}.cht1.dn em{color:#2E9E5B;font-weight:800;opacity:1}.cht1.on{border-color:var(--ink);border-width:2px}
+.chw{max-width:620px;gap:9px}.chw p{margin:0}.chw .cht{font-style:italic;opacity:.8}.chr{margin:0;padding-left:1.1em;list-style:none;display:grid;gap:3px}.chr li{position:relative}.chr li:before{content:'•';position:absolute;left:-.9em}.chl{margin:0;display:grid;gap:3px 14px;font-size:.86em;border-top:1px solid var(--line);padding-top:7px}.chl dt{font-weight:800;display:inline}.chl dt:after{content:': '}.chl dd{display:inline;margin:0}.chw .row{position:sticky;bottom:-16px;background:var(--bg);padding:6px 0 10px;margin-bottom:-10px}
+.chwarn{color:#C2410C}.chru{margin:0;font-size:.82em;line-height:1.25;padding:2px 0}.chnew{font-style:normal;font-size:.7em;font-weight:800;background:#C2410C;color:#fff;border-radius:99px;padding:1px 6px;margin-left:3px}.chlk{opacity:.7}.chlk .pad{vertical-align:-2px}
+.ipan .pwho .chchip{font:inherit;font-size:.62rem!important;font-weight:700;color:#6D3FC0;background:none;border:1.5px solid #6D3FC0;border-radius:99px;padding:0 7px!important;margin:0!important;min-height:0!important;width:auto!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;line-height:1.5}
+@media (prefers-color-scheme:dark){.ipan .pwho .chchip{color:#B79AF0;border-color:#B79AF0}}
+@media (orientation:portrait) and (max-width:700px){.chg{grid-template-columns:repeat(2,minmax(0,1fr))}.cht1 .rface{width:44px;height:44px}}
+@media (orientation:landscape) and (max-height:520px){.chs{gap:5px;padding:7px 12px}.chs h2{font-size:1rem;margin:0}.chs .f-top{align-items:center}.chs p{font-size:.72rem;line-height:1.2}.chg{gap:5px}.cht1{padding:4px 4px 5px;gap:2px}.cht1 .rface{width:30px;height:30px}.cht1 b{font-size:.72rem}.cht1 em{font-size:.6rem}.chw{gap:5px;font-size:.78rem;padding:10px 14px}.chw h2{font-size:1rem;margin:0}.chw .f-top{align-items:center}.chw .row{bottom:-10px;margin-bottom:-6px;padding:4px 0 6px}.chw .row button{padding:6px 12px;font-size:.8rem}.chl{padding-top:4px;gap:1px}}
+.ipan .pwho:has(.chchip) .pid{min-width:0;flex:1 1 0}.ipan .pwho:has(.chchip) .prd{flex:none}
+@media (orientation:landscape) and (max-height:300px){.chw{font-size:.7rem;gap:3px;padding:7px 12px}.chw h2{font-size:.9rem}.chw .f-top button,.chw .row button{padding:4px 10px;font-size:.72rem}.ipan .pwho .chchip{font-size:.54rem!important;line-height:1.2}.chw .row{bottom:-7px;margin-bottom:-4px;padding:3px 0 4px}}
+.ipan .pwho .chchip.lg{font-size:.53rem!important;padding:0 5px!important}
 </style>
 
 <div class="wrap">
   <header>
     <div>
-      <h1>Clowder <span class="proto">Prototype C</span></h1>
+      <h1>Clowder: Legends</h1>
       <p>Three turns to reach a target score. Legendary cats sit beside your table and make the numbers grow.</p>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
@@ -1815,7 +1837,8 @@ const walled=(G,s)=>GUARDWALL&&G[other(s)].table.some(isGuard);
 let RADARFREE=false;
 // Prototype C clears GUARDCUT: its guards take a toll from the whole turn instead of 1 off one scheme.
 let GUARDCUT=true;
-const canScheme=(G,s,c)=>!c.tired&&!c.fresh&&!c.guard&&!c.stared&&(!walled(G,s)||(RADARFREE&&def(c).k==='radar'));
+let SCHEMEBAR=null;   // Prototype C's challenges: a further reason a cat may not scheme. Not used by this game.
+const canScheme=(G,s,c)=>!(SCHEMEBAR&&SCHEMEBAR(c))&&!c.tired&&!c.fresh&&!c.guard&&!c.stared&&(!walled(G,s)||(RADARFREE&&def(c).k==='radar'));
 const canGuard=(G,s,c)=>!c.tired&&!c.fresh&&!c.guard;
 // Stare down: a ready cat spends its turn fixing one rival cat with a look. That cat cannot scheme on its owner's next turn.
 const canStare=canGuard;
@@ -2239,11 +2262,23 @@ let NOEDGE=false,BUFF=[],LEGS=[],CF=null;
 const buff=id=>BUFF.includes(id),bx=id=>buff(id)?Math.max(1,toyN(CF&&CF.rn||RUN,id)):0,leg=id=>LEGS.includes(id);
 const toy=()=>false,TOYLIST={bell:{n:''}};   // Prototype B's toys are gone; the face-down card code that asks about them is left alone
 const HANDN=7,DISCFILL=5,E0=3,LIVES=3,TURNS=3,SLOTS=5,SWAPS=3,DISCN=5;   // HANDN: the hand every turn starts with. DISCFILL: what a discard brings the hand back to. SWAPS: discards a match. DISCN: the most cards one discard can put away.
+/* ================= challenge runs (owner, 23 December 2026) =================
+   Ten runs with rules of their own, at Kitten's gentle targets. A run made from one carries RN.ch, its id; everything the rules
+   change asks chL(RN), which is empty for an ordinary run. The list is CHS, after STARTERS. L may hold:
+     cap: how many different cats may scheme in a turn.   maxcost: the biggest cat (Energy) that may be played.   swaps: discards a match.
+     turns, e0, hand: turns a match, Energy on the first turn, cards at the start of a turn.   lives: hearts.   nopay: no treats for winning.
+     noleg: no legendary cat is ever offered.   nolegs, notoys, norule: legends, toys and bosses that would break this challenge or do nothing in it.
+     gate: nobody schemes while a guard is on guard, and every match has guards.   leave: your cats go home after each turn.
+     stray: a pattern multiplies nothing; Strays multiply by stray, and strayUp more for each house beaten.   every: every match has a boss's rule.
+   C.legs are pinned: they are there from the start and cannot be let go. Nothing in a challenge run counts outside it (no level, deck, feat, find or record); winning one is 1 collection point, needed for 100%. */
+let CHMAKE=null,OFFRN=null;const CHNONE={},chOf=RN=>(RN&&RN.ch&&CHBY[RN.ch])||null,chL=RN=>{const C=chOf(RN);return C?C.L:CHNONE;},mkL=()=>CHMAKE?CHMAKE.L:CHNONE;
+const turnsOf=RN=>chL(RN).turns||TURNS,e0Of=RN=>chL(RN).e0||E0,handOf=RN=>chL(RN).hand||HANDN,pinned=(RN,id)=>{const C=chOf(RN);return !!C&&(C.legs||[]).includes(id);};
+const strayX=RN=>{const L=chL(RN);return L.stray?L.stray+(L.strayUp||0)*Math.floor(((RN&&RN.board)||0)/3):1;};
 // A starter deck may carry its own rules: hand (more cards to start a match), swaps (more discards a match), tf (targets multiplied).
-const SD=RN=>(typeof STARTERS!=='undefined'&&STARTERS[RN&&RN.starter])||{},swapsOf=RN=>Math.max(0,SWAPS+(SD(RN).swaps||0)-(lvOf(RN)>=LV.disc?1:0));
+const SD=RN=>(typeof STARTERS!=='undefined'&&STARTERS[RN&&RN.starter])||{},swapsOf=RN=>chL(RN).swaps!=null?chL(RN).swaps:Math.max(0,SWAPS+(SD(RN).swaps||0)-(lvOf(RN)>=LV.disc?1:0));
 // A Cat Tree and a Cat Tree Extension (toys) each add a place for a legendary cat; Copycat can copy either. Never more than 8.
 // Level 5 takes one place away.
-const SLOTMAX=8,slotsOf=RN=>Math.min(SLOTMAX,SLOTS+toyN(RN,'tree')+toyN(RN,'ext'))-(lvOf(RN)>=LV.slot?1:0);
+const SLOTMAX=8,slotsOf=RN=>chL(RN).noleg?((chOf(RN).legs)||[]).length:Math.min(SLOTMAX,SLOTS+toyN(RN,'tree')+toyN(RN,'ext'))-(lvOf(RN)>=LV.slot?1:0);
 // The score as it stands: what is banked, plus this turn's pile times Purr with everything that happens at the end of a turn counted in.
 const turnScore=F=>{if(F.state!=='play')return 0;let p=F.pile,u=F.purr,x=1;for(const e of endList(F)){p+=(e.r.p||0)*PTX;u+=e.r.purr||0;x*=e.r.x||1;}return Math.min(Math.floor(p*u*x)-Math.floor(Math.floor(p*u*x)*tollOf()),F.bd.rule==='tarasque'?Math.ceil(F.target/2):Infinity);};
 const score=F=>F.total+turnScore(F);
@@ -2420,7 +2455,7 @@ LEG.nine.price=5;   // sold at a Myth's price once it is unlocked
 // Epics. LOSTIDS: the ones The Lost Chapter can bring. LOSTCHANCE: the chance that any one card inside any pack is The Lost Chapter.
 // STOWCHANCE: the chance, after each match won, that The Stowaway turns up (once a run at most). It takes no place (free:1).
 const LOSTIDS=['cheshire','walked','bubastis','maiden','nine'],STOWCHANCE=1/200;let LOSTCHANCE=.003;
-const isEpic=id=>!!LEG[id]&&LEG[id].tier===4,lostPool=RN=>LOSTIDS.filter(k=>!((RN&&RN.legs)||[]).includes(k)&&!(LEG[k].lock&&!nineOpen()));
+const isEpic=id=>!!LEG[id]&&LEG[id].tier===4,lostPool=RN=>chL(RN).noleg?[]:LOSTIDS.filter(k=>!((RN&&RN.legs)||[]).includes(k)&&!(LEG[k].lock&&!nineOpen()));
 const legN=RN=>((RN&&RN.legs)||[]).filter(id=>!(LEG[id]&&LEG[id].free)).length,legFull=RN=>legN(RN)>=slotsOf(RN);
 // The Cat Maiden counts as a copy of the legend on each side of it in the row. A copy answers the same questions the
 // original does (HOOKS), so a legend that works some other way (saving a life, changing the shop) gives a copy nothing.
@@ -2429,7 +2464,7 @@ const maidenNb=RN=>{const a=(RN&&RN.legs)||[],i=a.indexOf('maiden');return i<0?[
 // Move a legend one place left (-1) or right (1) in the row.
 function moveLeg(RN,id,d){const a=(RN.legs||[]).slice(),i=a.indexOf(id),j=i+d;if(i<0||j<0||j>=a.length)return false;a[i]=a[j];a[j]=id;RN.legs=a;LEGS=a;return true;}
 // The first time an Epic is found it is announced, like every unlock.
-function epicFound(RN,id){if(typeof RUN==='undefined'||RN!==RUN||typeof SV==='undefined')return;const b=SV.best;b.legs=b.legs||{};if(!b.legs[id]){b.legs[id]=1;(b.news=b.news||[]).push('New legendary cat found: '+LEG[id].n);}}
+function epicFound(RN,id){if(typeof RUN==='undefined'||RN!==RUN||RN.ch||typeof SV==='undefined')return;const b=SV.best;b.legs=b.legs||{};if(!b.legs[id]){b.legs[id]=1;(b.news=b.news||[]).push('New legendary cat found: '+LEG[id].n);}}
 const tierN=id=>LTIER[LEG[id].tier].n;
 // What each legendary's small card shows: f, the cat picture it borrows; s, its effect in a few words (s2 once a shapeshifter has changed).
 const LEGCARD={bastet:['mau','+2 Purr a turn'],ra:['aby','+2 in challenges'],mafdet:['savannah','Guards −2 Nerve'],sphinx:['sphynx','Curious +20'],maneki:['kuril','+1 treat, 1 free card'],gotoku:['van','Saves a life, then changes'],gotoku2:['van','+2 treats a win'],imado:['kuril','Changes after 3 wins'],
@@ -2513,7 +2548,7 @@ const PATS={p1:{n:'Lone Hunter',x:1.5,s:1,t:'exactly 1 cat schemes'},p2:{n:'Litt
  p32:{n:'Full House',x:3.5,s:2,t:'5 cats scheme: 3 of one family and 2 of another'},prb:{n:'Rainbow',x:4,s:2,t:'5 cats scheme, each of a different family'},
  p5:{n:'Grand Clowder',x:5,s:2,t:'5 cats scheme, all of one family'}};
 Object.assign(PLANS,PATS);
-const PATIDS=Object.keys(PATS),PATLVL=.5,PATT=1.8,patOn=RN=>!!RN&&RN.mode==='pat',patX=(RN,id)=>PATS[id].x+PATS[id].s*planL(RN,id),planIds=RN=>patOn(RN)?PATIDS:PLANIDS;
+const PATIDS=Object.keys(PATS),PATLVL=.5,PATT=1.8,patOn=RN=>!!RN&&RN.mode==='pat',patX=(RN,id)=>chL(RN).stray?1:PATS[id].x+PATS[id].s*planL(RN,id),planIds=RN=>patOn(RN)?PATIDS:PLANIDS;
 // a: the cats in the group, each {t: family, cost, sig}. Returns the id of the best pattern they fit, or null.
 function patOf(a,RN){const n=a.length;if(!n)return null;const cnt={};a.forEach(x=>{if(x.t!=='all')cnt[x.t]=(cnt[x.t]||0)+1;});
   const ks=Object.keys(cnt).length,mx=Math.max(0,...Object.values(cnt)),one=ks<=1,diff=mx<=1,cs=a.map(x=>x.cost).sort((p,q)=>p-q),out=[];
@@ -2542,25 +2577,25 @@ const SCALESTEP={stewie:.1,sophie:.02,cheshire:.5},SCALEMAX=4,SCALECAP={cheshire
 const patNow=F=>famPlan(F).pat,patIs=(F,...ids)=>patOn(F.rn)&&ids.includes(patNow(F));
 // The pattern rehearsed most (the bigger pattern on a tie), which Tombili watches for.
 const tomPat=RN=>PATIDS.filter(k=>planL(RN,k)).sort((a,b)=>planL(RN,b)-planL(RN,a)||PATS[b].x-PATS[a].x)[0]||(TOMFALL?PATIDS.filter(k=>((RN&&RN.plays)||{})[k]).sort((a,b)=>RN.plays[b]-RN.plays[a]||PATS[b].x-PATS[a].x)[0]:null)||null;
-const patName=F=>{const id=patNow(F);return id?`${PATS[id].n} ×${fmx(patX(F.rn,id))}`:schemers(F).length?'Strays':'';};
+const patName=F=>{const id=patNow(F);return id?`${PATS[id].n} ×${fmx(patX(F.rn,id))}`:schemers(F).length?'Strays'+(chL(F.rn).stray?' ×'+fmx(strayX(F.rn)):''):'';};
 // The bot's choice: which of the ready cats to scheme with so that the whole group scores most. Returns the cats to add.
-function patPick(F,rdy){const base=schemers(F),pts=c=>schemePts(G,'you',c,true)+1,b0=(F.pile||0)/PTX+base.length,val=S=>{const id=patOf(base.concat(S.map(patCat)),F.rn);return (b0+S.reduce((n,c)=>n+pts(c),0))*(id?patX(F.rn,id):1);};
-  let best=[],bv=base.length?val([]):0;for(let m=1;m<(1<<rdy.length);m++){const S=rdy.filter((c,i)=>m>>i&1),v=val(S);if(v>bv+1e-9){bv=v;best=S;}}return best;}
+function patPick(F,rdy){const base=schemers(F),pts=c=>schemePts(G,'you',c,true)+1,b0=(F.pile||0)/PTX+base.length,val=S=>{const id=patOf(base.concat(S.map(patCat)),F.rn);return (b0+S.reduce((n,c)=>n+pts(c),0))*(id?patX(F.rn,id):strayX(F.rn));};
+  const cap=chL(F.rn).cap||9;let best=[],bv=base.length?val([]):0;for(let m=1;m<(1<<rdy.length);m++){const S=rdy.filter((c,i)=>m>>i&1);if(S.length>cap)continue;const v=val(S);if(v>bv+1e-9){bv=v;best=S;}}return best;}
 // How good a set of cats on the table could be as a group (used by the bot to choose what to play).
-function patTable(RN,cs){let bv=0;for(let m=1;m<(1<<cs.length);m++){const S=cs.filter((c,i)=>m>>i&1),id=patOf(S,RN),v=S.reduce((n,c)=>n+c.pts+1,0)*(id?patX(RN,id):1);if(v>bv)bv=v;}return bv;}
+function patTable(RN,cs){let bv=0;const cap=chL(RN).cap||9;for(let m=1;m<(1<<cs.length);m++){const S=cs.filter((c,i)=>m>>i&1);if(S.length>cap)continue;const id=patOf(S,RN),v=S.reduce((n,c)=>n+c.pts+1,0)*(id?patX(RN,id):strayX(RN));if(v>bv)bv=v;}return bv;}
 let BOTSPAM=false,BOTNOREH=false;
-const patListHTML=RN=>`<div class="patl">${PATIDS.slice().sort((a,b)=>patX(RN,b)-patX(RN,a)).map(k=>`<div><b>${PATS[k].n}</b><i>×${fmx(patX(RN,k))}</i><span>${PATS[k].t.replace(/ scheme[s]?/,'').replace(/^exactly /,'')}${planL(RN,k)?` · <u>level ${planL(RN,k)}</u>`:''}</span></div>`).join('')}<div class="stry"><b>Strays</b><i>×1</i><span>anything else</span></div></div><p class="muted" style="margin:0">Every cat that schemes in the turn counts. A Domestic counts as the family it joined.</p>`;
+const patListHTML=RN=>`<div class="patl">${PATIDS.slice().sort((a,b)=>patX(RN,b)-patX(RN,a)).map(k=>`<div><b>${PATS[k].n}</b><i>×${fmx(patX(RN,k))}</i><span>${PATS[k].t.replace(/ scheme[s]?/,'').replace(/^exactly /,'')}${planL(RN,k)?` · <u>level ${planL(RN,k)}</u>`:''}</span></div>`).join('')}<div class="stry"><b>Strays</b><i>×${fmx(strayX(RN))}</i><span>anything else</span></div></div><p class="muted" style="margin:0">Every cat that schemes in the turn counts. A Domestic counts as the family it joined.</p>`;
 /* Run info (owner, 20 December 2026): one window for "how much have I done what, and what level is everything at".
    Three parts: Patterns (level, multiplier now, times scored this run), Training (each family's level and what it gives),
    This run (matches, best turn and so on). ui.rit is the part shown. att: the attribute that closes the window. */
 function runInfoHTML(RN,att){const tab=['pat','train','run'].includes(ui.rit)?ui.rit:'pat',pl=RN.plays||{},n1=(n,w)=>`${fmt(n)} ${w}${n===1?'':'s'}`;
   const row=(lv,nm,sub,val,cnt,cls)=>`<div class="rir ${cls||''}"><i class="rlv">${lv}</i><span class="rnm"><b>${nm}</b><small>${sub}</small></span><i class="rvl">${val}</i><i class="rct">${cnt}</i></div>`;
   let body='';
-  if(tab==='pat')body=PATIDS.slice().sort((a,b)=>PATS[b].x-PATS[a].x||PATS[b].s-PATS[a].s||PATIDS.indexOf(b)-PATIDS.indexOf(a)).map(k=>row('lvl '+planL(RN,k),PATS[k].n,PATS[k].t.replace(/ scheme[s]?/,'').replace(/^exactly /,''),'×'+fmx(patX(RN,k)),'<small>scored</small> '+fmt(pl[k]||0),pl[k]?'':'zero')).join('')+row('','Strays','anything else','×1','','zero')+`<p class="muted">Level 0 is a pattern you have not rehearsed. Each rehearsal adds to its multiplier.</p>`;
+  if(tab==='pat')body=PATIDS.slice().sort((a,b)=>PATS[b].x-PATS[a].x||PATS[b].s-PATS[a].s||PATIDS.indexOf(b)-PATIDS.indexOf(a)).map(k=>row('lvl '+planL(RN,k),PATS[k].n,PATS[k].t.replace(/ scheme[s]?/,'').replace(/^exactly /,''),'×'+fmx(patX(RN,k)),'<small>scored</small> '+fmt(pl[k]||0),pl[k]?'':'zero')).join('')+row('','Strays','anything else','×'+fmx(strayX(RN)),'','zero')+`<p class="muted">Level 0 is a pattern you have not rehearsed. Each rehearsal adds to its multiplier.</p>`;
   else if(tab==='train')body=WORDER.map(f=>{const l=(RN.train||{})[f]||0;return `<div class="rir ${l?'':'zero'}" style="--rc:var(--f-${f})"><i class="rlv fam">lvl ${l}</i><span class="rnm"><b>${FAM[f].n}</b><small>${l?`own Points count ${l+1} times · first scheme each turn +${fmx(l*TRAINPURR)} Purr`:'not trained yet'}</small></span><i class="rvl">${l?'×'+(l+1):'×1'}</i><i class="rct"></i></div>`;}).join('')+`<p class="muted">Domestic cats use your best-trained family.</p>`;
   else{const cl=RN.cleared||0,sk=RN.skips||0,rep=RN.rep||[],lost=rep.filter(x=>!x.w).length,deck=(RN.deck||[]).map(pk),bd=curBd(RN);
     const li=(a,b)=>`<div class="rir plain"><span class="rnm"><b>${a}</b></span><i class="rct wide">${b}</i></div>`;
-    body=li('Level',lvlName(RN.level|0))+li('Round',bd?roundLabel(bd).replace('House','Round'):'')+li('Matches won',fmt(cl))+li('Matches lost',fmt(lost))+li('Distractions taken',fmt(sk))+li('Best turn',fmt(Math.max(RN.bestTurn||0,...rep.map(x=>x.b||0),0)))+li('Highest match score',fmt(RN.top||0))+li('Challenges won',fmt(rep.reduce((n,x)=>n+(x.g||0),0)))+li('Deck',n1(deck.length,'card')+' · '+deck.filter(modded).length+' improved')+li('Legendary cats',`${(RN.legs||[]).length} of ${slotsOf(RN)} places`)+li('Treats saved',fmt(RN.picks||0));}
+    body=(chOf(RN)?li('Challenge',chOf(RN).n)+chOf(RN).r.map(x=>`<p class="chru">${x}</p>`).join(''):li('Level',lvlName(RN.level|0)))+li('Round',bd?roundLabel(bd).replace('House','Round'):'')+li('Matches won',fmt(cl))+li('Matches lost',fmt(lost))+li('Distractions taken',fmt(sk))+li('Best turn',fmt(Math.max(RN.bestTurn||0,...rep.map(x=>x.b||0),0)))+li('Highest match score',fmt(RN.top||0))+li('Challenges won',fmt(rep.reduce((n,x)=>n+(x.g||0),0)))+li('Deck',n1(deck.length,'card')+' · '+deck.filter(modded).length+' improved')+li('Legendary cats',`${(RN.legs||[]).length} of ${slotsOf(RN)} places`)+li('Treats saved',fmt(RN.picks||0));}
   return `<div class="ovl-in patw riw" role="dialog" aria-label="Run info"><div class="f-top"><h2>Run info</h2><button class="ghost small" ${att}>Close</button></div><div class="rtabs">${[['pat','Patterns'],['train','Training'],['run','This run']].map(([k,n])=>`<button class="${k===tab?'on':''}" data-rit="${k}">${n}</button>`).join('')}</div><div class="ril">${body}</div></div>`;}
 function plansNow(F){if(patOn(F.rn)){const id=patNow(F);return id?[id]:[];}const seen={};(F.who||[]).forEach((u,i)=>{seen[u]=(F.schemed||[])[i];});const tr=Object.values(seen),n=tr.length;if(!n)return [];
   const fams=new Set(tr.filter(t=>t!=='all')).size,alls=tr.filter(t=>t==='all').length,out=[COUNTPLANS[Math.min(5,n)-1]];
@@ -2584,7 +2619,7 @@ function famBest(a,RN,o){o=o||{};const real=a.filter(x=>x.t!=='all'),dom=a.filte
   const P=o.pile!=null?o.pile:a.length*20,u=o.purr||1,pat=patOn(RN);let best=null;
   const tryIt=sh=>{const cats=real.concat(...WORDER.map((f,i)=>dom.slice(sh.slice(0,i).reduce((p,q)=>p+q,0),sh.slice(0,i+1).reduce((p,q)=>p+q,0)).map(x=>({...x,t:f}))));
     const n={};WORDER.forEach((f,i)=>{n[f]=own[f]?own[f]+sh[i]:0;});const on=f=>n[f]>=giftNeed(f),id=pat?patOf(cats,RN):null;
-    const v=(P+(on('way')?giftAmt('way',n.way)*n.way:0))*(u+(on('wild')?giftAmt('wild',n.wild):0))*(id?patX(RN,id):1)*(on('temple')?giftAmt('temple',n.temple):1)+(on('hearth')&&!o.last?.02:0)+(on('odd')&&!o.odd1?.03:0);
+    const v=(P+(on('way')?giftAmt('way',n.way)*n.way:0))*(u+(on('wild')?giftAmt('wild',n.wild):0))*(id?patX(RN,id):pat?strayX(RN):1)*(on('temple')?giftAmt('temple',n.temple):1)+(on('hearth')&&!o.last?.02:0)+(on('odd')&&!o.odd1?.03:0);
     if(!best||v>best.v+1e-9)best={v,pat:id,n};};
   const go=(i,left,sh)=>{if(i===WORDER.length-1){tryIt(sh.concat([left]));return;}for(let k=0;k<=left;k++)go(i+1,left-k,sh.concat([k]));};
   go(0,dom.length,[]);return best;}
@@ -2644,6 +2679,7 @@ function endList(F){const out=legAsk(F,'end'),pn=plansNow(F);
     if(h.q==='lapq')out.push({n:`Lap Cat (${d.name})`,r:{p:d.pts}});
     if(h.col==='green')out.push({n:`Green collar (${d.name})`,r:{purr:colN()}});}
   if(pat&&pn[0])out.push({n:PLANS[pn[0]].n,r:{x:patX(F.rn,pn[0])}});
+  if(pat&&!pn[0]&&chL(F.rn).stray&&schemers(F).length)out.push({n:'Strays',r:{x:strayX(F.rn)}});
   if(F.bd.rule==='onza'&&pn[0]===F.onza)out.push({n:'The Onza',r:{x:.5}});
   return out;}
 // Shapeshifters change the moment their condition is met.
@@ -2692,7 +2728,7 @@ const TKIND={keep:'Durable',charge:'Flimsy',use:'Single-use',now:'Instant'};
 const toyN=(RN,id)=>{const t=((RN&&RN.toys)||[]).find(x=>x.id===id);return t?t.n:0;};
 // A toy can be offered unless you already hold it. The Extension waits for ten runs with a Cat Tree, and for a Cat Tree in this run.
 const EXTRUNS=10,treeRuns=()=>(typeof SV!=='undefined'&&SV.best&&SV.best.treeRuns)||0;
-const toyFree=(RN,k)=>{const T=TREATS[k];return !(T.kind==='keep'&&toyN(RN,k)>=(T.max||1))&&!((T.kind==='charge'||T.kind==='use')&&toyN(RN,k)>0)&&!(k==='clearout'&&RN.deck.length<=MINDECK)&&!(k==='ext'&&(treeRuns()<EXTRUNS||!toyN(RN,'tree')));};
+const toyFree=(RN,k)=>{const T=TREATS[k];return !(chL(RN).notoys||[]).includes(k)&&!(T.kind==='keep'&&toyN(RN,k)>=(T.max||1))&&!((T.kind==='charge'||T.kind==='use')&&toyN(RN,k)>0)&&!(k==='clearout'&&RN.deck.length<=MINDECK)&&!(k==='ext'&&(treeRuns()<EXTRUNS||!toyN(RN,'tree')));};
 // Copycat: one more of a toy you hold. A Durable works twice, a Flimsy gets its matches again, a Single-use gets one more use.
 function copyToy(RN,id){const T=TREATS[id],c=(RN.toys||[]).find(x=>x.id==='copycat'),t=(RN.toys||[]).find(x=>x.id===id);if(!c||!t||!T||id==='copycat')return false;t.n+=T.kind==='charge'?T.n0:1;c.n--;RN.toys=RN.toys.filter(x=>x.n>0);return true;}
 /* ---- Favours: what you get for skipping an ordinary match. Each ordinary match shows its favour before you choose,
@@ -2717,7 +2753,7 @@ const FAVG={stash:'<ellipse cx="12" cy="17" rx="6" ry="2.4"/><ellipse cx="12" cy
  pack:'<path d="M7 4.5h10v15H7z"/><path d="M7 8h10M10 12.5h4"/>'};
 const favIcon=k=>{const P=FAVS[k]&&FAVS[k].pack,g=(FAVG[P?'pack':k]||FAVG.pack);return `<span class="fvi"${P?` style="--fv:${PACKS[P].col}"`:''} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${g}</svg></span>`;};
 // One free pack (of a random kind, the dearer kinds less often) is always among the favours a round's two can be drawn from.
-const favPair=(r,hush)=>shuffle(Object.keys(FAVS).filter(k=>!FAVS[k].pack&&(FAVS[k].min||1)<=r&&(k!=='alarm'||hush)).concat(['pk_'+weighted(Object.keys(PACKS),k=>PACKS[k].w)])).slice(0,2);
+const favPair=(r,hush)=>shuffle(Object.keys(FAVS).filter(k=>!FAVS[k].pack&&(FAVS[k].min||1)<=r&&(k!=='alarm'||hush)&&!(k==='stray'&&mkL().noleg)).concat(['pk_'+weighted(packKeys(mkL()),k=>PACKS[k].w)])).slice(0,2);
 const favOf=bd=>!bd||bd.boss?null:bd.fav||(bd.bag?Object.keys(FAVS)[(bd.target+bd.k)%6]:null);   // a run saved before favours existed still gets one
 function genBag(){const of=n=>Object.keys(TREATS).filter(k=>TREATS[k].tier===n);
   return{best:pick(of(3)),rest:['none','none']};}
@@ -2726,7 +2762,7 @@ const bagBest=(RN,bd)=>{const b=bd.bag.best;if(toyFree(RN,b))return b;const a=Ob
 // The price of skipping: for each match of its round that was skipped, the round's boss wants SKIPCOST more of its target.
 const SKIPCOST=0,skipsIn=(RN,house)=>(RN.skipped||[]).filter(i=>BOARDS[i]&&BOARDS[i].house===house).length;
 const bossPlus=(RN,bd)=>{if(!bd.boss)return bd;const n=skipsIn(RN,bd.house);const b=RN&&RN.nohush===bd.house&&bd.hush?{...bd,hush:null,woke:1}:bd;return n&&SKIPCOST?{...b,target:nice(b.target*(1+SKIPCOST*n))}:b;};
-const maxLives=()=>LIVES-(typeof RUN!=='undefined'&&RUN&&RUN.level>=LV.heart?1:0);
+const maxLives=RN=>(chL(RN||(typeof RUN!=='undefined'?RUN:null)).lives||LIVES)-(typeof RUN!=='undefined'&&RUN&&RUN.level>=LV.heart?1:0);
 // A cat on guard is a wall: you cannot scheme until it is beaten in a challenge (which knocks it off guard) or naps.
 GUARDWALL=true;TOYONCE=true;GUARDCUT=false;
 /* The toll (owner, 19 December 2026; it replaces "guards stop all scheming, and step aside on your last turn"). Guards no longer
@@ -2879,7 +2915,7 @@ const ENDGROW=2,targetFor=r=>r<=TARGETS.length?TARGETS[r-1]:TARGETS[TARGETS.leng
 // A round number, then one less, so every target ends in 9 (299, 1,199): nine is the game's number.
 const nice=n=>{const m=Math.pow(10,Math.max(0,Math.floor(Math.log10(n))-1));return Math.max(9,Math.round(Math.round(n/m)*m/10)*10-1);};
 function genBoard(r,k,n){
-  const pool=guardPool(r),num=n==null?GUARDS(r,k):n,wave=()=>Array.from({length:num},()=>B(pick(pool).id,{guard:1,lvl:GLVL(r,k)}));
+  const pool=guardPool(r),num=n==null?Math.max(mkL().gate?1:0,GUARDS(r,k)):n,wave=()=>Array.from({length:num},()=>B(pick(pool).id,{guard:1,lvl:GLVL(r,k)}));
   return{name:'',cats:wave(),more:num?Array.from({length:WAVES(r,k)-1},wave):[],target:nice(targetFor(r)*TMUL[k])};
 }
 // A boss brings one rule that limits you for that match. blocks(card, isStack, F) returns the reason a card cannot be played, or ''.
@@ -2907,7 +2943,7 @@ const RULES={
  gate:{f:1.15,b:'The Guardian Lions',face:'chart',lore:'The pair of stone lions that sit on either side of a temple gate.',n:'The gate stays shut',t:'Its guards take no toll. Instead, while one is on guard, none of your cats can scheme.',min:7,hard:1,blocks:()=>''},
  tarasque:{b:'The Tarasque',face:'sokoke',lore:'A beast of Provence with a lion’s head and a turtle’s shell, tamed in the end by gentleness.',n:'Shell like a fortress',t:'No single turn can add more than half of its target to your score.',min:7,hard:1,blocks:()=>''}};
 // The last round asks for a tenth more than its boss otherwise would, and Loophole does not work there.
-const LASTF=1.1,isLast=bd=>!!bd&&bd.boss&&bd.house===ROUNDS-1,wallOn=F=>F.bd.rule==='gate';
+const LASTF=1.1,isLast=bd=>!!bd&&bd.boss&&bd.house===ROUNDS-1,wallOn=F=>F.bd.rule==='gate'||!!chL(F.rn).gate;
 // Hush is a twist some bosses bring, not all: from round 3 each boss has this chance of one.
 const HUSHCHANCE=1/3;
 // The family a deck leans on: the one with most cats (every-family cats do not count). The Lynx halves it.
@@ -2929,17 +2965,20 @@ function bossBoard(id,r){
 function genRun(level){
   const out=[],used=[],names=shuffle(BNAMES),plan=[];let hbag=[],hlast=null;
   // The bosses of the run. Rounds 7, 8 and 9 each get a different one of the hardest; they never come earlier.
-  for(let r=1;r<=ROUNDS;r++){const ids=Object.keys(RULES).filter(k=>(RULES[k].min||1)<=r&&(RULES[k].max||99)>=r&&!used.includes(k)),hard=ids.filter(k=>RULES[k].hard),soft=ids.filter(k=>!RULES[k].hard),id=pick((level|0)<LV.hard?(soft.length?soft:ids):r>=7&&hard.length?hard:ids);used.push(id);plan.push(id);}
+  for(let r=1;r<=ROUNDS;r++){const ids=Object.keys(RULES).filter(k=>(RULES[k].min||1)<=r&&(RULES[k].max||99)>=r&&!used.includes(k)&&!(mkL().norule||[]).includes(k)),hard=ids.filter(k=>RULES[k].hard),soft=ids.filter(k=>!RULES[k].hard),id=pick((level|0)<LV.hard?(soft.length?soft:ids):r>=7&&hard.length?hard:ids);used.push(id);plan.push(id);}
   // A bakeneko grows into a nekomata, so the Nekomata never comes before the Bakeneko.
   {const a=plan.indexOf('nostack'),k=plan.indexOf('bakeneko');if(a>=0&&k>a){plan[a]='bakeneko';plan[k]='nostack';}}
   for(let r=1;r<=ROUNDS;r++){
     const boss=plan[r-1];
-    const bb=bossBoard(boss,r),fv=favPair(r,bb.hush);if(r===ROUNDS)bb.target=nice(bb.target*LASTF);
+    const bb=bossBoard(boss,r);if(mkL().noleg)bb.hush=null;const fv=favPair(r,bb.hush);if(r===ROUNDS)bb.target=nice(bb.target*LASTF);
     // Hush: every kind turns up once before any kind comes round again.
     if(bb.hush){if(!hbag.length){hbag=shuffle(Object.keys(HUSH));if(hbag[hbag.length-1]===hlast)hbag.reverse();}hlast=bb.hush=hbag.pop();}
-    [genBoard(r,0),genBoard(r,1),bb].forEach((bd,k)=>{if(!bd.name)bd.name=names.pop();if(!bd.boss)bd.fav=fv[k];out.push({...bd,house:r-1,hn:RNAMES[r-1],k});});}
+    [genBoard(r,0),genBoard(r,1),bb].forEach((bd,k)=>{if(!bd.name)bd.name=names.pop();if(!bd.boss)bd.fav=fv[k];if(!bd.boss&&mkL().every)everyRule(bd,r,k,out);out.push({...bd,house:r-1,hn:RNAMES[r-1],k});});}
   return out;
 }
+// Every Door a Monster: an ordinary match borrows one of the easier bosses' rules too, a different one from the rest of its house.
+function everyRule(bd,r,k,out){const G0=(bd.cats||[]).length,near=out.slice(-2).map(b=>b.rule),ids=Object.keys(RULES).filter(x=>!RULES[x].hard&&!['tatzel','chimera'].includes(x)&&(x!=='giant'||G0)&&(RULES[x].min||1)<=r+3&&!near.includes(x));
+  bd.rule=pick(ids);bd.target=nice(bd.target*(RULES[bd.rule].f||1));}
 let BOARDS=[];
 // One more round on the end of the run: two ordinary matches and a boss drawn at random (never the last boss again).
 function addEndless(RN){const r=BOARDS[BOARDS.length-1].house+2,names=shuffle(BNAMES),boss=pick(Object.keys(RULES));
@@ -2963,10 +3002,10 @@ function fitCat(deck,pool){
   return Math.random()<.5||!kin.length?{d:pick(mine),why:'copy'}:{d:weighted(kin,c=>R[c.r].w),why:'family'};
 }
 function offerCards(n,rare,deck,r,nt){
-  n=n||3;nt=nt==null?2:nt;const out=[],pool=CATS.filter(c=>!c.base&&c.cost<=costCap(r||9)),fit=fitCat(deck,pool);
+  n=n||3;nt=nt==null?2:nt;const out=[],pool=CATS.filter(c=>!c.base&&c.cost<=Math.min(chL(OFFRN).maxcost||9,costCap(r||9))),fit=fitCat(deck,pool);
   if(fit&&pool.includes(fit.d)){const vs=CATS.filter(c=>(c.base||c.id)===fit.d.id);out.push({id:vs[rnd(vs.length)].id,...rollMods(),fit:fit.why});}
   let needRare=!!rare;
-  while(out.length<n-nt){const d=weighted(needRare?pool.filter(c=>c.r>=2):pool,c=>R[c.r].w);if(out.some(o=>baseOf(o.id)===d.id))continue;
+  while(out.length<n-nt){const d=weighted(needRare&&pool.some(c=>c.r>=2)?pool.filter(c=>c.r>=2):pool,c=>R[c.r].w);if(out.some(o=>baseOf(o.id)===d.id))continue;
     const vs=CATS.filter(c=>(c.base||c.id)===d.id);out.push({id:vs[rnd(vs.length)].id,...rollMods()});needRare=false;}
   while(out.length<n){const id=pick(SOLOTRICKS);if(!out.some(o=>o.id===id))out.push({id,foil:null});}
   return out;
@@ -2975,7 +3014,7 @@ function offerCards(n,rare,deck,r,nt){
 // good: the first one offered is a Saga or better (a boss's shop, a Legend pack, a stray). Only from round GOODFROM on:
 // before that, Sagas stay rare (owner, 18 December 2026: two Sagas after one round was too many).
 const GOODFROM=4;
-function offerLegs(RN,n,good){const D=deckFacts(RN.deck),free=LEGIDS.filter(k=>isOpen(k)&&!(RN.legs||[]).includes(k)&&!(isEpic(k)&&k!=='nine')&&!(LEG[k].lock&&!nineOpen())&&!(LEG[k].pat&&!patOn(RN))&&!LEG[k].form&&!(LEG[k].becomes&&(RN.legs||[]).includes(LEG[k].becomes))),fit=free.filter(k=>legFits(k,D)),pool=fit.length>=n?fit:free,out=[],r=BOARDS[RN.board]?BOARDS[RN.board].house+1:9;
+function offerLegs(RN,n,good){const D=deckFacts(RN.deck),free=LEGIDS.filter(k=>!chL(RN).noleg&&!(chL(RN).nolegs||[]).includes(k)&&!(chL(RN).stray&&LEG[k].pat)&&isOpen(k)&&!(RN.legs||[]).includes(k)&&!(isEpic(k)&&k!=='nine')&&!(LEG[k].lock&&!nineOpen())&&!(LEG[k].pat&&!patOn(RN))&&!LEG[k].form&&!(LEG[k].becomes&&(RN.legs||[]).includes(LEG[k].becomes))),fit=free.filter(k=>legFits(k,D)),pool=fit.length>=n?fit:free,out=[],r=BOARDS[RN.board]?BOARDS[RN.board].house+1:9;
   while(out.length<n&&pool.length){const rare=good&&!out.length&&r>=GOODFROM?pool.filter(k=>LEG[k].tier>=2):[],id=weighted(rare.length?rare:pool,k=>tierW(LEG[k].tier,r));out.push(id);pool.splice(pool.indexOf(id),1);}
   return shuffle(out);}
 // Rewards follow how well the match went: 1 treat for a win, 1 more for each turn you did not need, 1 more for scoring half as much again as the target (3 at most).
@@ -3017,7 +3056,25 @@ const LV={hard:1,treat:2,mid:3,nerve:4,disc:5,steep:6,heart:7,slot:8},lvOf=RN=>(
 const lvCurve=(l,r)=>{const e=Math.min(1,Math.max(0,(r-1)/(ROUNDS-1)));return l>=LV.steep?Math.pow(2,e):l<LV.mid?Math.pow(.75,e):1;};
 const lvlText=l=>LEVELS[l].t+(l?' On top of everything from the levels below.':''),lvlName=l=>`Level ${l+1} · ${LEVELS[l].n}`;
 // A run begins with a free choice of one legendary cat out of three.
-function newRun(starter,level,mode){level=Math.max(0,Math.min(LEVELS.length-1,level|0));mode=mode||'pat';/* Classic scoring is no longer offered; a saved Classic run still finishes as it began */BOARDS=genRun(level);const tf=(mode==='pat'?PATT:1)*((STARTERS[starter]||{}).tf||1);BOARDS.forEach(b=>{const f=tf*lvCurve(level,b.house+1);if(f!==1)b.target=nice(b.target*f);});const sd=STARTERS[starter]||STARTERS.house;return ({toys:[],picks:0,boards:BOARDS,board:0,level,mode,starter:STARTERS[starter]?starter:'house',deck:sd.deck.slice(),train:{},lives:LIVES-(level>=LV.heart?1:0),spare:0,cleared:0,over:false,won:false,phase:'fight',offer:null,legs:[],legst:{},pending:[],skips:0});}
+function newRun(starter,level,mode){level=Math.max(0,Math.min(LEVELS.length-1,level|0));mode=mode||'pat';/* Classic scoring is no longer offered; a saved Classic run still finishes as it began */BOARDS=genRun(level);const tf=(mode==='pat'?PATT:1)*((STARTERS[starter]||{}).tf||1)*(CHMAKE?CHMAKE.tf||1:1);BOARDS.forEach(b=>{const f=tf*lvCurve(level,b.house+1);if(f!==1)b.target=nice(b.target*f);});const sd=STARTERS[starter]||STARTERS.house;return ({toys:[],picks:0,boards:BOARDS,board:0,level,mode,starter:STARTERS[starter]?starter:'house',deck:sd.deck.slice(),train:{},lives:LIVES-(level>=LV.heart?1:0),spare:0,cleared:0,over:false,won:false,phase:'fight',offer:null,legs:[],legst:{},pending:[],skips:0});}
+/* The ten. r: the rules in words, shown before and during the run; change words and L together. tf: the targets against Kitten's, never above 1. */
+const CHS=[
+ {id:'small',n:'Small Cats Only',face:'singa',starter:'big',tf:1,t:'Forty small cats, and no room for a big one.',r:['Cats that cost more than 2 Energy cannot be played, and none are offered.','1 discard a match.','You start with 40 cards: small cats from every family and six tricks.'],
+  deck:['dsh','dsh','dsh','dsh','dlh','dlh','dlh','singa','singa','singa','siam','siam','siam','siam','burmese','burmese','burmese','exotic','exotic','exotic','exotic','sphynx','sphynx','sphynx','devon','devon','cornish','cornish','russian','russian','russian','ocicat','ocicat','ocicat','laser','wand','catnip','cream','cream','lap'],L:{maxcost:2,swaps:1,nolegs:['benin','tepe']}},
+ {id:'committee',n:'The Committee',face:'chart',starter:'big',tf:1,t:'Five legendary cats have already sat down, and nobody asked you.',r:['Larry, Dewey Readmore Books, Tomcat Murr, Simon and Scarlett are in your row for the whole run. None can be let go and no others are offered.','No discards.'],
+  legs:['larry','dewey','murr','simon','scarlett'],L:{noleg:1,swaps:0,notoys:['tree','ext']}},
+ {id:'famous',n:'Nobody Famous',face:'dlh',starter:'wildbig',tf:1,t:'No legends. Just cats, and what you find in the Toy Drawer.',r:['No legendary cats at all, for the whole run.','You start with a Scratching Post, a Window Perch and the Wild Country deck.'],toys:['post','perch'],L:{noleg:1,notoys:['tree','ext']}},
+ {id:'night',n:'The Night Shift',face:'chart',starter:'big',tf:.8,t:'Nothing gets past them until they are off duty.',r:['Every match has guards. They take no toll, but while one is on guard none of your cats can scheme.','You start with a Wind-up Mouse: your first challenge each turn does not tire the cat.'],toys:['mouse'],L:{gate:1,norule:['gate','chimera','tatzel','final']}},
+ {id:'herd',n:'Herding Cats',face:'devon',starter:'big',tf:1,t:'The one run where nobody should match.',r:['Patterns multiply nothing.','Strays, a group that fits no pattern, multiply Purr by 2, and by 0.5 more for each house you have beaten.','No Rehearsal packs and no pattern legends.'],L:{stray:2,strayUp:.5,norule:['onza']}},
+ {id:'mice',n:'Church Mice',face:'cornish',starter:'oddbig',tf:.4,t:'Winning pays nothing. Curious cats still find things.',r:['Winning a match gives no treats, however well it went.','Schrödinger’s Cat stays in your row: a Curious Coat bond turns up 1 more treat. It cannot be let go.','You start with the Curiosity Shop deck.'],legs:['schro'],L:{nopay:1}},
+ {id:'paw',n:'One Paw at a Time',face:'savannah',starter:'wildbig',tf:1,t:'Everyone else watches.',r:['Only one cat may scheme each turn. If something wakes that same cat, it may scheme again.','Delilah stays in your row: a Lone Hunter turn has ×3 Purr. It cannot be let go.','You start with the Wild Country deck.'],
+  legs:['delilah'],L:{cap:1,norule:['demon','onza'],nolegs:['freyja','splinter','lincoln','apedemak','scarlett','allball','jock','humphrey','kuniyoshi','twain','socks','calico','larry','mike','merlin','cafe','grain','arcturus','wain','gayer','stewie']}},
+ {id:'stay',n:'Nobody Stays',face:'laperm',starter:'templebig',tf:.3,t:'They came, they schemed, they went home.',r:['At the end of every turn all your cats leave the table. They go to your discard pile, not for a nap.','You start with the Temple Bells deck.'],L:{leave:1,norule:['yule'],nolegs:['unrinji','simon']}},
+ {id:'evening',n:'One Evening',face:'burm',starter:'big',tf:.3,t:'No second chances, and no second turn.',r:['Every match is one turn long.','You have 7 Energy and 9 cards for it, and 3 discards.','Nothing that adds a turn is offered.'],L:{turns:1,e0:7,hand:9,norule:['sith','yule','nunda','cactus','tarasque','giant','bakeneko','nodraw'],nolegs:['felicette','mayajag','king','puff','matagot','larry','unrinji','haenang','cafe'],notoys:['wind','helping']}},
+ {id:'doors',n:'Every Door a Monster',face:'lykoi',starter:'big',tf:1,t:'All twenty-seven of them.',r:['Every match has a boss’s rule, not only the last of each house.','2 hearts.'],L:{every:1,lives:2}}];
+const CHBY={};CHS.forEach((c,i)=>{c.i=i;CHBY[c.id]=c;});
+function newChal(id){const C=CHBY[id];let RN;CHMAKE=C;try{RN=newRun(C.starter,0);}finally{CHMAKE=null;}
+  RN.ch=id;if(C.deck)RN.deck=C.deck.slice();RN.legs=(C.legs||[]).slice();LEGS=RN.legs;RN.toys=(C.toys||[]).map(t=>({id:t,n:1}));RN.lives=maxLives(RN);return RN;}
 // A run opens in the shop, with a few treats to spend, before the first match. No legendary cat is given.
 const STARTPICKS=0;
 function openShop(RN){RN.pre=true;RN.picks=STARTPICKS;RN.won1=null;RN.phase='reward';stockShop(RN,false,false,1);RN.packs=offerPacks(RN);RN.open=null;RN.planOffer=null;RN.groom=offerGroom(RN);return RN;}
@@ -3043,7 +3100,7 @@ function startFight(RN){TOLLRN=RN;
   if(bd.rule==='final')G.riv.table.forEach(c=>{c.nerve+=3;});
   if(lvOf(RN)>=LV.nerve)G.riv.table.forEach(c=>{c.nerve+=1;});
   if(leg('mafdet'))G.riv.table.forEach(c=>{c.nerve=Math.max(1,c.nerve-2);});
-  const F={bd,rn:RN,turn:0,turns:TURNS-(bd.rule==='sith'?1:0),target:bd.target,total:0,pile:0,purr:1,discard:[],all:G.you.deck.slice(),state:'play',track:{},lost:0,ls:{},used:{},schemed:[],nsch:0,tsch:0,ntrick:0,ttrick:0,nwin:0,narr:0,carry:0,left:0,who:[],wave:0,waves:buff('quiet')?[]:(bd.more||[]),asleep};
+  const F={bd,rn:RN,turn:0,turns:turnsOf(RN)-(bd.rule==='sith'?1:0),target:bd.target,total:0,pile:0,purr:1,discard:[],all:G.you.deck.slice(),state:'play',track:{},lost:0,ls:{},used:{},schemed:[],nsch:0,tsch:0,ntrick:0,ttrick:0,nwin:0,narr:0,carry:0,left:0,who:[],wave:0,waves:buff('quiet')?[]:(bd.more||[]),asleep};
   CF=F;NOEDGE=false;
   F.onza=topPlan(RN);if(bd.rule==='onza')say(G,`The Onza has watched you: a ${PLANS[F.onza].n} turn scores half.`);
   F.lynx=topFam(RN.deck);if(bd.rule==='lynx')say(G,`The Lynx sees through your ${FAM[F.lynx].n} cats: they score half Points.`);
@@ -3076,7 +3133,7 @@ function youStart(F){
   // Guards take a toll; only the Guardian Lions' guards stop scheming (wallOn).
   F.last=F.turn>=F.turns;GUARDWALL=wallOn(F);
   F.pile=0;F.purr=1;F.tfeed=[];if(F.sanct){F.purr+=F.sanct;feed(F,'Sanctuary',`+${F.sanct} Purr`);say(G,`Sanctuary: you start this turn with +${F.sanct} Purr.`);F.sanct=0;}F.sea=F.seaNext|0;F.seaNext=0;F.twin=0;F.wpts=0;F.tsch=0;F.ttrick=0;F.tarr=0;F.schemed=[];F.who=[];F.whoc=[];F.whos=[];F.used={};if(F.turn===1||F.swaps==null)F.swaps=swapsOf(F.rn)+(F.disc0||0);F.played=0;
-  const eb=Math.max(1,Math.min(E0-1+F.turn,MAXE)-(F.bd.rule==='lowe'||F.bd.rule==='nostack'?1:0)),ex=[[me.table.some(c=>def(c).k==='home')?1:0,'Homebody'],[bx('post'),'Scratching Post'],[buff('helping')?1:0,'Extra Helping'],[buff('snack')&&F.turn===1?1:0,'Snack'],[F.carry||0,'kept from last turn'],[F.warm|0,'Warm hearth'],[F.hardy|0,'Hardy'],[F.turn===1&&reunOn(F.rn,'tale')?1:0,'An old story'],[F.eggE|0,'Five of a kind']].filter(x=>x[0]);F.warm=0;F.eggE=0;F.hardy=0;
+  const eb=Math.max(1,Math.min(e0Of(F.rn)-1+F.turn,MAXE)-(F.bd.rule==='lowe'||F.bd.rule==='nostack'?1:0)),ex=[[me.table.some(c=>def(c).k==='home')?1:0,'Homebody'],[bx('post'),'Scratching Post'],[buff('helping')?1:0,'Extra Helping'],[buff('snack')&&F.turn===1?1:0,'Snack'],[F.carry||0,'kept from last turn'],[F.warm|0,'Warm hearth'],[F.hardy|0,'Hardy'],[F.turn===1&&reunOn(F.rn,'tale')?1:0,'An old story'],[F.eggE|0,'Five of a kind']].filter(x=>x[0]);F.warm=0;F.eggE=0;F.hardy=0;
   me.energy=eb+ex.reduce((n,x)=>n+x[0],0);F.trp={};
   const kept=F.carry||0;F.carry=0;me.oddUsed=false;me.stacked=false;me.schemes=0;me.cutUsed=false;
   me.table.forEach(c=>{c.toyed=false;c.zq=false;c.cream=0;c.tired=false;c.fresh=false;c.buff=0;c.hidden=false;c.guard=false;if(def(c).k==='hardy'&&c.nerve<maxNerve(c))c.nerve++;});
@@ -3086,7 +3143,7 @@ function youStart(F){
   nextWave(F);
   // Every turn starts with a full hand of HANDN cards (owner's rule, 18 December 2026): cards you kept stay, and you draw back up to HANDN.
   // The Kasha makes that 2 fewer; the Troll Cat gives 9 at the start and no new hand after. Things that add cards to a starting hand add to the first turn only. Never more than 9 in hand.
-  {const hn=F.bd.rule==='hand3'?HANDN-2:HANDN;
+  {const hn=handOf(F.rn)-(F.bd.rule==='hand3'?2:0);
    if(F.turn===1){for(let i=(F.bd.rule==='nodraw'?9:hn)+(F.hand0||0)+(SD(F.rn).hand||0)+(buff('bowl')?2:0)+2*bx('bed')+(buff('six')?1:0);i>0;i--)if(!drawOne(F))break;}
    else if(F.bd.rule!=='nodraw'){while(me.hand.length<hn&&drawOne(F));for(let i=F.xdraw|0;i>0;i--)if(!drawOne(F))break;}F.xdraw=0;}
   // The Cactus Cat takes from the full new hand, after the draw (fixed 19 December 2026: it used to look only at the cards kept from the turn before, so with nothing kept it took nothing).
@@ -3095,7 +3152,7 @@ function youStart(F){
   if(F.turn===1&&leg('myobu')&&!me.hand.some(h=>h.foil==='holo')){const cats=me.hand.filter(h=>CARD[h.id].type==='cat'),di=me.deck.findIndex(h=>h.foil==='holo');
     if(di>=0&&me.hand.length){const out=me.hand.splice(rnd(me.hand.length),1)[0],inn=me.deck.splice(di,1)[0];me.deck.splice(rnd(me.deck.length+1),0,out);me.hand.push(inn);say(G,`Myobu no Otodo: your Holo ${CARD[inn.id].name} is in your opening hand.`);}
     else{const h=cats.find(x=>!x.foil)||cats[0];if(h){h.foil='holo';h.tmp=true;say(G,`Myobu no Otodo: your ${CARD[h.id].name} turns Holo for this match.`);}}}
-  if(G.riv.table.some(isGuard))say(G,wallOn(F)?'The gate stays shut: while a guard is on guard, none of your cats can scheme.':tollN()?`Guards on duty: they keep ${tollPct()}% of this turn’s score. Beat a guard in a challenge and its toll is gone.`:'Under the Radar: the guard takes no toll.');
+  if(G.riv.table.some(isGuard))say(G,wallOn(F)?(F.bd.rule==='gate'?'The gate stays shut: while a guard is on guard, none of your cats can scheme.':'While a guard is on guard, none of your cats can scheme.'):tollN()?`Guards on duty: they keep ${tollPct()}% of this turn’s score. Beat a guard in a challenge and its toll is gone.`:'Under the Radar: the guard takes no toll.');
   F.emax=Math.max(F.emax||0,me.energy);say(G,`Turn ${F.turn} of ${F.turns}. You have ${me.energy} Energy${ex.length?` (${eb} for turn ${F.turn}${ex.map(x=>`, +${x[0]} ${x[1]}`).join('')})`:''}.`);
   legPay(F,legAsk(F,'turn'));if(buff('perch'))legPay(F,[{n:'Window Perch',r:{purr:2*bx('perch')}}]);legShift(F);
 }
@@ -3150,7 +3207,9 @@ function bank(F,early){
   if(F.total>=F.target){F.state='won';F.left=Math.max(0,F.turns-F.turn);say(G,`You reached the target${F.left?` with ${F.left} turn${F.left>1?'s':''} to spare`:''}!`);}
 }
 const ruleOf=F=>F.bd.rule?RULES[F.bd.rule]:null;
-const blocked=(F,h,st)=>{const r=ruleOf(F);return r?r.blocks(CARD[h.id],st,F):'';};
+const chBlock=(F,h)=>{const m=chL(F.rn).maxcost,d=CARD[h.id];return m&&d.type==='cat'&&d.cost>m?`${chOf(F.rn).n}: cats that cost more than ${m} Energy cannot be played.`:'';};
+SCHEMEBAR=c=>{const k=CF&&chL(CF.rn).cap;if(!k||!G||!G.you.table.includes(c))return false;const w=new Set(CF.who||[]);return w.size>=k&&!w.has(c.uid);};
+const blocked=(F,h,st)=>{const r=ruleOf(F),b=chBlock(F,h);return b?b:r?r.blocks(CARD[h.id],st,F):'';};
 const bossOf=h=>BOARDS.find(b=>b.house===h&&b.boss),MINDECK=8;
 // Playing a trick: counted, then the legendaries that care about tricks have their say.
 function afterTrick(F,d,cost){F.ntrick++;F.ttrick++;legShift(F);legPay(F,legAsk(F,'trick',d,cost));}
@@ -3208,7 +3267,7 @@ function schemeExtra(F,c){const d=def(c),base=Math.ceil(schemePts(G,'you',c,true
   return rs.concat(legAsk(F,'sch',c));}
 function fScheme(F,uid){const c=G.you.table.find(x=>x.uid===uid);if(F.state!=='play'||!c)return'';CF=F;famAuto(F);
   if(walled(G,'you')&&!c.tired&&!c.fresh&&!c.guard&&!canScheme(G,'you',c))return `Their ${def(wallCat('you')).name} is on guard. Beat it in a challenge before any of your cats can scheme.`;
-  if(!canScheme(G,'you',c))return c.tired?'That cat is tired.':c.fresh?'No new clothes: a cat cannot scheme on the turn it arrives in this match.':'That cat cannot scheme this turn.';
+  if(!canScheme(G,'you',c))return SCHEMEBAR(c)?`${chOf(F.rn).n}: only one cat may scheme each turn.`:c.tired?'That cat is tired.':c.fresh?'No new clothes: a cat cannot scheme on the turn it arrives in this match.':'That cat cannot scheme this turn.';
   drain(F);
   if(F.bd.rule==='demon'&&F.tsch===0){c.tired=true;G.you.schemes=(G.you.schemes||0)+1;say(G,`${cap(cn('you',c))} schemes, but the Demon Cat looms over it and it scores nothing.`);}
   else{const rs=schemeExtra(F,c),p0=F.pile;scheme(G,'you',c,0);drain(F);if(lynxHit(F,c)&&F.pile>p0){F.pile-=Math.floor((F.pile-p0)/2);say(G,`Seen through: your ${FAM[F.lynx].n} cats score half Points.`);}if(F.pile>p0)feed(F,def(c).name,`+${fmt(F.pile-p0)} Points`,'cat',F.pile-p0);
@@ -3218,8 +3277,10 @@ function fScheme(F,uid){const c=G.you.table.find(x=>x.uid===uid);if(F.state!=='p
   if((buff('squeak')||leg('tobermory'))&&F.tsch<=bx('squeak')+(leg('tobermory')?1:0)&&G.you.table.includes(c)&&c.tired){c.tired=false;say(G,`${leg('tobermory')&&F.tsch===1?'Tobermory':'Squeaky Toy'}: your ${def(c).name} is ready again.`);}
   else if(nQ(c,'zoom')&&!c.zq&&G.you.table.includes(c)){c.zq=true;c.tired=false;say(G,`Zoomies: your ${def(c).name} is ready again.`);}
   tidy(F);return'';}
+// Where only one cat may scheme in a turn: what this one alone would make of it, on a copy of the match.
+function soloWorth(F,c){const g=G,f=CF,u=UID,na=NOAUTO;let v=0;try{NOAUTO=true;const cp=structuredClone({G:g,F});G=cp.G;CF=cp.F;fScheme(CF,c.uid);v=score(CF);}catch(e){}NOAUTO=na;G=g;CF=f;UID=u;return v;}
 // Scheme with every cat that can, adding before multiplying, and again with any cat that wakes up (Zoomies).
-function schemeAll(F){return together(F,()=>{let m='';for(let k=0;k<30&&F.state==='play';k++){const c=schemeOrder(G.you.table.filter(c=>canScheme(G,'you',c)))[0];if(!c)break;const e=fScheme(F,c.uid);if(e){m=e;break;}}return m;});}
+function schemeAll(F){return together(F,()=>{let m='';for(let k=0;k<30&&F.state==='play';k++){const rd=G.you.table.filter(c=>canScheme(G,'you',c)),c=chL(F.rn).cap&&rd.length>1?rd.map(c=>({c,v:soloWorth(F,c)})).sort((a,b)=>b.v-a.v)[0].c:schemeOrder(rd)[0];if(!c)break;const e=fScheme(F,c.uid);if(e){m=e;break;}}return m;});}
 // Discard: SWAPS times a match, put up to DISCN cards from your hand on the discard pile and draw as many new ones.
 // A discard always brings the hand back to DISCFILL: if you hold fewer after it, you draw the difference too.
 function fDiscard(F,is){const me=G.you,hs=[...new Set(is)].map(i=>me.hand[i]).filter(Boolean);if(F.state!=='play'||!hs.length)return'';
@@ -3236,6 +3297,8 @@ function fEnd(F){
   bank(F);
   if(F.state!=='play')return;
   if(F.turn>=F.turns){F.state='lost';say(G,`Out of turns: ${fmt(F.total)} of ${fmt(F.target)}.`);return;}
+  // Nobody Stays: everyone goes home between turns. They have not napped, so they are not counted as lost.
+  if(chL(F.rn).leave&&G.you.table.length){G.you.table.forEach(c=>{delete F.track[c.uid];});G.you.table=[];say(G,'Nobody stays: your cats go home.');tidy0(F);}
   if(F.bd.rule==='nunda'){F.target=Math.ceil(F.target*1.1);say(G,`The Nunda grows. The target is now ${fmt(F.target)}.`);}
   youStart(F);
 }
@@ -3288,19 +3351,19 @@ function endFight(RN,F){
   if(F.state==='won'){if(F.bd.boss&&RN.lives<maxLives(RN))RN.lives++;RN.cleared++;const sp=F.total-F.target;RN.spare+=sp;RN.top=Math.max(RN.top||0,F.total);RN.phase='reward';
     // Bell collars on your table when you win: 1 more treat each (2 collars at most count).
     const bells=Math.min(2,G&&G.you?G.you.table.reduce((n,c)=>n+cardsOf(c).filter(x=>x.col==='bell').length,0):0)*colN();
-    const saved=RN.picks||0,pig=(leg('maneki')?1:0)+(leg('gotoku2')?2:0),harv=F.bd.boss&&leg('harvest')?2:0,tin=bx('tin')*Math.min(3,Math.floor(saved/3)),reu=reunOn(RN,'beckon')?2:0,earned=picksFor(F)+pig+harv+bells+tin+reu,more=RN.sharp?2:0;RN.picks=saved+earned;   // no limit on saved treats
+    const saved=RN.picks||0,pig=(leg('maneki')?1:0)+(leg('gotoku2')?2:0),harv=F.bd.boss&&leg('harvest')?2:0,tin=bx('tin')*Math.min(3,Math.floor(saved/3)),reu=reunOn(RN,'beckon')?2:0,wage=chL(RN).nopay?0:picksFor(F),earned=wage+pig+harv+bells+tin+reu,more=RN.sharp?2:0;RN.picks=saved+earned;   // no limit on saved treats
     const purse=F.bd.boss&&RN.purse&&RN.purse.h===F.bd.house?RN.purse.n:0;if(F.bd.boss)RN.purse=null;RN.picks+=purse;
     // Toys that last a few matches: one match is used up by a win.
     (RN.toys||[]).forEach(t=>{if(TREATS[t.id].kind==='charge'&&BUFF.includes(t.id))t.n--;});RN.toys=(RN.toys||[]).filter(t=>t.n>0);
     RN.legw=RN.legw||{};(RN.legs||[]).forEach(id=>{RN.legw[id]=legWins(RN,id)+1;});
     // The side quest: beat a house's boss while you hold that house's legend and its paw print turns gold. All nine open The Cat with Nine Lives.
-    let quest=null;if(F.bd.boss&&typeof RUN!=='undefined'&&RN===RUN&&typeof SV!=='undefined'){const hl=HOUSELEG[F.bd.house];if(hl&&RN.legs.includes(hl)){const b=SV.best;b.hq=b.hq||{};if(!b.hq[hl]){b.hq[hl]=1;quest={leg:LEG[hl].n,house:RNAMES[F.bd.house],n:HOUSELEG.filter(k=>b.hq[k]).length};if(quest.n>=9&&!b.nine){b.nine=1;quest.open=1;(b.news=b.news||[]).push('New legendary cat unlocked: The Cat with Nine Lives');}}}}
+    let quest=null;if(F.bd.boss&&typeof RUN!=='undefined'&&RN===RUN&&!RN.ch&&typeof SV!=='undefined'){const hl=HOUSELEG[F.bd.house];if(hl&&RN.legs.includes(hl)){const b=SV.best;b.hq=b.hq||{};if(!b.hq[hl]){b.hq[hl]=1;quest={leg:LEG[hl].n,house:RNAMES[F.bd.house],n:HOUSELEG.filter(k=>b.hq[k]).length};if(quest.n>=9&&!b.nine){b.nine=1;quest.open=1;(b.news=b.news||[]).push('New legendary cat unlocked: The Cat with Nine Lives');}}}}
     const became=RN.legs.includes('imado')&&RN.legw.imado>=3?[LEG.imado.n,legBecome(RN,'imado')]:null;
     // The Stowaway: after any match won it may be found aboard, uninvited. Once a run at most.
-    const stow=!RN.stow&&!RN.legs.includes('stowaway')&&Math.random()<STOWCHANCE;if(stow){RN.stow=1;RN.legs=[...RN.legs,'stowaway'];epicFound(RN,'stowaway');}
+    const stow=!RN.stow&&!RN.legs.includes('stowaway')&&!chL(RN).noleg&&Math.random()<STOWCHANCE;if(stow){RN.stow=1;RN.legs=[...RN.legs,'stowaway'];epicFound(RN,'stowaway');}
     const gone=(RN.legs||[]).filter(id=>LEG[id].stay&&stayN(RN,id)>=LEG[id].stay);if(gone.length){RN.legs=RN.legs.filter(id=>!gone.includes(id));gone.forEach(id=>{delete RN.legw[id];delete RN.legst[id];delete RN.legm[id];});}
-    RN.won1={spare:sp,score:F.total,target:F.target,left:F.left,lost:F.lost,picks:earned,pig,harv,bells,tin,reu,purse,gone:gone.map(id=>LEG[id].n),became,quest,stow,saved,choices:choicesFor(F.lost)+more,more,boss:!!F.bd.boss,sum:true,best:F.best||0,name:F.bd.name,base:picksFor(F),big:F.total*2>=F.target*3,now:RN.picks};
-    RN.pre=false;stockShop(RN,RN.sharp,!!F.bd.boss,F.bd.house+1);RN.packs=offerPacks(RN);if(RN.picks===9){RN.packs.push({t:weighted(Object.keys(PACKS),k=>PACKS[k].w),free:1});egg(RN);}if(F.total===F.target){RN.packs.push({t:weighted(Object.keys(PACKS),k=>PACKS[k].w),free:1});egg(RN);}   /* secret: win on the nose, a free pack */RN.reuMsg=[...(RN.reuMsg||[]),...reunTick(RN)];reunPacks(RN);   // the hidden nine: walk in with exactly nine treats and a free pack is waiting. Not in the rules on purpose.
+    RN.won1={spare:sp,score:F.total,target:F.target,left:F.left,lost:F.lost,picks:earned,pig,harv,bells,tin,reu,purse,gone:gone.map(id=>LEG[id].n),became,quest,stow,saved,choices:choicesFor(F.lost)+more,more,boss:!!F.bd.boss,sum:true,best:F.best||0,name:F.bd.name,base:wage,nopay:chL(RN).nopay?1:0,big:F.total*2>=F.target*3,now:RN.picks};
+    RN.pre=false;stockShop(RN,RN.sharp,!!F.bd.boss,F.bd.house+1);RN.packs=offerPacks(RN);if(RN.picks===9){RN.packs.push({t:weighted(packKeys(chL(RN)),k=>PACKS[k].w),free:1});egg(RN);}if(F.total===F.target){RN.packs.push({t:weighted(packKeys(chL(RN)),k=>PACKS[k].w),free:1});egg(RN);}   /* secret: win on the nose, a free pack */RN.reuMsg=[...(RN.reuMsg||[]),...reunTick(RN)];reunPacks(RN);   // the hidden nine: walk in with exactly nine treats and a free pack is waiting. Not in the rules on purpose.
     RN.open=null;RN.planOffer=null;RN.groom=offerGroom(RN);if(RN.deck.length<=MINDECK&&RN.deck.some(canGild)){RN.groom.push({t:'bonus'});egg(RN);}RN.sharp=false;}
   else if(leg('gotoku')){legBecome(RN,'gotoku');RN.saved=1;RN.phase='retry';}
   else if(nineSave(RN)){RN.nl=RN.nl||{};RN.nl[BOARDS[RN.board].house]=1;RN.saved=1;RN.phase='retry';}
@@ -3318,7 +3381,7 @@ function takeReward(RN,i){
   if(RN.pre){RN.pre=false;RN.phase='fight';return;}   // the shop before the first match: nothing was won, so the run does not move on
   RN.board++;
   // The last boss is beaten: the run is won. The player may stop there or carry on into endless rounds.
-  if(RN.board>=BOARDS.length&&!RN.endless){RN.won=true;if(!RN.crowned){RN.crowned=true;SV.best.wins=(SV.best.wins||0)+1;const k=RN.starter||'house',lv=RN.level|0;noting(()=>{const was=lvlWon(k);SV.best.wonWith=Object.assign({},SV.best.wonWith,{[k]:true});if(lv<=was){SV.best.lvl=Object.assign({},SV.best.lvl,{[k]:Math.max(was,lv+1)});if(lv+1>was&&lv+1<LEVELS.length)(SV.best.news=SV.best.news||[]).push(`${lvlName(lv+1)} is open for ${STARTERS[k].n}`);}});}RN.phase='crown';return;}
+  if(RN.board>=BOARDS.length&&!RN.endless){RN.won=true;if(RN.ch){chWon(RN);RN.phase='crown';return;}if(!RN.crowned){RN.crowned=true;SV.best.wins=(SV.best.wins||0)+1;const k=RN.starter||'house',lv=RN.level|0;noting(()=>{const was=lvlWon(k);SV.best.wonWith=Object.assign({},SV.best.wonWith,{[k]:true});if(lv<=was){SV.best.lvl=Object.assign({},SV.best.lvl,{[k]:Math.max(was,lv+1)});if(lv+1>was&&lv+1<LEVELS.length)(SV.best.news=SV.best.news||[]).push(`${lvlName(lv+1)} is open for ${STARTERS[k].n}`);}});}RN.phase='crown';return;}
   if(RN.board>=BOARDS.length)addEndless(RN);
   if(RN.won1&&RN.won1.boss)offerGift(RN);
   else RN.phase='fight';
@@ -3348,7 +3411,7 @@ function goEndless(RN){if(RN.phase!=='crown')return;RN.endless=true;addEndless(R
 function cutCard(RN,i){RN.deck.splice(i,1);if((RN.legs||[]).includes('cheshire'))scaleUp(RN,'cheshire',1);}
 // Letting a legendary go pays half its price in treats, rounded down, and never less than 1.
 const legSell=id=>LEG[id]?Math.max(1,Math.floor(LEG[id].price/2)):0;
-function dropLeg(RN,id){if(!(RN.legs||[]).includes(id))return;if(id==='cheshire'){RN.grin=1;egg(RN);}   /* Easter egg, looks only: its grin stays in an empty place for the rest of the run */
+function dropLeg(RN,id){if(!(RN.legs||[]).includes(id)||pinned(RN,id))return;if(id==='cheshire'){RN.grin=1;egg(RN);}   /* Easter egg, looks only: its grin stays in an empty place for the rest of the run */
   RN.picks=(RN.picks||0)+legSell(id);RN.legs=(RN.legs||[]).filter(k=>k!==id);delete RN.legst[id];if(RN.legw)delete RN.legw[id];LEGS=RN.legs;}
 // Two more things treats can buy on a reward screen. REROLL: draw a fresh set of cards. GILD: roll for an edition on one plain cat in the deck.
 const REROLL=1,GILD=1;
@@ -3401,9 +3464,9 @@ function reunTick(RN){const R=RN.reu=RN.reu||{},out=[];Object.keys(REUN).forEach
   if(reunOn(RN,'egypt')&&!R.egypt){R.egypt=1;(RN.reuPack=RN.reuPack||[]).push('leg');out.push('The temple is full: something is waiting in the next shop.');}
   return out;}
 const reunPacks=RN=>{(RN.reuPack||[]).forEach(t=>RN.packs.push({t,free:1}));RN.reuPack=[];};
-function stockShop(RN,rare,boss,r){RN.r10=0;const n=Math.min(SHOPN+2,SHOPN+((RN.won1&&RN.won1.more)||0)+(RN.omen?1:0));RN.omen=0;let k=0;for(let i=0;i<n;i++)if(Math.random()<LEGCHANCE)k++;
-  k=Math.min(Math.max(2,n-1),Math.max(boss?1:0,k));RN.legOffer=offerLegs(RN,k,boss);   // always at least one card
-  {const hl=Math.random()<HLCHANCE?HOUSELEG[r-1]:null;if(hl&&LEG[hl]&&isOpen(hl)&&!(LEG[hl].pat&&!patOn(RN))&&!(RN.legs||[]).includes(hl)&&!RN.legOffer.includes(hl)){if(RN.legOffer.length)RN.legOffer[0]=hl;else RN.legOffer=[hl];}}RN.offer=offerCards(n-RN.legOffer.length,rare,RN.deck,r,0);
+function stockShop(RN,rare,boss,r){OFFRN=RN;RN.r10=0;const n=Math.min(SHOPN+2,SHOPN+((RN.won1&&RN.won1.more)||0)+(RN.omen?1:0));RN.omen=0;let k=0;for(let i=0;i<n;i++)if(Math.random()<LEGCHANCE)k++;
+  k=Math.min(Math.max(2,n-1),Math.max(boss?1:0,k));if(chL(RN).noleg)k=0;RN.legOffer=offerLegs(RN,k,boss);   // always at least one card
+  {const hl=Math.random()<HLCHANCE?HOUSELEG[r-1]:null;if(hl&&!chL(RN).noleg&&!(chL(RN).nolegs||[]).includes(hl)&&!(chL(RN).stray&&LEG[hl].pat)&&LEG[hl]&&isOpen(hl)&&!(LEG[hl].pat&&!patOn(RN))&&!(RN.legs||[]).includes(hl)&&!RN.legOffer.includes(hl)){if(RN.legOffer.length)RN.legOffer[0]=hl;else RN.legOffer=[hl];}}RN.offer=offerCards(n-RN.legOffer.length,rare,RN.deck,r,0);
   if((RN.legs||[]).includes('maneki')&&RN.offer.length)pick(RN.offer).free=1;}   // Maneki-neko: one card is free
 const PACKS={cat:{n:'Cat pack',c:2,k:3,w:3,col:'#3F7FBF',d:'Three cats for your deck. Keep one.'},
   trick:{n:'Trick pack',c:1,k:3,w:3,col:'#D2691E',d:'Three tricks for your deck. Keep one.'},
@@ -3411,10 +3474,11 @@ const PACKS={cat:{n:'Cat pack',c:2,k:3,w:3,col:'#3F7FBF',d:'Three cats for your 
   leg:{n:'Legend pack',c:4,k:2,w:1,col:'#B8860B',d:'Two legendary cats. Keep one. You need a free place in your row.'},
   train:{n:'Training pack',c:1,k:3,w:4,col:'#2E7D5B',d:'Three families you could train. Keep one: it goes up a level.'},
   reh:{n:'Rehearsal pack',c:1,k:3,w:4,col:'#B4236A',d:'Three patterns you could rehearse. Keep one: it goes up a level.'}};
+const packKeys=L=>Object.keys(PACKS).filter(k=>!(k==='leg'&&L.noleg)&&!(k==='reh'&&L.stray));
 // What a pack costs to open. One that turned up free costs nothing.
 const packCost=p=>p.free?0:PACKS[p.t].c;
 Object.keys(PACKS).forEach(k=>{FAVS['pk_'+k]={pack:k,n:'Free '+PACKS[k].n,t:PACKS[k].d.replace(' You need a free place in your row.','')+' Free.'};});
-function offerPacks(RN){const ks=Object.keys(PACKS),a=weighted(ks,k=>PACKS[k].w),b=weighted(ks.filter(k=>k!==a),k=>PACKS[k].w);return [{t:a},{t:b}];}
+function offerPacks(RN){const ks=packKeys(chL(RN)),a=weighted(ks,k=>PACKS[k].w),b=weighted(ks.filter(k=>k!==a),k=>PACKS[k].w);return [{t:a},{t:b}];}
 // Any one card inside any pack may be The Lost Chapter instead (LOSTCHANCE each, one a pack at most, and only while there is an Epic left to bring).
 // RN.slotN and RN.lostN count the pack cards a run has shown and the Lost Chapters among them.
 function packItems(RN,t){const a=packItems0(RN,t);RN.slotN=(RN.slotN||0)+a.length;
@@ -3424,7 +3488,7 @@ function packItems(RN,t){const a=packItems0(RN,t);RN.slotN=(RN.slotN||0)+a.lengt
    Every family and pattern is as likely as any other: a given family is in about 6 Training packs in 10, a given
    pattern in about 3 Rehearsal packs in 10. PACKLEAN true brings the old lean back. */
 const PACKLEAN=false;
-function packItems0(RN,t){const r=BOARDS[RN.board]?BOARDS[RN.board].house+1:9,P=PACKS[t];
+function packItems0(RN,t){OFFRN=RN;const r=BOARDS[RN.board]?BOARDS[RN.board].house+1:9,P=PACKS[t];
   if(t==='leg')return offerLegs(RN,P.k,true).map(id=>({leg:id}));
   if(t==='train'){const n={};RN.deck.forEach(k=>{const d=CARD[pk(k).id];if(d.type==='cat'&&d.tribe!=='all')n[d.tribe]=(n[d.tribe]||0)+1;});const pool=WORDER.filter(f=>((RN.train||{})[f]||0)<TRAINMAX),out=[];while(out.length<P.k&&pool.length){const f=PACKLEAN?weighted(pool,x=>1+3*(n[x]||0)):pick(pool);out.push({train:f});pool.splice(pool.indexOf(f),1);}return out;}
   if(t==='reh'){const pool=(patOn(RN)?PATIDS:planIds(RN)).slice(),out=[];while(out.length<P.k&&pool.length){const id=PACKLEAN?weighted(pool,k=>(RN.plays||{})[k]?2:1):pick(pool);out.push({plan:id});pool.splice(pool.indexOf(id),1);}return out;}
@@ -3444,7 +3508,7 @@ function takePack(RN,j){const o=RN.open;if(!o)return false;const it=o.items[j];
     else RN.deck.push(mk(it));}
   // A secret (owner, 19 December 2026; never in the rules): the ninth pack of a run opened with nothing kept. Schrödinger's Cat steps out
   // if there is a place in the row, and is unlocked for good (LOCKED.schro, secret): offered like any other open legend from then on, this run included. With a full row it is only unlocked, and the unlock is announced at the end of the run. Happens once, ever.
-  else if(j===-1){RN.none=(RN.none||0)+1;if(RN.none===NONEN&&!NOAUTO&&LOCKS&&!isOpen('schro')){const c=COL(),got=!legFull(RN);c.open.schro=1;RN.boxed=1;egg(RN);
+  else if(j===-1){RN.none=(RN.none||0)+1;if(RN.none===NONEN&&!RN.ch&&!NOAUTO&&LOCKS&&!isOpen('schro')){const c=COL(),got=!legFull(RN);c.open.schro=1;RN.boxed=1;egg(RN);
     if(got){RN.legs=[...(RN.legs||[]),'schro'];LEGS=RN.legs;RN.boxMsg='Something was in the box after all: Schrödinger’s Cat joins you.';}
     else{(SV.best.news=SV.best.news||[]).push('New legendary cat unlocked: '+LEG.schro.n);(c.fresh=c.fresh||[]).push('schro');}}}
   RN.open=null;if(RN.phase==='pack')RN.phase='fight';return true;}
@@ -3489,7 +3553,7 @@ function giveTreat(RN,id){
   if(id==='ninelives'){if(RN.lives<maxLives(RN))RN.lives++;else RN.picks=(RN.picks||0)+2;}
   else if(id==='clearout')RN.clear=2;
   else if(id==='pick')RN.picks=(RN.picks||0)+2;
-  else{const t=RN.toys.find(x=>x.id===id),n=T.n0||1;if(t)t.n+=n;else RN.toys.push({id,n});if(id==='tree'&&!RN.treeRun&&typeof SV!=='undefined'&&SV.best){RN.treeRun=1;SV.best.treeRuns=(SV.best.treeRuns||0)+1;}}
+  else{const t=RN.toys.find(x=>x.id===id),n=T.n0||1;if(t)t.n+=n;else RN.toys.push({id,n});if(id==='tree'&&!RN.treeRun&&!RN.ch&&typeof SV!=='undefined'&&SV.best){RN.treeRun=1;SV.best.treeRuns=(SV.best.treeRuns||0)+1;}}
 }
 function skipMatch(RN,force){
   const bd=BOARDS[RN.board],id=force||favOf(bd);if(RN.phase!=='fight'||!bd||bd.boss||!FAVS[id])return;
@@ -3577,7 +3641,7 @@ function relock(c){c.v2=1;const s=c.open&&c.open.schro;c.open=s?{schro:1}:{};c.f
 const COL=()=>{const b=SV.best;b.col=b.col||{};COLKEYS.forEach(k=>{b.col[k]=b.col[k]||{};});if(!b.col.v2)relock(b.col);b.col.ft=b.col.ft||{};b.col.gc=b.col.gc||{};b.col.z=b.col.z||{pat:{},use:{}};return b.col;};
 const ft=k=>COL().ft[k]||0,ftAdd=(k,n)=>{const c=COL();c.ft[k]=(c.ft[k]||0)+(n==null?1:n);},ftMax=(k,v)=>{const c=COL();if(v>(c.ft[k]||0))c.ft[k]=v;};
 const patSince=k=>{const c=COL();return Math.max(0,(c.pat[k]||0)-((c.z.pat||{})[k]||0));},useSince=()=>{const c=COL();return Object.keys(c.use).reduce((m,k)=>Math.max(m,(c.use[k]||0)-((c.z.use||{})[k]||0)),0);};
-const realF=F=>!NOAUTO&&LOCKS&&typeof RUN!=='undefined'&&RUN&&F&&F.rn===RUN;
+const realF=F=>!NOAUTO&&LOCKS&&typeof RUN!=='undefined'&&RUN&&!RUN.ch&&F&&F.rn===RUN;
 const colSum=o=>Object.values(o).reduce((a,b)=>a+b,0),colMax=o=>Object.values(o).reduce((a,b)=>Math.max(a,b),0),colCnt=o=>Object.keys(o).length;
 const COLCARDS=()=>Object.keys(CARD).filter(k=>!CARD[k].token&&!CARD[k].base),COLTOYS=()=>Object.keys(TREATS).filter(k=>k!=='none'),COLFAMS=()=>Object.keys(FAM).filter(k=>k!=='all');
 const colFound=id=>!!(((SV.best.seen||{})[id])||COL().use[id]);
@@ -3588,7 +3652,7 @@ function colParts(){const c=COL(),b=SV.best,cards=COLCARDS(),lg=b.legs||{};
     ['Patterns scored',PATIDS.filter(k=>c.pat[k]>=1).length,PATIDS.length],['Patterns scored 10 times',PATIDS.filter(k=>c.pat[k]>=10).length,PATIDS.length],
     ['Families trained',COLFAMS().filter(k=>c.train[k]>=1).length,COLFAMS().length],['Families trained to level 3',COLFAMS().filter(k=>c.train[k]>=3).length,COLFAMS().length],
     ['Finishes',Object.keys(FOIL).filter(k=>c.fin[k]).length,Object.keys(FOIL).length],['Quirks',Object.keys(QUIRK).filter(k=>c.quirk[k]).length,Object.keys(QUIRK).length],['Collars',Object.keys(COLLAR).filter(k=>c.collar[k]).length,Object.keys(COLLAR).length],
-    ['Toys taken',COLTOYS().filter(k=>c.toy[k]).length,COLTOYS().length]];}
+    ['Toys taken',COLTOYS().filter(k=>c.toy[k]).length,COLTOYS().length],['Challenges won',chCount(),CHS.length]];}   // all ten challenges are needed for 100% (owner, 23 December 2026); that is their reward
 const colPoints=()=>colParts().reduce((n,x)=>n+x[1],0),colTotal=()=>colParts().reduce((n,x)=>n+x[2],0);
 // A level every 10 points up to level 6, then every 15.
 const COLFAST=10,COLSLOW=15,COLTURN=6;
@@ -3648,7 +3712,7 @@ function checkOpen(){const c=COL(),b=SV.best,lv=colLevel(),news=t=>(b.news=b.new
   Object.keys(LOCKED).forEach(id=>{if(!LEG[id]||c.open[id])return;const st=lockState(id);if(st.v>=st.n){c.open[id]=1;if(!(b.legs||{})[id]){news('New legendary cat unlocked: '+LEG[id].n);(c.fresh=c.fresh||[]).push(id);}}});}
 // Read the run in progress into the collection. Counts that grow during a run (patterns, wins) remember how much of
 // them has been taken already (RN.colp, RN.colw), so calling this often counts nothing twice.
-function tallyRun(RN){const c=COL();
+function tallyRun(RN){if(RN.ch)return;const c=COL();
   const pl=RN.plays||{},tp=RN.colp=RN.colp||{};PATIDS.forEach(k=>{const d=(pl[k]||0)-(tp[k]||0);if(d>0){c.pat[k]=(c.pat[k]||0)+d;tp[k]=pl[k];}});
   c.pvar=Math.max(c.pvar||0,PATIDS.filter(k=>pl[k]>0).length);
   const dw=(RN.cleared||0)-(RN.colw||0);if(dw>0){c.won=(c.won||0)+dw;(RN.legs||[]).forEach(id=>{if(LEG[id])c.lw[id]=(c.lw[id]||0)+dw;});RN.colw=RN.cleared;}
@@ -3679,13 +3743,22 @@ function tallyRun(RN){const c=COL();
 {const d0=fDiscard;fDiscard=function(F,is){const on=realF(F),r=d0(F,is);if(on&&!r)ftAdd('disc');return r;};}
 // A card played from the hand in a real match counts once for that card (a coat counts as the cat it is based on).
 {const fPlay0=fPlay;fPlay=function(F,hi,tuid,slot){const h=F&&F.state==='play'&&G&&G.you?G.you.hand[hi]:null,r=fPlay0(F,hi,tuid,slot);
-  if(h&&!NOAUTO&&RUN&&F.rn===RUN&&!G.you.hand.includes(h)){const c=COL(),id=CARD[h.id].base||h.id;c.use[id]=(c.use[id]||0)+1;if(CARD[h.id].type==='trick')ftAdd('tricks');}return r;};}
+  if(h&&!NOAUTO&&RUN&&!RUN.ch&&F.rn===RUN&&!G.you.hand.includes(h)){const c=COL(),id=CARD[h.id].base||h.id;c.use[id]=(c.use[id]||0)+1;if(CARD[h.id].type==='trick')ftAdd('tricks');}return r;};}
 if(RUN&&RUN.legs)RUN.legs=RUN.legs.filter(k=>LEG[k]);   // or a legend that was taken out again
 if(RUN&&RUN.toys)RUN.toys=RUN.toys.filter(t=>TREATS[t.id]);   // a saved run may hold a toy that no longer exists (Nibble, Snack)
 if(RUN&&RUN.boards){BOARDS=RUN.boards;RUN.legs=RUN.legs||[];RUN.legst=RUN.legst||{};RUN.train=RUN.train||{};RUN.toys=RUN.toys||[];LEGS=RUN.legs;}else RUN=null;
 // Every Short Print has a number: cards in the deck, on offer and in an open pack get one the first time they are saved.
 function serials(RN){if(!RN)return;RN.deck=(RN.deck||[]).map(k=>typeof k==='string'&&/\*first(?![#\w])/.test(k)?mk(pk(k)):k);[RN.offer,RN.open&&RN.open.items].forEach(a=>(a||[]).forEach(o=>{if(o&&typeof o==='object')serial(o);}));}
-function keep(){if(RUN){serials(RUN);const b=SV.best;b.legs=b.legs||{};(RUN.legs||[]).forEach(id=>{if(LEG[id])b.legs[id]=1;});   /* a changed form (the two Maneki-neko) counts as a legend of its own: owner, 18 December 2026 */noting(()=>{b.seen=b.seen||{};(RUN.deck||[]).forEach(c=>{if(SD(RUN).big&&SD(RUN).deck.includes(c.id||c))return;b.seen[CARD[c.id||c]&&CARD[c.id||c].base||c.id||c]=1;});});if(RUN.cleared>b.cleared||(RUN.cleared===b.cleared&&RUN.spare>b.spare)){b.cleared=RUN.cleared;b.spare=RUN.spare;}b.top=Math.max(b.top||0,RUN.top||0);b.turn=Math.max(b.turn||0,RUN.bestTurn||0);b.sum=Math.max(b.sum||0,RUN.sum||0);if(RUN.endless&&BOARDS[RUN.board])b.endless=Math.max(b.endless||0,curBd(RUN).house+1-ROUNDS);tallyRun(RUN);}
+/* Challenge runs on the save: SV.crun is the one in progress, kept apart from the ordinary run (SV.run), so neither is lost.
+   SV.best.ch: done (solved) and best (matches won) by id. They open at collection level CHLV (15 is about 16 runs of the stand-in player; owner, 23 December 2026: "Players should be fairly seasoned"; it was 10): the first five together, then one by one. */
+const CHLV=15,CHFIRST=5,chRec=()=>{const b=SV.best;b.ch=b.ch||{};b.ch.done=b.ch.done||{};b.ch.best=b.ch.best||{};return b.ch;};
+const chCount=()=>CHS.filter(c=>chRec().done[c.id]).length,chReady=()=>colLevel()>=CHLV||chCount()>0,chOpen=i=>chReady()&&(i<CHFIRST||CHS.slice(0,i).every(c=>chRec().done[c.id]));
+function chWon(RN){const r=chRec();RN.chNew=!r.done[RN.ch];r.done[RN.ch]=1;}
+function adopt(r){RUN=r&&!r.over?r:null;FT=null;if(RUN){BOARDS=RUN.boards;RUN.legs=(RUN.legs||[]).filter(k=>LEG[k]);RUN.legst=RUN.legst||{};RUN.train=RUN.train||{};RUN.toys=(RUN.toys||[]).filter(t=>TREATS[t.id]);}LEGS=RUN?RUN.legs:[];}
+// Out of a challenge run and back to the ordinary one.
+function leaveCh(){if(RUN&&RUN.ch)adopt(SV.run);}
+function keep(){if(RUN&&RUN.ch){serials(RUN);const r=chRec();r.best[RUN.ch]=Math.max(r.best[RUN.ch]||0,RUN.cleared||0);SV.crun=RUN.over?null:RUN;save();return;}
+  if(RUN){serials(RUN);const b=SV.best;b.legs=b.legs||{};(RUN.legs||[]).forEach(id=>{if(LEG[id])b.legs[id]=1;});   /* a changed form (the two Maneki-neko) counts as a legend of its own: owner, 18 December 2026 */noting(()=>{b.seen=b.seen||{};(RUN.deck||[]).forEach(c=>{if(SD(RUN).big&&SD(RUN).deck.includes(c.id||c))return;b.seen[CARD[c.id||c]&&CARD[c.id||c].base||c.id||c]=1;});});if(RUN.cleared>b.cleared||(RUN.cleared===b.cleared&&RUN.spare>b.spare)){b.cleared=RUN.cleared;b.spare=RUN.spare;}b.top=Math.max(b.top||0,RUN.top||0);b.turn=Math.max(b.turn||0,RUN.bestTurn||0);b.sum=Math.max(b.sum||0,RUN.sum||0);if(RUN.endless&&BOARDS[RUN.board])b.endless=Math.max(b.endless||0,curBd(RUN).house+1-ROUNDS);tallyRun(RUN);}
   SV.run=RUN&&!RUN.over?RUN:null;save();}
 
 /* ================= screens ================= */
@@ -3694,8 +3767,8 @@ function tabs(){document.getElementById('tabs').innerHTML=[['play','Play'],['col
 const wheelHTML=d=>`<div class="wheel" aria-label="Type advantages">${WORDER.map(t=>`<span class="${d&&d.tribe===t?'me':d&&WHEEL[d.tribe]===t?'prey':''}" style="--f:var(--f-${t})">${famIcon(t)}<em>${FAM[t].n}</em></span>`).join('<i>→</i>')}<i class="loop" title="and round again to Temple" aria-label="and round again to Temple">↺</i></div>`;
 // What a match asks of you: its target, its guard cats and, for a boss, its rule.
 function advantages(bd){
-  const out=[`<b>Target: ${fmt(bd.target)}</b> in ${TURNS-(bd.rule==='sith'?1:0)} turns.`],cats=bd.cats||[];
-  if(cats.length){const lv=cats[0].lvl||1,wv=1+(bd.more||[]).length;out.push(`<b>${cats.length} guard cat${cats.length>1?'s':''}${lv>1?`, each a stack of ${lv}`:''}:</b> ${cats.map(c=>CARD[c.id].name).join(', ')}. ${wv>1?`<b>${wv} waves:</b> when these have napped, more arrive on your next turn. `:''}${F_tollTxt()}`);}
+  const out=[`<b>Target: ${fmt(bd.target)}</b> in ${(t=>t+' turn'+(t===1?'':'s'))(turnsOf(RUN)-(bd.rule==='sith'?1:0))}.`],cats=bd.cats||[];
+  if(cats.length){const lv=cats[0].lvl||1,wv=1+(bd.more||[]).length;out.push(`<b>${cats.length} guard cat${cats.length>1?'s':''}${lv>1?`, each a stack of ${lv}`:''}:</b> ${cats.map(c=>CARD[c.id].name).join(', ')}. ${wv>1?`<b>${wv} waves:</b> when these have napped, more arrive on your next turn. `:''}${chL(RUN).gate?'None of your cats can scheme while one is on guard; a guard stays on guard until it loses a challenge.':F_tollTxt()}`);}
   if(bd.rule)out.push(`<b>${RULES[bd.rule].n}.</b> ${RULES[bd.rule].t}${bd.rule==='lynx'&&typeof RUN!=='undefined'&&RUN?` <b>Right now that is ${FAM[topFam(RUN.deck)].n}.</b>`:''}${bd.rule==='onza'&&typeof RUN!=='undefined'&&RUN?` <b>Right now that is ${PLANS[topPlan(RUN)].n} (${PLANS[topPlan(RUN)].t}).</b>`:''}`);
   (bd.shapes||[]).forEach((id,i)=>out.push(`<b>Turn ${i+1}: ${RULES[id].b}.</b> ${RULES[id].n}: ${RULES[id].t}`));
   if(bd.hush&&HUSH[bd.hush])out.push(`<b>Hush:</b> ${HUSH[bd.hush]}`);
@@ -3942,6 +4015,17 @@ function roundHTML(house){
     return `<div class="${st}${bd.boss?' boss':''}"><p class="label">${bd.boss?'Boss':'Match '+(bd.k+1)}${st==='done'?(sk?' · distracted':' · won'):st==='next'?' · up next':''}</p><b class="tname">${faceHTML(bd)}${bd.boss?RULES[bd.rule].b:bd.name}</b><ul>${advantages({...bossPlus(RUN,bd),rule:loop?null:bd.rule}).map(a=>`<li>${a}</li>`).join('')}${loop?`<li><b>Loophole:</b> <s>${RULES[bd.rule].n}</s> is switched off.</li>`:''}</ul>${bd.bag&&st!=='done'?`<p class="bagline"><span class="label">Toy Drawer</span> ${TREATS[bagBest(RUN,bd)].n} + 2 hidden</p>`:''}</div>`;}).join('')}</div>`;
 }
 // Choosing a starter deck. Cards are listed by name; hold a finger on a picture to see the whole card.
+/* The Challenges screen: ten tiles, and a window with the rules of the one tapped (ui.chw). A locked one shows ??? . */
+const chRules=C=>`<p class="cht">${C.t}</p><ul class="chr">${C.r.map(x=>`<li>${x}</li>`).join('')}${C.tf<1?`<li>Targets are ${Math.round(C.tf*100)}% of the usual Kitten ones.</li>`:''}</ul>${(C.legs||[]).length?`<dl class="chl">${C.legs.map(k=>`<div><dt>${LEG[k].n}</dt><dd>${LEG[k].t}</dd></div>`).join('')}</dl>`:''}`;
+const chNeed=i=>!chReady()?`Collection level ${CHLV}`:i===CHFIRST?'Win the first five':`Win challenge ${i}`;
+function chalView(){const rec=chRec(),on=SV.crun&&!SV.crun.over?SV.crun.ch:null,rdy=chReady();
+  const tile=(C,i)=>{const op=chOpen(i),dn=rec.done[C.id];return `<button class="cht1${op?'':' lk'}${dn?' dn':''}${on===C.id?' on':''}" ${op?`data-chw="${C.id}"`:'disabled'} aria-label="${op?`Challenge ${i+1}: ${C.n}`:`Challenge ${i+1}, locked. ${chNeed(i)}`}"><small>${i+1}</small><span class="rface" style="--f:var(--f-${op?CARD[C.face].tribe:'all'})">${op?catSVG(CARD[C.face]):LOCKSVG}</span><b>${op?C.n:'???'}</b><em>${dn?'Won':!op?chNeed(i):on===C.id?'In progress':rec.best[C.id]!=null?`Best ${rec.best[C.id]} of ${ROUNDS*3}`:'New'}</em></button>`;};
+  const C=ui.chw&&CHBY[ui.chw]&&chOpen(CHBY[ui.chw].i)?CHBY[ui.chw]:null,mine=C&&on===C.id,other=C&&on&&!mine?CHBY[on]:null;
+  const win=!C||ui.sdk?'':`<div class="ovl" data-act="chclose"><div class="ovl-in chw" role="dialog" aria-label="${C.n}"><div class="f-top"><h2>${C.i+1}. ${C.n}</h2><button class="ghost small" data-act="chclose">Close</button></div>${chRules(C)}
+    ${other&&ui.sure?`<p class="chwarn"><b>This ends your run of ${other.n}, at match ${SV.crun.board+1}.</b></p>`:''}
+    <div class="row">${mine?`<button class="go" data-act="chcont">Carry on (match ${SV.crun.board+1} of ${ROUNDS*3})</button><button class="ghost" data-chgo="${C.id}">${ui.sure?'Really start again?':'Start again'}</button>`:`<button class="go" data-chgo="${C.id}">${other&&ui.sure?'Start this one':'Play'}</button>`}<button class="ghost" data-sdk="ch:${C.id}">View deck</button></div></div></div>`;
+  return `<div class="card-b chs"><div class="f-top"><h2>Challenges</h2><button class="ghost small" data-act="chback">Back</button></div><p class="muted">${rdy?`Runs with strange rules, at Kitten’s targets or lower. ${chCount()} of ${CHS.length} won; all ten are needed for 100%. Your ordinary run waits.`:`The first five open at collection level ${CHLV}. You are at level ${colLevel()}: play runs to raise it.`}</p><div class="chg">${CHS.map(tile).join('')}</div>${win}${starterPop()}</div>`;}
+const chDeck=C=>({n:C.n,t:'The deck this challenge begins with.',deck:C.deck||STARTERS[C.starter].deck});
 function starterView(){
   const ks=DECKS(),di=Math.max(0,Math.min(ks.length-1,ui.sdi|0)),k=ks[di],s=STARTERS[k],open=deckOpen(k),top=open?Math.min(lvlWon(k),LEVELS.length-1):0;
   const l=Math.max(0,Math.min(LEVELS.length-1,ui.slv|0)),lok=open&&levelOpen(k,l);
@@ -3958,20 +4042,27 @@ function starterView(){
 }
 const LOCKSVG='<svg viewBox="0 0 24 24" width="60%" height="60%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 // One starter deck's cards, in a window of their own, a little bigger than the thumbnails.
-function starterPop(){const k=ui.sdk,s=k&&STARTERS[k];if(!s)return'';const ct={};s.deck.forEach(id=>{ct[id]=(ct[id]||0)+1;});
+function starterPop(){const k=ui.sdk,s=k&&(k.startsWith('ch:')?chDeck(CHBY[k.slice(3)]):STARTERS[k]);if(!s)return'';const ct={};s.deck.forEach(id=>{ct[id]=(ct[id]||0)+1;});
   return `<div class="ovl sdkw" data-act="sdkclose"><div class="ovl-in" role="dialog" aria-label="${s.n}"><div class="f-top"><h2>${s.n} · ${s.deck.length} cards</h2><button class="ghost small" data-act="sdkclose">Close</button></div>
     <p style="margin:0">${s.t}</p><div class="dk">${Object.keys(ct).sort((a,b)=>CARD[a].cost-CARD[b].cost).map(id=>`<span class="sc">${miniHTML(CARD[id],{hand:true,cost:CARD[id].cost})}${ct[id]>1?`<i>×${ct[id]}</i>`:''}</span>`).join('')}</div>
     <div class="row"><span class="muted">Double-tap or hold a card to see it whole.</span></div></div></div>`;}
 function homeView(){
   const b=SV.best;
   const mid=RUN&&!RUN.over&&BOARDS[RUN.board];
-  return `<div class="stack home${mid?' mid':''}"><div class="card-b"><div class="hmain"><h2>Three turns to score big</h2>${newsHTML()?`<div class="hnews">${newsHTML()}</div>`:''}
+  return `<div class="stack home${mid?' mid':''}"><div class="card-b"><div class="hmain"><h2>You found your home.</h2><p class="hline">Now tell them how it happened, and don’t be modest. <button data-act="tale">The story</button></p>${newsHTML()?`<div class="hnews">${newsHTML()}</div>`:''}
     <p class="basics">Play cats. Scheme with them to score. Beat the target in ${TURNS} turns.</p>
-    <div class="row">${RUN&&!RUN.over?`<button class="go" data-act="cont">Carry on (${roundLabel(curBd(RUN)).toLowerCase()})</button><button class="ghost" data-act="new">Start again</button>`:`<button class="go" data-act="new">Start a run</button>`}</div></div>
+    <div class="row">${RUN&&!RUN.over?`<button class="go" data-act="cont">Carry on (${roundLabel(curBd(RUN)).toLowerCase()})</button><button class="ghost" data-act="new">Start again</button>`:`<button class="go" data-act="new">Start a run</button>`}${chReady()?`<button class="ghost" data-act="chals">Challenges${chRec().seen?'':' <i class="chnew">New</i>'}</button>`:`<button class="ghost chlk" data-act="chals">${PADLOCK} Challenges</button>`}</div></div>
     ${mid?`<div class="hround"><p class="label" style="margin-top:4px">${roundLabel(BOARDS[RUN.board])}${BOARDS[RUN.board].house<ROUNDS?' · '+BOARDS[RUN.board].hn:''}</p>${roundHTML(BOARDS[RUN.board].house).replace(/ in \d+ turns\./g,'<span class="int">$&</span>')}</div>`:''}</div>
     <div class="hpaws"><p class="label" style="margin-bottom:6px">The Nine Houses</p>${pawsHTML()}</div>
-    <div class="hrecs"><p class="label" style="margin-bottom:6px">Your records</p><div class="recs"><div><b>${colLevel()}</b>collection level</div><div><b>${legsFound()}/${LEGTOTAL}</b>legends found</div><div><b>${fmt(b.turn||0)}</b>best single turn</div><div><b>${fmt(b.top||0)}</b>best match</div><div><b>${fmt(b.sum||0)}</b>best run total</div><div><b>${b.cleared}</b>matches won in one run</div><div><b>${b.wins||0}</b>runs finished</div><div><b>${b.endless||0}</b>endless rounds reached</div></div></div></div>`;
+    <div class="hrecs"><p class="label" style="margin-bottom:6px">Your records</p><div class="recs"><div><b>${colLevel()}</b>collection level</div><div><b>${legsFound()}/${LEGTOTAL}</b>legends found</div><div><b>${fmt(b.turn||0)}</b>best single turn</div><div><b>${fmt(b.top||0)}</b>best match</div><div><b>${fmt(b.sum||0)}</b>best run total</div><div><b>${b.cleared}</b>matches won in one run</div><div><b>${b.wins||0}</b>runs finished</div><div><b>${b.endless||0}</b>endless rounds reached</div></div></div>${ui.tale?taleHTML():''}</div>`;
 }
+/* The story (owner, 23 December 2026; docs/LORE.md on the branch main): the player, at home now, tells tall tales by the fire. Shown once by itself, when a new player has made their cat, and again from "The story" on the home screen (ui.tale). */
+const TALEFIRE='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6C56 28 82 40 80 66 78 86 64 94 50 94S22 86 20 66C19 52 30 46 32 34c6 5 8 10 9 16C48 38 52 24 50 6z" fill="#F08A24"/><path d="M52 40c2 13 15 20 14 34-1 12-8 18-16 18s-16-6-16-17c0-9 7-12 9-19 3 3 4 5 5 8 3-7 5-14 4-24z" fill="#FFD25A"/><path d="M14 90l72 8M86 90l-72 8" stroke="#6B4A2E" stroke-width="7" stroke-linecap="round"/></svg>';
+function taleHTML(){const f=x=>`<i>${catSVG(CARD[x])}</i>`,L=['persian','coon','siamese','bengal','ragdoll','russian','birman','manx'].filter(x=>CARD[x]&&x!==(SV.me||{}).breed);
+  return `<div class="tstory" role="dialog" aria-modal="true" aria-label="The story"><div class="tsart" aria-hidden="true">${L.slice(0,3).map(f).join('')}<i class="tsme">${avatarHTML(SV.me)}</i><i class="tsfire">${TALEFIRE}</i>${L.slice(3,6).map(f).join('')}</div>
+    <div class="tstx"><h2>Every clowder has its stories, and the best are told late, by the fire, when nobody wants to go to bed.</h2>
+    <p>Tonight it’s your turn. You tell them how you once walked through nine houses in a single night, with the great cats of legend at your side. It is all perfectly true. The numbers may have grown a little.</p>
+    <button class="go" data-act="taleok">Begin</button></div></div>`;}
 
 const PADLOCK='<svg class="pad" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
@@ -3987,7 +4078,7 @@ const BINLOCK='<svg viewBox="0 0 100 140" aria-hidden="true"><path d="M34 66V52a
 function binItems(f){const fo=[...WORDER,'all'],cards=COLCARDS(),out=[];
   const cats=cards.filter(k=>CARD[k].type==='cat').sort((a,b)=>fo.indexOf(CARD[a].tribe)-fo.indexOf(CARD[b].tribe)||CARD[a].cost-CARD[b].cost),tr=cards.filter(k=>CARD[k].type!=='cat').sort((a,b)=>CARD[a].cost-CARD[b].cost);
   // The legendary cats in your row this run come first, then in every group what you have found comes before what you have not.
-  const row=(RUN&&!RUN.over&&RUN.legs||[]).filter(k=>LEG[k]),lg=SV.best.legs||{},first=(a,ok)=>a.filter(ok).concat(a.filter(k=>!ok(k)));
+  const row=(RUN&&!RUN.over&&!RUN.ch&&RUN.legs||[]).filter(k=>LEG[k]),lg=SV.best.legs||{},first=(a,ok)=>a.filter(ok).concat(a.filter(k=>!ok(k)));
   // Legendary cats first in this mode, then cats and tricks, then everything else a run can give (owner, 19 December 2026).
   // Each part starts on a page of its own.
   const part=()=>{while(out.length%binPer())out.push(null);};
@@ -4061,13 +4152,14 @@ function colListHTML(){const c=COL(),p=colPoints(),lv=colLevel(),a=colNeed(lv),z
   const ids=Object.keys(LOCKED).filter(k=>LEG[k]),shut=ids.filter(k=>!isOpen(k)),done=ids.filter(k=>isOpen(k));
   const near=k=>{const s=lockState(k);return s.v/s.n;};
   const row=k=>{const L=LEG[k],s=lockState(k);return `<div class="lk" data-zi="leg:${k}"><b class="tier t${L.tier}">${LTIER[L.tier].n}</b><b class="lkn">${PADLOCK}${L.n}</b><span>${s.secret?'':s.t+'.'}</span><em>${s.secret?'?':fmt(s.v)+'/'+fmt(s.n)}</em><i class="lkb"><i style="width:${Math.round(100*s.v/s.n)}%"></i></i></div>`;};
-  return `<div class="stack colv"><div class="card-b"><p class="muted">${p} points. Level ${lv+1} at ${z}. Everything in the game together is worth ${colTotal()}.</p><p class="muted">${LEGIDS.filter(k=>isOpen(k)&&!isEpic(k)).length} of the ${LEGIDS.filter(k=>!isEpic(k)).length} legendary cats that can be offered are open to you. ${shut.length?`${shut.length} are locked.`:'None are locked.'}</p></div>
+  return `<div class="stack colv"><div class="card-b"><p class="muted">${p} points. Level ${lv+1} at ${z}. Everything in the game together is worth ${colTotal()}, all ten challenges included: <b>${Math.floor(100*p/colTotal())}% complete.</b></p><p class="muted">${LEGIDS.filter(k=>isOpen(k)&&!isEpic(k)).length} of the ${LEGIDS.filter(k=>!isEpic(k)).length} legendary cats that can be offered are open to you. ${shut.length?`${shut.length} are locked.`:'None are locked.'}</p></div>
     ${shut.length?`<div class="card-b"><p class="label">Locked legendary cats · nearest first</p><div class="lks">${shut.slice().sort((x,y)=>near(y)-near(x)||LEG[x].tier-LEG[y].tier).map(row).join('')}</div><p class="muted">Double-tap or hold a line to see the card.</p></div>`:''}
     ${done.length?`<div class="card-b"><p class="label">Opened by playing · ${done.length}</p><p class="lkd">${done.map(k=>`<span data-zi="leg:${k}"><b class="tier t${LEG[k].tier}">${LTIER[LEG[k].tier].n}</b> ${LEG[k].n}${lg[k]?'':' <i class="muted">(not found yet)</i>'}</span>`).join('')}</p></div>`:''}
     <div class="card-b"><p class="label">Where your points come from</p><div class="cps">${parts.map(([n,v,t])=>`<div><span>${n}</span><b>${v}/${t}</b><i class="lkb"><i style="width:${Math.round(100*v/t)}%"></i></i></div>`).join('')}</div></div></div>`;
 }
 function howView(){
   const raw=`<div class="rules">
+   <section><h2>Challenges</h2><ul class="b"><li>Ten runs with strange rules of their own: a set deck, legendary cats that will not leave, or something you may not do. The targets are Kitten’s, or lower.</li><li>The first five open at collection level ${CHLV}. Win all five to open the sixth; each one after that opens the next.</li><li>A challenge run is kept apart from your ordinary run, so you can go back and forth. What happens in it adds nothing to your records or your collection. Winning it does count: 1 point for the collection, and you need all ten to finish the game to 100%.</li><li>While you play one, tap its name in the panel to read its rules again.</li></ul></section>
    <section><h2>The match</h2><ul class="b"><li>You begin a run by choosing a starter deck of 40 cards and a level. Open House is open at first; winning a run with a deck opens the next deck. Winning a run with a deck opens the next level for that deck; there are ${LEVELS.length} levels and you start on the gentlest. ${LEVELS.map((x,i)=>`<b>${i+1} ${x.n}:</b> ${x.t}`).join(' ')} Each level keeps everything from the levels below it.</li><li>Each match has a <b>target score</b> and you have <b>${TURNS} turns</b> to reach it. There is no rival deck: nobody plays against you.</li><li>The target rises steeply every round, from ${fmt(TARGETS[0])} to ${fmt(LASTTARGET())} for the last boss at level 3 (half that at levels 1 and 2, double at levels 6 to 8). Miss it and you lose one of your ${LIVES} lives and play the match again.</li></ul>
     <h2>How the score works</h2><ul class="b">
      <li>When a cat <b>schemes</b>, its Points (the gold shield) go on this turn’s <b>pile</b>. Bigger cats score more for each Energy they cost: 10, 20, 30, 50, 70 and 100 Points for cats that cost 1 to 6.</li>
@@ -4188,7 +4280,8 @@ function infoFor(d,c,foil,s,h){
     ${prey?`<p class="bl" style="--f:var(--f-${d.tribe})">${famIcon(d.tribe)} <b>+${EDGEN} against ${FAM[prey].n}.</b> ${FAM[pred].n} cats get +${EDGEN} against it.</p>`:''}</div>`;
 }
 function overlay(){
-  if(ui.ovl==='opts'){const inF=RUN&&RUN.phase==='fight'&&FT&&!ui.intro;return `<div class="ovl" data-act="close"><div class="ovl-in optw" role="dialog" aria-label="Options"><div class="f-top"><h2>Options</h2><button class="ghost small" data-act="close">Close</button></div><div class="optl"><button class="ghost" data-act="deck">Deck (${RUN.deck.length})</button>${inF?'<button class="ghost" data-act="log">Log</button>':''}<button class="ghost" data-tab="how">Rules</button>${typeof profOf==='function'?'<button class="ghost" data-act="prof">Profile</button>':''}${RUN.phase==='fight'&&ui.intro&&BOARDS[RUN.board].house<6?'<button class="ghost" data-itip="end">Later bosses</button>':''}<button class="ghost" data-act="home">Round details</button>${inF?`<button class="ghost" data-act="quit">${ui.quit?'Really give up?':'Give up'}</button>`:''}</div></div></div>`;}
+  if(ui.ovl==='opts'){const inF=RUN&&RUN.phase==='fight'&&FT&&!ui.intro;return `<div class="ovl" data-act="close"><div class="ovl-in optw" role="dialog" aria-label="Options"><div class="f-top"><h2>Options</h2><button class="ghost small" data-act="close">Close</button></div><div class="optl">${RUN.ch?'<button class="ghost" data-act="chr">Challenge rules</button>':''}<button class="ghost" data-act="deck">Deck (${RUN.deck.length})</button>${inF?'<button class="ghost" data-act="log">Log</button>':''}<button class="ghost" data-tab="how">Rules</button>${typeof profOf==='function'?'<button class="ghost" data-act="prof">Profile</button>':''}${RUN.phase==='fight'&&ui.intro&&BOARDS[RUN.board].house<6?'<button class="ghost" data-itip="end">Later bosses</button>':''}<button class="ghost" data-act="home">${RUN.ch?'All challenges':'Round details'}</button>${inF?`<button class="ghost" data-act="quit">${ui.quit?'Really give up?':'Give up'}</button>`:''}</div></div></div>`;}
+  if(ui.ovl==='chr'&&chOf(RUN)){const C=chOf(RUN);return `<div class="ovl" data-act="close"><div class="ovl-in chw" role="dialog" aria-label="${C.n}"><div class="f-top"><h2>${C.n}</h2><button class="ghost small" data-act="close">Close</button></div>${chRules(C)}</div></div>`;}
   if(ui.ovl==='pats')return `<div class="ovl" data-act="close">${runInfoHTML(RUN,'data-act="close"')}</div>`;
   if(ui.ovl==='log')return `<div class="ovl" data-act="close"><div class="ovl-in" role="dialog" aria-label="Log"><div class="f-top"><h2>What has happened</h2><button class="ghost small" data-act="close">Close</button></div><div class="biglog2">${G.log.map(l=>`<span class="${l.s==='riv'?'r':''}">${l.m}</span>`).join('')}</div></div></div>`;
   if(ui.ovl==='deck'){
@@ -4258,7 +4351,7 @@ function panelHTML(o){const ct=(l,v,k)=>`<div class="pct ${k||''}"><b>${v}</b><s
     <div class="pwide"><div class="pw">${pipRow('en','<i class="ep"></i>','<i class="ep off"></i>',o.en[0],o.en[1],'Energy')}</div><div class="pw">${pipRow('he','<i class="hp">♥</i>','<i class="hp off">♥</i>',RUN.lives,maxLives(RUN),'Hearts')}</div></div>
     <div class="pcts">${ct('Hands',o.turns,'di')}<div class="pct tr" role="img" aria-label="${RUN.picks||0} treats"><b>${RUN.picks||0}</b>${TI}</div>${ct('Discards',o.disc,'di')}</div>
     <div class="pbtns"><button class="ghost small" data-act="pats">Run info</button><button class="ghost small" data-act="opts">Options</button></div>
-    <div class="pwho">${me?avatarHTML(me):'<i></i>'}<span class="pid"><b>${me?me.name:''}</b><span>${lvlName(RUN.level|0)}</span></span><span class="prd">Round<b>${bd.house<ROUNDS?`${bd.house+1}<s> / ${ROUNDS}</s>`:'∞'}</b></span></div></aside>`;}
+    <div class="pwho">${me?avatarHTML(me):'<i></i>'}<span class="pid"><b>${me?me.name:''}</b>${chOf(RUN)?`<button class="chchip${chOf(RUN).n.length>18?' lg':''}" data-act="chr" aria-label="Challenge: ${chOf(RUN).n}. Read its rules">${chOf(RUN).n}</button>`:`<span>${lvlName(RUN.level|0)}</span>`}</span><span class="prd">Round<b>${bd.house<ROUNDS?`${bd.house+1}<s> / ${ROUNDS}</s>`:'∞'}</b></span></div></aside>`;}
 // The same panel away from a match: the score is 0 against the next target and Points × Purr is dimmed.
 const SHOPNAME='Meow Mart';   // the shop's name (owner, 20 December 2026)
 // The shop sign: a black cat's head with bright eyes and a tail, the shop's name across it (owner's pick, 20 December 2026).
@@ -4269,9 +4362,9 @@ const shopSign=(paws=SIGNPAWS)=>{const eye=x=>`<ellipse cx="${x}" cy="47" rx="13
 <path d="M94 92Q83 64 96 36L108 1l28 24h48l28-24 12 35Q237 64 226 92z" fill="#10141c" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>${eye(131)}${eye(189)}<path d="M154 57h12l-6 7z" fill="#F8A5B4"/>
 <rect x="14" y="71.3" width="292" height="54.7" rx="20" fill="#10141c" stroke="#F5C542" stroke-width="3"/>${paws?paw(72)+paw(230):''}
 <text x="160" y="113" text-anchor="middle" font-size="40" textLength="252" lengthAdjust="spacingAndGlyphs" fill="#FFE08A">${SHOPNAME}</text></svg></div>`;};
-function runPanel(o){const bd=o.bd,sh=bossPlus(RUN,bd),R1=bd.boss&&bd.rule?RULES[bd.rule]:null;
+function runPanel(o){const bd=o.bd,sh=bossPlus(RUN,bd),R1=bd.rule?RULES[bd.rule]:null;
   const score=`<div class="scorebar pre"><span class="sreq">Target <b>${fmt(sh.target)}</b></span><span class="sbig"><small>Score</small><b>0</b></span><span class="trk"><i style="width:0"></i></span><span class="tiles dim" aria-hidden="true"><span class="tbtn"><span class="tl kp"><b>0</b><small>Points</small></span><i>×</i><span class="tl ku"><b>1</b><small>Purr</small></span></span><span class="tt">= 0</span></span></div>`;
-  return panelHTML({bd,kind:o.kind||(bd.boss?'boss':''),label:o.label,name:(o.pre||'')+(R1?R1.b:bd.name),rule:o.rule?o.rule(R1):'',score,acts:o.acts,head:o.head,paws:o.paws,en:[E0,E0],turns:TURNS,disc:swapsOf(RUN)});}
+  return panelHTML({bd,kind:o.kind||(bd.boss?'boss':''),label:o.label,name:(o.pre||'')+(R1?R1.b:bd.name),rule:o.rule?o.rule(R1):'',score,acts:o.acts,head:o.head,paws:o.paws,en:[e0Of(RUN),e0Of(RUN)],turns:turnsOf(RUN),disc:swapsOf(RUN)});}
 // The pop-up for whatever is picked.
 const F_tollTxt=()=>{const t=tollLv(lvOf(RUN));return `Each guard still on guard keeps ${Math.round(t[0]*100)}% of a turn’s score (${Math.round(t[1]*100)}% at most); a guard stays on guard until it loses a challenge.`;};
 const cpopHTML=(h,rival,anc)=>h?`<div class="cpop${rival?' rival':''}" data-anc="${(anc||'').replace(/"/g,'&quot;')}" style="visibility:hidden">${rival?'':'<button class="cpx" data-act="cpx" aria-label="Close">×</button>'}<div class="mid2">${h}</div></div>`:'';
@@ -4420,7 +4513,7 @@ function rewardView(){
 }
 const runRecs=()=>`<div class="recs"><div><b>${RUN.cleared}</b>matches won</div><div><b>${fmt(RUN.bestTurn||0)}</b>best single turn</div><div><b>${fmt(RUN.top||0)}</b>best match</div><div><b>${fmt(RUN.sum||0)}</b>run total</div><div><b>${RUN.deck.length}</b>cards in your deck</div>${RUN.endless?`<div><b>${curBd(RUN).house+1-ROUNDS}</b>endless round reached</div>`:''}</div>`;
 // The run as plain words, to copy and send: every match with its target, the score and the legendary cats held.
-function runReport(RN){const L=[`Clowder Prototype C run report. Deck: ${(STARTERS[RN.starter]||{}).n||RN.starter}, level ${(RN.level|0)+1} (${LEVELS[RN.level|0].n}). ${RN.won?'Won the run':'Run lost'}${RN.endless?' (endless)':''}. Matches won: ${RN.cleared|0}.`];let last='';
+function runReport(RN){const L=[`Clowder: Legends run report. ${chOf(RN)?`Challenge: ${chOf(RN).n}. `:''}Deck: ${(STARTERS[RN.starter]||{}).n||RN.starter}, level ${(RN.level|0)+1} (${LEVELS[RN.level|0].n}). ${RN.won?'Won the run':'Run lost'}${RN.endless?' (endless)':''}. Matches won: ${RN.cleared|0}.`];let last='';
   (RN.rep||[]).forEach(m=>{const lg=m.l.map(id=>LEG[id]?LEG[id].n:id).join(', ');
     L.push(`Round ${m.h} match ${m.k} (${m.n}${m.hu?', Hush: '+m.hu:''}): ${m.w?'won':'lost'}, ${fmt(m.s)} of ${fmt(m.t)} (${(m.s/Math.max(1,m.t)).toFixed(2)}x) in ${m.tu} of ${m.of} turns, best turn ${fmt(m.b)}, challenges won ${m.g}, deck ${m.d}.`);
     if(lg!==last){L.push(`  Legendary cats: ${lg||'none'}.`);last=lg;}});
@@ -4428,12 +4521,18 @@ function runReport(RN){const L=[`Clowder Prototype C run report. Deck: ${(STARTE
   return L.join('\n');}
 const repHTML=()=>ui.rep?`<p class="muted">${ui.rep===1?'Copied. Paste it into the chat.':'Press and hold the words below, choose Select all, then Copy.'}</p><textarea class="rept" readonly rows="4" style="width:100%;font-size:11px">${runReport(RUN).replace(/</g,'&lt;')}</textarea>`:'';
 function overView(){
+  if(RUN.ch){const C=chOf(RUN);return `<div class="card-b tv long"><p class="label">Challenge ${C.i+1} of ${CHS.length} · ${C.n}</p><h2>The run is over</h2><p>${RUN.cleared} of ${ROUNDS*3} matches won. Your best is ${chRec().best[C.id]||0}.</p>${runRecs()}
+    <div class="row"><button class="go" data-chgo="${C.id}">Try again</button><button class="ghost" data-act="chals">All challenges</button><button class="ghost" data-act="report">Copy run report</button></div>${repHTML()}</div>`;}
   return `<div class="card-b"><h2>${RUN.endless?'The endless run is over':RUN.won?'You won every match!':'The run is over'}</h2>
     ${newsHTML()}${runRecs()}
     <div class="row"><button class="go" data-act="new">New run</button><button class="ghost" data-act="home">Back</button><button class="ghost" data-act="report">Copy run report</button></div>${repHTML()}</div>`;
 }
 // The last boss is beaten. Stop here with the win, or carry on into endless rounds to see how far the deck can go.
 function crownView(){
+  if(RUN.ch){const C=chOf(RUN),N=CHS[C.i+1],n=chCount(),left=CHFIRST-CHS.slice(0,CHFIRST).filter(c=>chRec().done[c.id]).length;
+    const m=n===CHS.length?(RUN.chNew?'That was the last one. You have won all ten challenges.':'All ten challenges are won.'):RUN.chNew&&C.i>=CHFIRST-1&&N&&chOpen(N.i)||RUN.chNew&&C.i<CHFIRST&&!left?`Challenge ${C.i<CHFIRST?CHFIRST+1:C.i+2} is open now: ${CHS[C.i<CHFIRST?CHFIRST:C.i+1].n}.`:left?`Win ${left===1?'one more':left+' more'} of the first five to open challenge ${CHFIRST+1}.`:'';
+    return `<div class="card-b tv long"><p class="label">Challenge ${C.i+1} of ${CHS.length} won</p><h2>${C.n}: you won every match!</h2>${m?`<p><b>${m}</b></p>`:''}${runRecs()}
+    <div class="row"><button class="go" data-act="chals">All challenges</button><button class="ghost" data-act="report">Copy run report</button></div>${repHTML()}</div>`;}
   return `<div class="card-b tv long"><p class="label">${(b=>b?RULES[b.rule].b:'The last boss')(BOARDS.find(b=>b.boss&&b.house===ROUNDS-1))} is beaten</p><h2>You won every match!</h2>
     ${newsHTML()}${runRecs()}
     <p><b>Carry on?</b> Endless rounds keep your deck, your legendary cats and your lives. Each round asks for ${ENDGROW} times the score of the one before, starting at ${fmt(nice(targetFor(ROUNDS+1)))}, with a boss at the end of each. It lasts until you run out of lives. The win is already counted either way.</p>
@@ -4472,7 +4571,7 @@ function render0(){
   tabs();const v=document.getElementById('view');
   const inF=ui.tab!=='how'&&RUN&&ui.inrun&&RUN.phase==='fight'&&!ui.intro;document.querySelector('.wrap').classList.toggle('infight',!!inF);document.querySelector('.wrap').classList.toggle('inprof',ui.tab!=='how'&&ui.tab!=='col'&&!!(ui.prof||!SV.me));document.querySelector('.wrap').classList.toggle('inintro',!!(ui.tab!=='how'&&RUN&&ui.inrun&&(RUN.phase==='fight'&&ui.intro||RUN.phase==='reward'&&RUN.won1&&RUN.won1.sum&&!RUN.open&&ui.apply==null)));
   const keepFeed=()=>{const f=v.querySelector('.feed');if(f)f.scrollLeft=f.scrollWidth;};
-  v.innerHTML=ui.tab==='how'?howView():ui.tab==='col'?colView():ui.prof||!SV.me?profView():ui.pick?starterView():!RUN||!ui.inrun?homeView():RUN.phase==='over'?overView():RUN.phase==='crown'?crownView():RUN.phase==='pack'&&RUN.open?packView():RUN.phase==='reward'?rewardView():RUN.phase==='treat'?treatView():RUN.phase==='gift'?giftView():RUN.phase==='toy'?toyView():ui.intro?introView():fightView()+famPickHTML();
+  v.innerHTML=ui.tab==='how'?howView():ui.tab==='col'?colView():ui.prof||!SV.me?profView():ui.pick?starterView():ui.chs?chalView():!RUN||!ui.inrun?homeView():RUN.phase==='over'?overView():RUN.phase==='crown'?crownView():RUN.phase==='pack'&&RUN.open?packView():RUN.phase==='reward'?rewardView():RUN.phase==='treat'?treatView():RUN.phase==='gift'?giftView():RUN.phase==='toy'?toyView():ui.intro?introView():fightView()+famPickHTML();
   keepFeed();tween(v);
 }
 // The numbers in the scoring boxes count up from what they showed before, so a change is seen and not just read.
@@ -4559,11 +4658,11 @@ const faceHTML=(bd,cls)=>{if(!bd.boss&&PLACE[bd.name])return `<span class="rface
 function introView(){
   const bd=BOARDS[RUN.board],bl=BOARDS.map((b,i)=>({b,i})).filter(x=>x.b.house===bd.house),bag=favOf(bd),T=bag?FAVS[bag]:null;
   const hasPlan=patOn(RUN)||PLANIDS.some(k=>planL(RUN,k)),later=bd.house<6?[6,7,8].map(h=>bossOf(h)).filter(Boolean):[];
-  const panel=({b,i})=>{const sk=(RUN.skipped||[]).includes(i),st=i<RUN.board?'done':i===RUN.board?'next':'later',sh=bossPlus(RUN,b),R1=b.boss&&b.rule?RULES[b.rule]:null;
+  const panel=({b,i})=>{const sk=(RUN.skipped||[]).includes(i),st=i<RUN.board?'done':i===RUN.board?'next':'later',sh=bossPlus(RUN,b),R1=b.rule?RULES[b.rule]:null;
     return `<div class="mp ${st}${b.boss?' boss':''}${ui.itip==='m'+i?' sel':''}" data-itip="m${i}"><span class="label">${b.boss?'Boss':'Match '+(b.k+1)}</span>${faceHTML(b,'lg')}<b class="mpn">${R1?R1.b:b.name}</b><span class="tg"><small>Target</small>${fmt(sh.target)}</span>${R1?`<span class="mpr">${R1.n}${sh.hush&&HUSH[sh.hush]?' · Hush':''}</span>`:''}${st==='done'?`<span class="mpd">${sk?'Distracted':'Won'}</span>`:st==='next'?`<button class="go mpplay" data-act="begin">${b.boss?'Face the boss':'Play'}</button>${bag?`<button class="ghost${ui.itip==='skip'?' on':''}" data-itip="skip">${favIcon(bag)}Get distracted</button>`:''}`:''}</div>`;};
   const close=`<button class="ghost small" data-itip="${ui.itip||''}">Close</button>`;
   let tip='';const m=/^m(\d+)$/.exec(ui.itip||'');
-  if(m&&BOARDS[+m[1]]){const b=BOARDS[+m[1]],sh=bossPlus(RUN,b),R1=b.boss&&b.rule?RULES[b.rule]:null,cur=+m[1]===RUN.board;
+  if(m&&BOARDS[+m[1]]){const b=BOARDS[+m[1]],sh=bossPlus(RUN,b),R1=b.rule?RULES[b.rule]:null,cur=+m[1]===RUN.board;
     tip=`<div class="info itip"><div class="ih"><b>${R1?R1.b:b.name}</b><span class="muted">${b.boss?'Boss':'Match '+(b.k+1)} · ${bd.hn}</span>${close}</div>${R1?`<p class="muted"><i>${R1.lore}</i></p>`:''}<ul>${advantages(sh).map(a=>`<li>${a}</li>`).join('')}</ul>${cur?`<p class="muted">Win up to ${MAXPICKS} treats for cards and legendary cats: reach the target early to earn more. Miss it and it costs a life.</p>`:''}</div>`;}
   else if(ui.itip==='skip'&&T)tip=`<div class="info itip"><div class="ih"><b>${favIcon(bag)}${T.n}</b><span class="muted">Something caught their eye</span>${close}</div><p>${T.t}</p><p class="muted">Your cats wander off after it. You get exactly this: no match, no treats and no shop this time.</p><div class="row">${ui.sure?`<button class="go" data-act="bagskip">Sure? Get distracted</button><button class="ghost" data-act="bagno">No</button>`:`<button class="go" data-act="bagskip">Get distracted</button>`}</div></div>`;
   else if(ui.itip==='plans'&&patOn(RUN))tip=`<div class="ovl" data-itip="plans">${runInfoHTML(RUN,'data-itip="plans"')}</div>`;
@@ -4618,7 +4717,7 @@ function bootUI(){
 (()=>{const K='clowder.proto-c.upright';let ok=false;try{ok=localStorage.getItem(K)==='1';}catch(e){}
   if(ok)document.documentElement.classList.add('upright');
   const d=document.createElement('div');d.className='turnme';d.setAttribute('role','dialog');d.setAttribute('aria-label','Turn your phone sideways');
-  d.innerHTML='<div class="tph" aria-hidden="true"><i></i></div><h2>Turn your phone sideways</h2><p>Clowder plays best that way.</p><button class="ghost small" type="button">Play upright anyway</button>';
+  d.innerHTML='<div class="tph" aria-hidden="true"><i></i></div><h2>Turn your phone sideways</h2><p>Clowder: Legends plays best that way.</p><button class="ghost small" type="button">Play upright anyway</button>';
   d.querySelector('button').addEventListener('click',e=>{e.stopPropagation();document.documentElement.classList.add('upright');try{localStorage.setItem(K,'1');}catch(e2){}});
   d.addEventListener('click',e=>e.stopPropagation());document.body.appendChild(d);})();
 document.addEventListener('pointerdown',e=>{
@@ -4766,7 +4865,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('.mc[data-key],[data-zi]');if(!el||e.target.closest('.zoom')){tap2.k='';return;}
   const k=(el.dataset.zi||el.dataset.key)+'@'+[...document.querySelectorAll('.mc[data-key],[data-zi]')].indexOf(el),now=Date.now();   // the same card, not just the same kind
   if(tap2.k===k&&now-tap2.t<300){tap2.k='';openAny(el);}else tap2={k,t:now};},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeZoom();if(ui.ovl||ui.pop||ui.sdk){ui.ovl=null;ui.pop=null;ui.sdk=null;render();}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeZoom();if(ui.tale){ui.tale=false;return render();}if(ui.ovl||ui.pop||ui.sdk){ui.ovl=null;ui.pop=null;ui.sdk=null;render();}}
   if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.sdk&&ui.pick){e.preventDefault();ui.sdk=document.activeElement.dataset.sdk;render();return;}
   // Enter (Return) ends your turn, or speeds up the rival's. Not while a button has the keyboard focus, so Enter still presses that button.
   if(e.key==='Enter'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('button,a,input,textarea'))){
@@ -4784,7 +4883,7 @@ document.addEventListener('click',e=>{
   const z=e.target.closest('.zoom');
   if(z){const f=e.target.closest('.flip'),cg=e.target.closest('[data-cg]');if(cg){ui.cp=+cg.dataset.cg;closeZoom();return render();}if(f)f.classList.toggle('on');else if(z.classList.contains('unl')){if(e.target.closest('[data-unlok]')||e.target===z){closeZoom();showUnlock();}}else closeZoom();return;}
   if(ui.tab==='col'){const cb=e.target.closest('[data-cj],[data-cf],[data-cp],[data-bz]');if(cb){const d=cb.dataset;if(d.cj)return openJump();if(d.cf){ui.cf=d.cf;ui.cp=0;return render();}if(d.cp){ui.cp=(ui.cp|0)+(+d.cp);return render();}if(d.bz){if(/^x:/.test(d.bz))openBinx(d.bz.slice(2));else if(/^lock:/.test(d.bz))openLockInfo(d.bz.slice(5));else if(/^leg:/.test(d.bz))openZoomItem(d.bz);else openZoom(d.bz);return;}}}
-    const b=e.target.closest('[data-paw],[data-mv],[data-gsel],[data-itip],[data-planbuy],[data-copy],[data-sdk],[data-pop],[data-toyi],[data-tab],[data-deck],[data-leg],[data-buy],[data-gift],[data-bm],[data-tiles],[data-pack],[data-pki],[data-groom],[data-apply],[data-drop],[data-slot],[data-gild],[data-act],[data-take],[data-rm],[data-clr],[data-toy],[data-h],[data-c],[data-r],[data-fd]');
+    const b=e.target.closest('[data-paw],[data-mv],[data-gsel],[data-itip],[data-planbuy],[data-copy],[data-sdk],[data-pop],[data-toyi],[data-tab],[data-deck],[data-chw],[data-chgo],[data-leg],[data-buy],[data-gift],[data-bm],[data-tiles],[data-pack],[data-pki],[data-groom],[data-apply],[data-drop],[data-slot],[data-gild],[data-act],[data-take],[data-rm],[data-clr],[data-toy],[data-h],[data-c],[data-r],[data-fd]');
   if(b&&RUN&&RUN.phase==='reward'&&b.dataset.gild==null&&b.dataset.apply==null&&(ui.roll||ui.note)){ui.roll=null;ui.note=null;}   // a finish or grooming notice goes when you do anything else in the shop
   if(ui.tiles&&!(b&&b.dataset.tiles)){ui.tiles=false;if(!b)return render();}
   if(ui.bm&&!(b&&b.dataset.bm)){ui.bm=null;if(!b)return render();}
@@ -4800,7 +4899,7 @@ document.addEventListener('click',e=>{
   if(ds.act==='pbig'){const c=document.querySelector('.cpop'),t=c&&c.dataset.anc?document.querySelector(c.dataset.anc):null;ui.pinfo=null;render();if(t){const t2=document.querySelector(c.dataset.anc);if(t2)openAny(t2);}return;}
   if(!b.closest('.cpop'))ui.pinfo=null;
   if(ds.act==='pf'){const v=ds.v||'',m=ui.pf||(ui.pf=pFix(SV.me||{breed:'dsh'})),inp=document.querySelector('[data-pfname]');if(inp)m.name=inp.value;
-    if(v==='ok'){const f=pFix(m);if(!f.name)f.name='Cat friend';SV.me=f;save();ui.prof=false;ui.pf=null;}
+    if(v==='ok'){const f=pFix(m);if(!f.name)f.name='Cat friend';if(!SV.me&&!RUN)ui.tale=true;SV.me=f;save();ui.prof=false;ui.pf=null;}
     else if(v==='back'){ui.prof=false;ui.pf=null;}
     else if(v[0]==='b'){m.breed=v.slice(2);m.coat=0;m.eye=null;}else if(v[0]==='c')m.coat=+v.slice(2);else if(v[0]==='e')m.eye=v.slice(2);
     return render();}
@@ -4814,7 +4913,7 @@ document.addEventListener('click',e=>{
   if(ds.toyi){ui.toytip=ui.toytip===ds.toyi?null:ds.toyi;ui.sel=null;ui.legtip=null;ui.itip=null;return render();}
   const tip0=ui.toytip;ui.toytip=null;
   if(ds.act==='sdkclose'){ui.sdk=null;return render();}
-  if(ds.sdk&&ui.pick&&deckOpen(ds.sdk)){ui.sdk=ds.sdk;return render();}
+  if(ds.sdk&&(ui.pick&&deckOpen(ds.sdk)||ui.chs&&ds.sdk.startsWith('ch:'))){ui.sdk=ds.sdk;return render();}
   if(ds.tab){ui.sdk=null;ui.tab=ds.tab;return render();}
   if(ds.rm!=null&&RUN.phase==='reward'&&ui.rm&&RUN.deck.length>MINDECK){if(RUN.picks<1)return;cutCard(RUN,+ds.rm);ui.rm=false;RUN.picks--;(RUN.groom||[]).forEach(g=>{if(g.t==='rm')g.done=true;});if(RUN.picks<=0)takeReward(RUN,-1);keep();enter();return render();}
   if(ds.clr!=null&&RUN.phase==='treat'&&RUN.clear>0&&RUN.deck.length>MINDECK){cutCard(RUN,+ds.clr);RUN.clear--;if(RUN.clear<=0||RUN.deck.length<=MINDECK){treatDone(RUN);keep();enter();return render();}keep();return render();}   /* the last card removed goes straight on to the next match (owner, 19 December 2026): no "Both cards removed" screen in between */
@@ -4832,6 +4931,9 @@ document.addEventListener('click',e=>{
   if(ds.apply!=null&&RUN.phase==='reward'&&ui.apply!=null){const g=(RUN.groom||[])[ui.apply],X=g&&(g.t==='q'?QUIRK[g.id]:COLLAR[g.id]),k=RUN.deck[+ds.apply];ui.roll=null;ui.note=buyGroom(RUN,ui.apply,+ds.apply)&&X&&k!=null?`<b>${X.n}.</b> Your ${CARD[pk(k).id].name} now has it: ${X.d}`:null;ui.apply=null;keep();return render();}
   if(ds.leg&&RUN.phase==='fight'&&ui.intro){ui.legtip=ui.legtip===ds.leg?null:ds.leg;ui.toytip=null;ui.itip=null;return render();}
   if(ds.leg&&FT&&RUN.phase==='fight'){ui.sel=null;return render();}
+  if(ds.chw){ui.chw=ds.chw;ui.sure=false;return render();}
+  if(ds.chgo){const C=CHBY[ds.chgo],on=SV.crun&&!SV.crun.over;if(!C||!chOpen(C.i))return;if(on&&!ui.sure){ui.sure=true;return render();}
+    ui.chs=false;ui.chw=null;ui.sure=false;ui.rep=0;RUN=newChal(C.id);ui.inrun=true;ui.tab='play';keep();enter();return render();}
   if(ds.deck&&ui.pick&&levelOpen(ds.deck,+ds.lv||0)){ui.pick=false;ui.sdk=null;SV.best.last=[ds.deck,+ds.lv||0];RUN=newRun(ds.deck,+ds.lv||0);ui.inrun=true;ui.tab='play';keep();enter();return render();}
   if(ds.slot!=null){const s=ui.sel,F=FT;if(TAPPLAY&&s&&s.t==='h'&&F&&F.state==='play'&&!ui.busy&&RUN.phase==='fight'&&G.you.hand[s.i]&&CARD[G.you.hand[s.i].id].type==='cat'){ui.msg=fxDo(()=>fPlay(F,s.i,null,+ds.slot));ui.sel=null;}return render();}
   if(ds.gild!=null&&ui.gild){const bn=ui.gild==='bonus';ui.gild=false;ui.roll=gildCard(RUN,+ds.gild,bn);keep();return render();}
@@ -4865,11 +4967,17 @@ document.addEventListener('click',e=>{
     case 'lnext':ui.slv=Math.min(LEVELS.length-1,(ui.slv|0)+1);break;
     case 'pickback':ui.pick=false;ui.sdk=null;break;
     case 'cont':ui.inrun=true;enter();break;
+    case 'chr':ui.ovl='chr';break;
+    case 'tale':ui.tale=true;break;case 'taleok':ui.tale=false;break;
+    case 'chals':leaveCh();ui.inrun=false;ui.ovl=null;ui.pick=false;ui.chs=true;ui.chw=null;ui.sure=false;ui.rep=0;if(chReady()){chRec().seen=1;save();}break;
+    case 'chback':ui.chs=false;ui.chw=null;break;
+    case 'chclose':ui.chw=null;ui.sure=false;break;
+    case 'chcont':ui.chs=false;ui.chw=null;adopt(SV.crun);if(RUN){ui.inrun=true;enter();}else ui.chs=true;break;
     case 'begin':ui.itip=null;RUN.met=RUN.board;keep();enter();break;
     case 'bagskip':if(RUN.phase==='fight'&&ui.intro){if(true){ui.sure=false;ui.itip=null;skipMatch(RUN);if(RUN.phase==='treat'&&RUN.got&&RUN.got.fav){treatDone(RUN);enter();}keep();}else ui.sure=true;}break;
     case 'bagno':ui.sure=false;break;
     case 'treatok':treatDone(RUN);keep();enter();break;
-    case 'home':ui.inrun=false;ui.ovl=null;break;
+    case 'home':if(RUN&&RUN.ch){const id=RUN.ch;leaveCh();ui.chs=true;ui.chw=id;}ui.sure=false;ui.inrun=false;ui.ovl=null;break;
     case 'play':if(sel&&sel.t==='h'&&play){ui.msg=fxDo(()=>fPlay(F,sel.i,null));ui.sel=null;}break;
     case 'scheme':if(sel&&sel.t==='c'&&play){const cs=schemeOrder(selCats().filter(c=>canScheme(G,'you',c)));ui.msg=fxDo(()=>together(F,()=>{let m='';for(const c of cs){if(F.state!=='play')break;m=fScheme(F,c.uid)||m;}return m;}));ui.sel=null;}break;
     case 'rule':if(play)ui.sel=null;ui.pinfo=b.classList.contains('on')?null:{t:'rule'};ui.msg='';break;   // the boss's rule opens on one tap
@@ -4911,8 +5019,8 @@ if(typeof document!=='undefined'){
   if(INNER){try{parent.postMessage('clowder-inner-ok','*');}catch(e){}bootUI();}
   else if(!SHELL)bootUI();
   else{const D=document,me=D.currentScript,body=D.body.cloneNode(true);body.querySelectorAll('script,iframe').forEach(x=>x.remove());
-    const page='<!doctype html><html data-inner lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+[...D.querySelectorAll('style,link[rel="stylesheet"]')].map(x=>x.outerHTML).join('')+'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clowder"><meta name="theme-color" content="#10141c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"></head><body>'+body.innerHTML+'<script>'+me.textContent+'</'+'script></body></html>';
-    const f=D.createElement('iframe');f.className='stage';f.title='Clowder';f.srcdoc=page;
+    const page='<!doctype html><html data-inner lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+[...D.querySelectorAll('style,link[rel="stylesheet"]')].map(x=>x.outerHTML).join('')+'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clowder: Legends"><meta name="theme-color" content="#10141c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"></head><body>'+body.innerHTML+'<script>'+me.textContent+'</'+'script></body></html>';
+    const f=D.createElement('iframe');f.className='stage';f.title='Clowder: Legends';f.srcdoc=page;
     const fit=()=>{const W=innerWidth,H=innerHeight,a=Math.max(STAGEMIN,Math.min(STAGEMAX,W/H)),w=Math.round(STAGEH*a),k=Math.min(W/w,H/STAGEH);f.style.cssText=`position:fixed;left:50%;top:50%;width:${w}px;height:${STAGEH}px;border:0;transform:translate(-50%,-50%) scale(${k})`;};
     D.documentElement.classList.add('shell');D.body.appendChild(f);fit();addEventListener('resize',fit);
     let ok=false;addEventListener('message',e=>{if(e.data==='clowder-inner-ok'&&!ok){ok=true;try{f.contentWindow.focus();}catch(_){}}});
