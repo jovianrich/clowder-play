@@ -3766,6 +3766,50 @@ html body .wrap .mt .mpan .paws .paw:not(#z#z){flex:none!important;width:16px!im
 .mt .oc-mc.oc-px.oc-ptsbdg .oc-mc-pt.oc-d2{font-size:calc(var(--oc-mu)*21)}
 .mt .oc-mc.oc-px.oc-ptsbdg .oc-mc-pt.oc-d3{font-size:calc(var(--oc-mu)*16.5)}
 .mt .oc-mc.oc-px.oc-ptsbdg .oc-mc-pt.oc-d4{font-size:calc(var(--oc-mu)*12.5)}
+/* ================= Motion outside the match =================
+   How things look while they move. What moves, and when, is in legends-motion.js. */
+
+/* ---- the layer everything flies in: above the page, never in the way of a finger ---- */
+#mofx{position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:strict;text-align:left}
+#mofx .mo-h,#mofx .mo-f{position:absolute;display:block}#mofx .mo-f{inset:0}
+#mofx .mo-c{position:absolute!important;left:0!important;top:0!important;margin:0!important;transform:none!important;translate:none!important;rotate:none!important;scale:none!important;visibility:visible!important}
+/* the back of a card */
+.mo-bk{position:absolute;inset:0;display:block;border-radius:6.500%/4.700%;background:url(look/tex/back.webp) 50%/100% 100% no-repeat #0C1121;box-shadow:0 0 0 1px rgba(12,17,33,.7)}
+/* a treat on its way */
+#mofx .mo-coin{position:absolute;left:-11px;top:-11px;width:22px;height:22px;opacity:0;color:#FFC52E}#mofx .mo-coin svg{display:block;width:100%;height:100%;overflow:visible}#mofx .mo-coin path{stroke:#0B090A;stroke-width:3.400;stroke-linejoin:round;paint-order:stroke}#mofx .mo-coin circle{fill:#0B090A;opacity:1}
+/* a number that is counting */
+#mofx .mo-n{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}#mofx .mo-n>b{display:block;font:inherit;transform:translate(-50%,-50%)}
+/* a stamp */
+#mofx .mo-st{position:absolute;left:0;top:0;white-space:nowrap}
+
+/* ---- a pack that has been torn open: it stays on the page like this, at the left ----
+   --pk its print; --po, --pr the torn edge of the front: print, and the bare paper that shows along it (made in SHOP.tear, another one for every pack) */
+.mtr{position:relative;display:block;width:100%;aspect-ratio:2/3;margin:0 auto}
+.mtr i,.mo-pk i{position:absolute;inset:0;display:block}
+.mtr .in,.mo-pk .in{background:url(look/tex/pack-in.webp) 50%/100% 100% no-repeat;clip-path:polygon(0 7.600%,6% 8.400%,13% 7.400%,22% 8.800%,31% 7.800%,40% 8.900%,52% 7.600%,60% 8.600%,71% 7.700%,80% 8.800%,90% 7.500%,100% 8.300%,100% 100%,0 100%)}
+.mtr .rm,.mo-pk .rm{background:#F6EAD0;clip-path:var(--pr)}.mtr .ar,.mo-pk .ar{background-image:var(--pk);background-position:50%;background-size:100% 100%;background-repeat:no-repeat;clip-path:var(--po)}
+.mpl>.mtr{margin:0 auto 8px;width:min(190px,52vw)}
+@media (orientation:landscape) and (max-height:520px){.mpl>.mtr{margin:auto;width:min(100%,calc((100dvh - 62px)*2/3))}}
+/* while it is being torn */
+.mo-pk{position:absolute}
+#mofx .mo-pk .w{inset:auto;left:0;top:0;width:100%;height:14%;overflow:hidden}#mofx .mo-pk .k{inset:auto;left:0;top:0;width:100%;height:var(--h)}
+.mo-pk .strip{transform-origin:100% 11%}.mo-pk .up{transform-origin:100% 80%}.mo-pk .top{clip-path:var(--pt)!important}.mo-pk .trm{clip-path:var(--ptr)!important}
+
+/* ---- the cards of a pack while they turn over ---- */
+.mo-row{position:relative;z-index:0;isolation:isolate}.mo-row>.tw{position:relative}
+/* their ink: under the cards, over the page; laid exactly over the screen, so that the page does not grow */
+.mo-u{position:absolute;left:0;top:0;overflow:hidden;z-index:-1;pointer-events:none}.mo-u>div{position:absolute;left:0;top:0;width:0;height:0}.mo-m{position:absolute;left:0;top:0;width:0;height:0;z-index:-1;pointer-events:none}
+
+/* ---- the squeegee of "Make your cat" ---- */
+.mo-win{position:absolute;inset:0;overflow:hidden}.mo-win>div{position:absolute;inset:0}
+.mo-bar{position:absolute;z-index:2;left:-3%;right:-3%;top:0;height:12cqw;border-radius:1.800cqw;background:linear-gradient(#0C1121 0 1.300cqw,#D9A441 0 6cqw,#0C1121 0 7.200cqw,#33425C 0 10.600cqw,#0C1121 0)}
+
+/* ---- a legend still sealed ---- */
+.mo-seal{position:absolute;inset:0;z-index:3;border-radius:4.600%/3.300%;background:#141B25;box-shadow:inset 0 0 0 2px #E3AA34,inset 0 0 0 7px #0C1121,inset 0 0 0 8.500px #E3AA34;display:grid;place-items:center;color:#E3AA34}
+.mo-seal svg{width:54%;height:auto;overflow:visible}
+
+/* ---- a quirk or a collar has been put on: the same box as for a finish, with the cat that got it ---- */
+.rolled.ok:has(.mrc){display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;text-align:left;max-width:min(430px,92vw)}.rolled.ok .mh{display:block;font-size:44px!important;color:#FFC52E;margin-bottom:8px!important}
 </style>
 
 <div id="ttl"></div>
@@ -5156,11 +5200,12 @@ const take=j=>{for(const k in j)PXU[k]=URL.createObjectURL(new Blob([bytes(j[k])
 const tag=n=>new Promise((ok,no)=>{const s=document.createElement('script');s.onload=()=>{s.remove();ok();};s.onerror=()=>{s.remove();no(new Error(n));};s.src=`look/pk/${n}.js`;document.head.append(s);});
 const get=n=>PXG[n]=PXG[n]||tag(n).then(fill).catch(()=>new Promise(r=>setTimeout(r,3000)).then(()=>{delete PXG[n];if(++bad<40)look();}));   // no connection for a moment: once more
 const look=()=>{fill();document.querySelectorAll('[data-pk]').forEach(e=>get(PKOF[e.dataset.pk]));};
-// The large pictures of the legends on the screen come ahead of time, one after another, once nothing on the screen waits for a picture: a player may open any of them next. (Cats need no such help, their small print stands in.)
+// The large pictures of the legends on the screen come ahead of time, one after another, once nothing on the screen waits for a picture: a player may open any of them next. (Cats need no such help, their small print stands in.) So do the wrappers of the packs on the hooks.
 const AHEAD={},slow=()=>{const c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||'')));};let soon=0,going=0;
 async function ahead(){if(going||slow())return;if(document.querySelector('[data-pk]')){clearTimeout(soon);soon=setTimeout(ahead,900);return;}going=1;
   for(const e of document.querySelectorAll('[data-zi^="leg:"]')){const id=e.dataset.zi.slice(4),I=LI[id];if(!I)continue;
     for(const k of ['tex/icon-foot','tex/frame',...(I.own?['c/'+id,'bg/self-'+id]:['k/'+I.P,'bg/icon-'+I.g]),'tex/wear','bg/icon-glow'])if(!AHEAD[k])await new Promise(ok=>{const i=AHEAD[k]=new Image();i.onload=i.onerror=ok;i.src=`look/${k}.webp`;});}
+  for(const e of document.querySelectorAll('[data-zi^="pack:"]')){const k='w/'+e.dataset.zi.slice(5);if(!AHEAD[k]){const i=AHEAD[k]=new Image();i.src=`look/${k}.webp`;}}
   going=0;}
 // Begins with the game itself (bootUI), never while the page is only the frame round the enlarged copy. Later, in quiet moments, the rest of the small pictures one bundle at a time, so that the next screen finds them here.
 function start(){window.lkIn=take;if(!Object.keys(LKB).length)return;
@@ -6953,7 +6998,16 @@ const toySheet=(id,lite)=>{const T=TREATS[id],K=KG[T.kind]||KG.keep;return sheet
 const binx=(k,id,I,lite)=>k==='train'?trainSheet(id,I.st,lite):k==='pat'?planSheet(id,I.st,lite):k==='fin'?finSheet(id,lite):k==='quirk'?quirkSheet(id,lite):k==='collar'?collarSheet(id,lite):toySheet(id,lite);
 /* ---- an opened pack ---- */
 const slant=(t,cls='')=>`<h2 class="mh ${cls}">${t}</h2>`;
-const packPage=(o,head,text,legs,items,rest)=>`<div class="fight"><div class="card-b packv mpg pk-${o.t}${legs?' lg':''}" style="--n:${o.items.length}"><div class="mpl">${wrapper(o.t,true)}<div class="mpb"><button class="ghost mbt" data-act="deck">Deck ${RUN.deck.length}</button><button class="ghost mbt" data-act="packskip">Keep none</button></div></div>${legs}
+// It lies at the left, torn open, with its silver inside. The line of the tear is another one for every pack, but always the same for the same pack
+const tear=o=>{let s=7;for(const ch of JSON.stringify([o.t,o.items]))s=(s*31+ch.charCodeAt(0))%2147483647;s=s*16807%2147483647||1;const R=(a,b)=>{s=s*16807%2147483647;return a+(b-a)*s/2147483647;};
+  const L=[];let x=-1,y=R(10.2,11.2);while(x<101){L.push([x,y]);x+=R(.9,3.8);y=Math.max(9.4,Math.min(12.8,y+R(-1.05,1.1)));}L.push([101,y]);
+  const edge=(d,j=0,e=0)=>L.map(([x,y])=>`${(e?Math.max(e,Math.min(100-e,x)):x).toFixed(2)}% ${(y+d+(j?R(-j,j):0)).toFixed(2)}%`);
+  return {po:`polygon(${edge(0)},102% 102%,-2% 102%)`,pr:`polygon(${edge(-.66,.36,1)},${edge(1,0,1).reverse()})`,pt:`polygon(-2% -2%,102% -2%,${edge(.1).reverse()})`,ptr:`polygon(${edge(-1,0,1)},${edge(.66,.36,1).reverse()})`};};
+const packInk=t=>({cat:['#2B7BE0','#F6EAD0','#45C4FF'],leg:['#C9952C','#F6EAD0','#FFE08A'],reh:['#D1206F','#F6EAD0','#FF7FB0'],show:['#6F3BD0','#F6EAD0','#B48CFF'],train:['#1F9A4E','#F6EAD0','#7CE08A'],trick:['#E0402B','#F6EAD0','#FF9A6B']}[t]||['#C9952C','#F6EAD0','#FFE08A']);
+// its print: the large picture, and until that has arrived the small one from the shop under it
+const wrapPic=t=>{const m=/^src="([^"]+)"$/.exec(PX('w/'+t));return `url(look/w/${t}.webp)${m?`,url(${m[1]})`:''}`;};
+const tornPack=o=>{const K=tear(o);return `<span class="mtr" role="img" aria-label="${PACKS[o.t].n}, torn open" style="--pk:${wrapPic(o.t)};--po:${K.po};--pr:${K.pr}"><i class="in"></i><i class="rm"></i><i class="ar"></i></span>`;};
+const packPage=(o,head,text,legs,items,rest)=>`<div class="fight"><div class="card-b packv mpg pk-${o.t}${legs?' lg':''}" style="--n:${o.items.length}"><div class="mpl">${tornPack(o)}<div class="mpb"><button class="ghost mbt" data-act="deck">Deck ${RUN.deck.length}</button><button class="ghost mbt" data-act="packskip">Keep none</button></div></div>${legs}
     <div class="mprr"><div class="mpt">${slant(head)}<p>${text}</p></div><div class="shoprow popen">${items}</div></div></div>${rest}</div>`;
 /* ---- one card out of your deck: for a quirk, a collar, a finish, or to take it out ---- */
 const pickPage=(tile,head,text,after,cards,cls='')=>`<div class="fight"><div class="card-b pickv mpc ${cls}"><div class="pside"><div class="mpch">${tile?`<span class="mpci tile mtl ocx">${tile}</span>`:''}${slant(head)}</div>${text}${after}<div class="row"><button class="ghost mbt" data-act="rmback">Back</button></div></div>
@@ -7056,7 +7110,7 @@ const torn=t=>`<span class="mop"><i></i>${wrapper(t)}</span>`;
 // Your toys at the side of the table: small prints, each drawing as a sign on the ground of its kind
 const toyPrint=id=>{const g=(KG[TREATS[id].kind]||KG.keep)[0],d=TG(toyG(id)),L=(c,w)=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" color="${c}">${d}</g>`;return `<span class="mty"><img ${PX('bg/s/'+g)} alt="" draggable="false"><svg viewBox="-1.500 -1.500 27 27" aria-hidden="true">${L('#0B090A',6.4)}${L('#FFF6DF',2.7)}</svg></span>`;};
 
-return {sign,torn,toyPrint,room,binx,finSheet,planSheet,toySheet,slant,giftPage,strayPage,strips,word2,wonPage,endPage,lostArt,crownArt,gotPage,favArt,toyArt,toyItem,KG,tagL,deckCats,bossArt,bossRound,BOSSP,matchPoster,placeSign,lines,signArt,lostItem,lostSheet,item,quirkItem,collarItem,trainItem,planItem,svcItem,label,stand,shelf,wrapper,flag,quirkArt,collarArt,famArt,patArt,thing,boxArt,sheet,quirkSheet,collarSheet,trainSheet,svcSheet,packSheet,packPage,pickPage,slant,finDot};
+return {tear,packInk,wrapPic,tornPack,sign,torn,toyPrint,room,binx,finSheet,planSheet,toySheet,slant,giftPage,strayPage,strips,word2,wonPage,endPage,lostArt,crownArt,gotPage,favArt,toyArt,toyItem,KG,tagL,deckCats,bossArt,bossRound,BOSSP,matchPoster,placeSign,lines,signArt,lostItem,lostSheet,item,quirkItem,collarItem,trainItem,planItem,svcItem,label,stand,shelf,wrapper,flag,quirkArt,collarArt,famArt,patArt,thing,boxArt,sheet,quirkSheet,collarSheet,trainSheet,svcSheet,packSheet,packPage,pickPage,slant,finDot};
 })();
 const pFix=m=>HOME.fix(m),avatarHTML=(m,cls)=>HOME.round(m,cls);
 const profOf=()=>SV.me?pFix(SV.me):null;
@@ -9005,6 +9059,321 @@ const hold={w:null,near:el=>{const q=fxPlace(el);return {x:q.x,y:q.y,a:q.a,w:q.w
   leg(g){rest('.mleg');if(!FXQ.matches)g.animate({scale:[1,1.16,1.1]},{duration:150,easing:'ease-out'});},
   legDown(id,g){const q=fxPlace(g);FXP.leg={id,x:q.x,y:q.y,a:q.a,w:q.w};}};
 return {snap,hold,layer:LAYER,FXP,HELD,SCENES,Scene,Actor,vals,rate:v=>{fxRate=v;}};})();
+/* ================= Motion outside the match =================
+   Packs are torn open, a card you buy flies onto your deck, posters are printed … Only what happens moves; pages themselves do not.
+   The page is always drawn first, complete, and every button works from the first moment. Then copies of the things that changed fly over it in a layer of their own (#mofx), while the real thing at the other end is
+   held back until they land. A tap or a key ends the motion at once. With "reduce motion", or while the page is hidden, nothing moves.
+   Nothing here touches a rule, a number, the saved game or the game's dice (it throws its own). Times are in ms, sizes come from the page. The looks are in legends-motion.css, the ink is that of the match (MOVE.Scene).
+   Packs, the winner's poster, "Make your cat" and the sealed card move as in OutCat (clowder-tcg/src/game.html); the rest is made for Legends in the same manner. */
+const MOTION=(()=>{
+const Q=typeof matchMedia!=='undefined'?matchMedia('(prefers-reduced-motion:reduce)'):{matches:true},q1=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const E={out:'cubic-bezier(.16,.9,.3,1)',in:'cubic-bezier(.55,0,.9,.4)',io:'cubic-bezier(.6,0,.3,1)',drop:'cubic-bezier(.5,0,.95,.55)',go:'cubic-bezier(.35,.05,.5,1)'};
+const INK='#0C1121',PAPER='#F6EAD0',GOLD='#FFC52E';
+// Its own dice, so that the game's stay as they are
+let dice=1+Date.now()%2147483000;const R=(a=1,b)=>{dice=dice*16807%2147483647;const r=dice/2147483647;return b==null?r*a:a+r*(b-a);};
+const can=()=>!Q.matches&&!document.hidden,oops=(what,x)=>console.error('motion: '+what,x),OFF=new Set();   // OFF: parts that are switched off (only the trial copy uses this)
+
+/* ---- a film: one layer, one clock, everything on it can be stopped at any moment ---- */
+let OP=null,EV=null,GH=null,GR=null,eat=0;
+const film=z=>{stop();const lay=document.createElement('div');lay.id='mofx';lay.className='mt';lay.style.zIndex=z||80;lay.setAttribute('aria-hidden','true');document.body.appendChild(lay);return OP={lay,an:[],undo:[],veil:[],end:0,clock:null};};
+const on=(a,at,len)=>{OP.an.push(a);OP.end=Math.max(OP.end,at+len);return a;};
+// One movement, written as [time, {what}, ease to the next]
+const run=(el,K,o={})=>{if(!el)return null;const at=o.at||0,L=K.map(([t,p,e])=>({t,p,e})),end=L[L.length-1].t;if(L[0].t>0)L.unshift({t:0,p:L[0].p});
+  return on(el.animate(L.map(k=>({...k.p,offset:end?k.t/end:0,easing:k.e||'linear'})),{delay:at,duration:end,fill:o.fill||'both',...(o.pseudo?{pseudoElement:o.pseudo}:{})}),at,end);};
+const hide=(el,till)=>till>0&&run(el,[[0,{opacity:0}],[till,{opacity:0}]],{fill:'none'});          // the real thing, held back
+const show=(el,a,b)=>on(el.animate({opacity:[1,1]},{delay:a,duration:b-a,fill:'none'}),a,b-a);     // seen only from a to b; its style says opacity 0
+const roll=()=>{const o=OP;if(!o)return;o.clock=o.lay.animate({opacity:[1,1]},{duration:o.end+30});o.clock.onfinish=()=>{if(OP===o)stop();};};
+function stop(){const o=OP;OP=null;if(!o)return;if(o.clock)o.clock.onfinish=null;o.an.forEach(a=>{try{a.cancel();}catch(e){}});o.undo.forEach(f=>{try{f();}catch(e){oops('undo',e);}});o.lay.remove();}
+// What is not to be seen yet cannot be pressed yet: a tap on it only ends the film
+const veil=(el,till)=>{if(el)OP.veil.push([el,till]);};
+const tap=ev=>{if(ev.type==='pointerdown')eat=0;const o=OP;if(!o)return;const t=(o.clock&&o.clock.currentTime)||0,n=ev.target;if(ev.type==='pointerdown'&&n&&o.veil.some(([e,till])=>t<till&&e.contains(n)))eat=performance.now();stop();};
+if(typeof window!=='undefined'){['pointerdown','keydown'].forEach(k=>window.addEventListener(k,tap,true));
+  window.addEventListener('click',ev=>{if(eat&&performance.now()-eat<600){ev.stopPropagation();ev.preventDefault();}eat=0;},true);
+  window.addEventListener('pointerup',()=>{const g=q1('.sghost');GH=g?{b:{...box(g),a:-3},t:performance.now()}:null;},true);      // where a thing was let go
+  window.addEventListener('resize',()=>stop());document.addEventListener('visibilitychange',()=>stop());if(Q.addEventListener)Q.addEventListener('change',()=>stop());}
+
+/* ---- things and their copies ---- x, y: the middle on the screen; w, h: how large it is laid out */
+const box=el=>{const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:el.offsetWidth||r.width,h:el.offsetHeight||r.height};};
+const seen=b=>!!b&&b.w>0&&b.x>-b.w/2&&b.x<innerWidth+b.w/2&&b.y>-b.h/2&&b.y<innerHeight+b.h/2,seenEl=el=>{const b=el&&box(el);return seen(b)?b:null;};
+const NAMES=['pop','zi','key','act','rm','clr','apply','gild','gsel','gift','toyi','leg','itip'];
+const copy=(el,b)=>{if(!el)return null;b=b||box(el);if(!b.w)return null;const c=el.cloneNode(true);[c,...c.querySelectorAll('*')].forEach(n=>{if(n.dataset)NAMES.forEach(k=>delete n.dataset[k]);});['on','lifted2','sel'].forEach(k=>c.classList.remove(k));
+  c.classList.add('mo-c');c.style.cssText+=`;--s:${b.h}px;--w:${b.w}px;--tw:${b.w}px;width:${b.w}px;height:${b.h}px`;return {...b,c};};
+// A copy laid into the film where the thing was. h moves it, f turns it over
+const lay=(k,z=5)=>{const h=document.createElement('div'),f=document.createElement('div');h.className='mo-h';f.className='mo-f';h.style.cssText=`left:${k.x-k.w/2}px;top:${k.y-k.h/2}px;width:${k.w}px;height:${k.h}px;z-index:${z}`;if(k.c)f.appendChild(k.c);h.appendChild(f);OP.lay.appendChild(h);return Object.assign(k,{el:h,f});};
+const back=k=>{if(!k.bk){k.bk=document.createElement('i');k.bk.className='mo-bk';k.f.appendChild(k.bk);}return k.bk;};
+const at=(k,x,y,s=1,a=0)=>({translate:`${(x-k.x).toFixed(1)}px ${(y-k.y).toFixed(1)}px`,scale:s.toFixed?+s.toFixed(4):s,rotate:a+'deg'});
+// The match's ink, drawn into any box. Scraps end a hair thick and are then hidden: squeezed to nothing they make Chrome keep a layer far larger than the screen
+const ink=(into,at0)=>{const o=OP;return Object.assign(Object.create(MOVE.Scene.prototype),{lay:into,t:at0||0,len:0,seed:1+Math.floor(R(1e6)),
+  rnd(a=1,b){this.seed=this.seed*16807%2147483647;const r=this.seed/2147483647;return b==null?r*a:a+r*(b-a);},
+  a(el,kf,p={}){const d=p.at??0,l=p.dur??300,x=el.animate(kf,{delay:d,duration:l,easing:p.ease||E.out,fill:p.fill||'both',iterations:p.n||1});o.an.push(x);o.end=Math.max(o.end,d+l);return x;},
+  el(cls,x,y,html='',css=''){const e=document.createElement('div');e.className=cls;e.style.cssText=`position:absolute;left:0;top:0;translate:${x}px ${y}px;${css}`;e.innerHTML=html;this.lay.appendChild(e);return e;},
+  scraps(x,y,o2){const r=(a,b)=>this.rnd(a,b),pt=()=>`polygon(${r(0,30)}% 0,100% ${r(0,50)}%,${r(50,95)}% 100%,0 ${r(40,95)}%)`;
+    for(let i=0;i<o2.n;i++){const a=((o2.a??0)+(o2.spread??360)*((i+r(.2,.8))/o2.n-.5))*Math.PI/180,q=o2.d*r(.45,1.1),z=r(.5,1.35)*o2.size/12,X=Math.cos(a)*q,Y=Math.sin(a)*q,c=o2.cs[i%o2.cs.length],p=pt(),t=r(-300,300),D=r(300,480),f=z*(i%2?.35:.8),u=o2.up||0;
+      const e=this.el('oc-fxm',x,y,`<i class="oc-fxscrap" style="opacity:0;background:${c===PAPER?'#C9B98F':PAPER};clip-path:${p}"><i style="background:${c};clip-path:${p}"></i></i>`,`z-index:${o2.z||19}`).firstChild;show(e,o2.at,o2.at+D);
+      this.a(e,{translate:['0 0',`${X*.8}px ${Y*.8-u}px`,`${X}px ${Y-u*.7}px`,`${X*1.18}px ${Y+16}px`],rotate:['0deg',t*.6+'deg',t*.85+'deg',t+'deg'],scale:[`${z} ${z}`,`${z} ${f}`,`${z*.95} ${z*.9}`,`${z*.8} .05`],offset:[0,.3,.62,1]},{at:o2.at,dur:D});}}});};
+// Ink squirting out from under a card slapped down at (x, y): short, long, then only the drops. o: n, k (how far), cs, at, z
+function splash(sc,x,y,w,h,o){const F=['','',''],P=2*(w+h),f=n=>n.toFixed(1),dab=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+  const drop=(px,py,a,l,r)=>{const c=Math.cos(a),s=Math.sin(a),q=(u,v)=>f(px+c*u-s*v)+' '+f(py+s*u+c*v);return `M${q(-w*.04,-r*1.1)}L${q(l*.55,-r*.28)}L${q(l-r*.8,-r*.6)}A${f(r)} ${f(r)} 0 1 1 ${q(l-r*.8,r*.6)}L${q(l*.55,r*.28)}L${q(-w*.04,r*1.1)}Z`;},dot=(px,py,r)=>`M${f(px-r)} ${f(py)}a${f(r)} ${f(r)} 0 1 0 ${f(2*r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2*r)} 0Z`;
+  for(let i=0;i<o.n;i++){let t=(i+sc.rnd(.05,.95))/o.n*P,px,py;if(t<w)[px,py]=[t-w/2,-h/2];else if((t-=w)<h)[px,py]=[w/2,t-h/2];else if((t-=h)<w)[px,py]=[w/2-t,h/2];else [px,py]=[-w/2,h/2-(t-w)];
+    const a=Math.atan2(py/h,px/w)+sc.rnd(-.3,.3),big=i%3===0,l=w*o.k*(big?sc.rnd(.3,.52):sc.rnd(.1,.3)),r=w*(big?sc.rnd(.02,.04):sc.rnd(.01,.022)),c=o.cs[i%o.cs.length],X=q=>px+Math.cos(a)*q,Y=q=>py+Math.sin(a)*q;
+    F[0]+=dab(drop(px,py,a,l*.5,r),c);F[1]+=dab(drop(px,py,a,l,r)+(big?dot(X(l*1.24),Y(l*1.24),r*.5):''),c);if(big||i%2)F[2]+=dab(dot(X(l*1.12),Y(l*1.12)+w*.01,r*.85)+(big?dot(X(l*1.4),Y(l*1.4)+w*.015,r*.42):''),c);}
+  sc.film(x,y,F,[55,95,80],{at:o.at,z:o.z??2,s:[[.97,1],[.99,1.02],[1,1.03]]});}
+
+// Ink under the cards of a row, never over them or over a face: a sheet of its own behind the cards, as large as the screen, so that the page does not grow. Places are given as on the screen
+const under=row=>{const m=document.createElement('div'),n=document.createElement('div');m.className='mt mo-u';m.setAttribute('aria-hidden','true');row.classList.add('mo-row');m.appendChild(n);row.prepend(m);OP.undo.push(()=>{m.remove();row.classList.remove('mo-row');});const r=m.getBoundingClientRect();m.style.cssText=`left:${-r.left}px;top:${-r.top}px;width:${innerWidth}px;height:${innerHeight}px`;return ink(n);};
+
+/* ---- movements that come up again and again ---- */
+// Set down hard: a little too large, a hair too small, right
+const slap=(el,t,o={})=>run(el,[[0,{scale:o.s||1.09,rotate:(o.a||0)+'deg'},'ease-in'],[45,{scale:.97,rotate:'0deg'},'ease-out'],[130,{scale:1,rotate:'0deg'}]],{at:t,fill:'none'});
+const pop=(el,t,s=1.7)=>run(el,[[0,{opacity:0,scale:s},'ease-in'],[1,{opacity:1,scale:s},'ease-in'],[80,{opacity:1,scale:.94}],[130,{opacity:1,scale:1}]],{at:t,fill:'backwards'});
+const step=(el,t,y=5)=>run(el,[[0,{opacity:0,translate:`0 ${y}px`}],[1,{opacity:1,translate:`0 ${y}px`},E.out],[110,{opacity:1,translate:'0 0'}]],{at:t,fill:'backwards'});
+const bump=(el,t,s=1.14)=>run(el,[[0,{scale:1},'ease-out'],[55,{scale:s},'ease-in-out'],[125,{scale:.97},'ease-out'],[190,{scale:1}]],{at:t,fill:'none'});
+const jolt=(el,t,k=5)=>run(el,[[0,{translate:'0 0'}],[45,{translate:`${-k*.5}px ${k}px`}],[95,{translate:`${k*.5}px ${-k*.35}px`}],[150,{translate:'0 0'}]],{at:t,fill:'none'});
+// Knocked off its place: a hop, then it falls out of the picture
+const fall=(k,t,s)=>run(k.el,[[0,at(k,k.x,k.y,1,0),'ease-out'],[70,at(k,k.x,k.y-k.h*.03,1,s*2),E.drop],[350,at(k,k.x+s*k.w*.08,innerHeight+k.h*.75,1,s*R(9,22))]],{at:t});
+// From where it lies to another place, in a bow. to: x, y, s (how large), a. o: at, dur, up (how high the bow is), over (it turns face down on the way), hold (waits, lifted)
+function flight(k,to,o={}){const t=o.at||0,L=o.lift??80,W=L+(o.hold||0),D=o.dur||270,a=o.a||0,s1=o.s||1.08,dx=to.x-k.x,dy=to.y-k.y,s=to.s??1,up0=o.up??Math.min(60,Math.hypot(dx,dy)*.14),up=to.y>0?Math.max(0,Math.min(up0,k.y+dy*.62-k.h*(s+(s1-s)*.5)/2-4)):up0;
+  run(k.el,[[0,at(k,k.x,k.y,1,k.a||0),E.out],[L,at(k,k.x,k.y-k.h*.035,s1,a*.3),'linear'],...(o.hold?[[W,at(k,k.x,k.y-k.h*.035,s1,a*.3),'ease-in']]:[]),[W+D*.55,at(k,k.x+dx*.62,k.y+dy*.62-up,s+(s1-s)*.5,a),'ease-in'],[W+D,at(k,to.x,to.y,s,to.a||0)]],{at:t});
+  if(o.over){const b=back(k),m=W+D*.42,P=`perspective(${Math.round(k.w*4.4)}px) `,z=dx<0?-1:1;run(k.c,[[W,{opacity:1,transform:P+'rotateY(0deg)'},'ease-in'],[m,{opacity:1,transform:P+`rotateY(${z*90}deg)`}],[m+1,{opacity:0,transform:P+`rotateY(${z*90}deg)`}]],{at:t});
+    run(b,[[0,{opacity:0,transform:P+`rotateY(${-z*90}deg)`}],[m,{opacity:0,transform:P+`rotateY(${-z*90}deg)`}],[m+1,{opacity:1,transform:P+`rotateY(${-z*90}deg)`},'ease-out'],[W+D*.8,{opacity:1,transform:P+'rotateY(0deg)'}]],{at:t});k.c.style.setProperty('transform','none');k.c.classList.add('mo-t');}
+  return t+W+D;}
+// The deck: its pile in the shop, elsewhere the corner where it lies in a match
+const deckAt=()=>{const p=q1('.sdeck i'),b=seenEl(p);return b?{x:b.x,y:b.y,w:b.w,e:p.closest('.sdeck')}:{x:innerWidth-34,y:innerHeight+44,w:44,e:null};};
+const toDeck=(k,o={})=>{const d=deckAt(),t=flight(k,{x:d.x,y:d.y,s:d.w/k.w,a:0},{over:true,a:d.x>k.x?9:-9,...o});show2(k,t);if(d.e){bump(d.e,t,1.18);}return t;};
+const gone=(el,t)=>on(el.animate([{opacity:0},{opacity:0}],{delay:t,duration:1,fill:'forwards'}),t,1);      // not to be seen any more from t on
+const show2=(k,t)=>run(k.el,[[0,{opacity:1}],[t,{opacity:1}],[t+1,{opacity:0}]]);      // gone once it has landed
+// Treats from one place to another. Returns when the first and when the last one lands
+const COIN=()=>{const s=document.createElement('i');s.className='mo-coin';s.innerHTML=TI;s.firstChild.removeAttribute('aria-label');s.firstChild.removeAttribute('role');return s;};
+function coins(n,a,b,t,o={}){n=Math.max(1,Math.min(o.max||7,n));const gap=o.gap||34,D=o.dur||230,L=[];for(let i=0;i<n;i++){const c=COIN(),x0=a.x+R(-5,5),y0=a.y+R(-4,4),x1=b.x+(o.spread?R(-o.spread,o.spread):0),y1=b.y,d=t+i*gap,up=Math.min(70,Math.hypot(x1-x0,y1-y0)*R(.12,.26)),s=o.z||1;c.style.zIndex=30;OP.lay.appendChild(c);
+    run(c,[[0,{translate:`${x0}px ${y0}px`,scale:.5*s,rotate:'0deg'},'ease-out'],[D*.45,{translate:`${x0+(x1-x0)*.5}px ${y0+(y1-y0)*.5-up}px`,scale:1.12*s,rotate:R(-30,30)+'deg'},'ease-in'],[D,{translate:`${x1}px ${y1}px`,scale:.8*s,rotate:'0deg'}]],{at:d});show(c,d,d+D);L.push(d+D);}
+  return [L[0],L[L.length-1]];}
+// The counter of your treats goes from one number to the other, one step for every treat that comes or goes
+const purse=()=>q1('.npan .treats [data-n="treats"]')||q1('.treats [data-n="treats"]');
+function count(from,to,t0,t1){const e=purse(),b=seenEl(e);if(!b||from===to||from==null||isNaN(from))return;const cs=getComputedStyle(e),n=Math.min(8,Math.abs(to-from)),V=Array.from({length:n+1},(_,i)=>Math.round(from+(to-from)*i/n)),T=V.map((_,i)=>i?t0+(t1-t0)*(n>1?(i-1)/(n-1):0):0),end=T[n];
+  V.slice(0,-1).forEach((v,i)=>{const s=document.createElement('div');s.className='mo-n';s.style.cssText=`font:${cs.font};color:${cs.color};letter-spacing:${cs.letterSpacing};translate:${b.x}px ${b.y}px;z-index:4`;s.innerHTML=`<b>${v}</b>`;OP.lay.appendChild(s);show(s,T[i],T[i+1]);if(i)run(s,[[0,{scale:1.22}],[60,{scale:1}]],{at:T[i]});});
+  hide(e,end);bump(e.parentNode.classList.contains('treats')?e:e.parentNode,end,1.32);}
+const paid=(n,to,t=0)=>{const e=purse(),b=seenEl(e);if(!n||!b||!seen(to))return t;const now=+e.textContent.replace(/\D/g,'');const [,z]=coins(n,b,to,t,{gap:30,dur:190});count(now+n,now,t,t+(Math.min(7,n)-1)*30);return z;};
+const got=(n,from,t=0)=>{const e=purse(),b=seenEl(e);if(!n||!b)return t;const now=+e.textContent.replace(/\D/g,''),[a,z]=coins(n,from,b,t,{gap:Math.max(26,Math.min(46,300/n))});count(now-n,now,a,z);return z;};
+
+/* ---- before and after: what lay where ----
+   Things that stay but stand somewhere else now slide there. A thing is known by what it is, not by its number on the shelf */
+const nameOf=w=>{const b=q1('[data-pop]',w);if(!b)return '';const p=b.dataset.pop;return /^(own|pack|svc|groom):/.test(p)?p:p.split(':')[0]+'|'+(b.dataset.zi||b.dataset.key||'')+'|'+(b.dataset.mods||'')+'|'+(b.dataset.sn||'');};
+const places=()=>qa('.shopv .tw,.packv .shoprow.myleg .tw').map(w=>({k:nameOf(w),b:box(w)})).filter(p=>p.k&&p.b.w);
+function slide(was,t=0,skip){const L=was.slice();qa('.shopv .tw,.packv .shoprow.myleg .tw').forEach(w=>{const k=nameOf(w),i=L.findIndex(p=>p.k===k);if(!k||i<0||skip&&skip.includes(w))return;const [p]=L.splice(i,1),b=box(w),dx=p.b.x-b.x,dy=p.b.y-b.y,s=p.b.w/b.w;if(!b.w||Math.hypot(dx,dy)<1&&Math.abs(s-1)<.01)return;run(w,[[0,{translate:`${dx}px ${dy}px`,scale:s},t?'linear':E.io],...(t?[[t,{translate:`${dx}px ${dy}px`,scale:s},E.io]]:[]),[t+210,{translate:'0 0',scale:1}]],{fill:'none'});});}
+
+/* ---- how good a thing from a pack is, and the ink it gets ----
+   0 plain, 1 and 2 better, 3 the best: the higher it flies and the longer it hangs, and from 1 up the slap squirts ink */
+const lvlOf=it=>{if(it.lost)return 3;if(it.leg)return [0,0,1,2,3][LEG[it.leg].tier]||0;if(!it.id)return 0;const d=CARD[it.id],f=it.foil;return d.r>3||['gold','holo','first','signed'].includes(f)?3:d.r===3||f?2:d.r===2||it.q||it.col?1:0;};
+const HUES={wild:['#7FC241','#B9F24A'],temple:['#7A48CF','#FFC83D'],hearth:['#D93B1C','#F79A1F'],way:['#45AEE8','#7FDBFF'],odd:['#CF1D57','#FFD91F'],all:['#C9BFA9','#FFD25A'],trick:['#1FA9D6','#6BE1FF'],ambush:['#E4475A','#FF7F95'],furniture:['#E0A458','#FFC27A']};
+const inks=(it,big)=>{if(it.lost||it.leg)return [it.lost||LEG[it.leg].tier>3?'#FFC52E':'#E3AA34',PAPER,'#FFE08A'];const d=it.id?CARD[it.id]:null,c=HUES[d?famOf(d):it.train]||HUES.all,f=it.foil;return f==='holo'?['#23B6E8','#EC3E93','#FFD91F',PAPER]:f==='gold'?['#F2B52C','#FFE08A',PAPER]:f==='silver'?['#C9D2DA',PAPER,c[0]]:f==='first'||f==='signed'||f==='stuck'?['#EC3B27',PAPER,PAPER]:big?[GOLD,PAPER,c[0]]:[c[0],PAPER,c[1]];};
+// up: lifted; ed: on its edge; sh: its face is seen; hit: slapped down; s: how much larger it gets
+const TURN=[{up:80,ed:160,sh:250,hit:325,s:1.08},{up:95,ed:185,sh:290,hit:385,s:1.12},{up:130,ed:280,sh:400,hit:530,s:1.2},{up:210,ed:480,sh:610,hit:850,s:1.34}];
+// A card on the page turns over: cell is its place, the card is its first child, b the back that lies on it. Returns when it is slapped down
+function turn(cell,b,it,L,d,side,row){const k=TURN[L],front=cell.firstElementChild,w=front.offsetWidth,h=front.offsetHeight,big=L>2,P=`perspective(${Math.round(w*4.4)}px) `,s=k.s,C=inks(it,big),r=front.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,mid=x,need=w*s/2+6,sx=Math.max(need,Math.min(innerWidth-need,mid))-mid;
+  run(cell,[[0,{translate:'0 0',scale:1,rotate:'0deg'},E.out],[k.up,{translate:`${sx*.55}px ${-3-L*1.5}%`,scale:1+(s-1)*.62,rotate:side*-1.6+'deg'},big?'ease-in-out':'ease-in'],[k.sh,{translate:`${sx}px ${-4-L*1.5}%`,scale:s,rotate:side*1.2+'deg'},'ease-out'],...(big?[[k.hit-85,{translate:`${sx}px ${-5.5-L*1.5}%`,scale:s*1.03,rotate:side*-.8+'deg'},'ease-in']]:[]),[k.hit,{translate:'0 0',scale:1,rotate:'0deg'}],[k.hit+35,{translate:'0 .6%',scale:.972,rotate:'0deg'},'ease-out'],[k.hit+105,{translate:'0 0',scale:1,rotate:'0deg'}]],{at:d,fill:'none'});
+  run(b,[[0,{transform:P+'rotateY(0deg)'}],[d+k.up*.7,{transform:P+'rotateY(0deg)'},big?'ease-in-out':'ease-in'],...(big?[[d+k.ed-85,{transform:P+`rotateY(${side*34}deg)`},'ease-in']]:[]),[d+k.ed,{transform:P+`rotateY(${side*90}deg)`}]]);gone(b,d+k.ed);
+  hide(front,d+k.ed);run(front,[[0,{transform:P+`rotateY(${side*-90}deg)`},'cubic-bezier(.2,.7,.4,1)'],[k.sh-k.ed,{transform:P+`rotateY(${side*7}deg)`},'ease-in-out'],[k.hit-k.ed,{transform:P+'rotateY(0deg)'}]],{at:d+k.ed,fill:'none'});
+  const o=OP;if(L){const sc=row.mo||(row.mo=under(row),o.undo.push(()=>{row.mo=null;}),row.mo),t=d+k.hit-8;
+    try{if(big)sc.cuts(x+sx,y-h*.06,{at:d+k.up,r:h*1.05,n:34,open:.62,dur:k.ed-k.up,c:C[0],c2:C[1],z:1});
+      if(L>1){sc.burst(x,y,{at:t,r:h*(big?1:.78),c:C[0],dur:big?300:240,z:1});sc.ring(x,y,{at:t+(big?95:70),r:h*(big?1.4:1.05),c:C[1],dur:big?330:260,z:0});}
+      splash(sc,x,y,w,h,{at:t+(L>1?50:0),n:[0,20,30,44][L],k:[0,.8,1.05,1.4][L],cs:C});if(big)sc.scraps(x,y,{at:t,n:14,d:h,cs:C,up:h*.1,size:w*.07,z:6});}catch(e){oops('ink',e);}
+    // its neighbors feel it
+    if(L>1)[...row.children].forEach(c=>{if(c===cell||!c.classList.contains('tw'))return;const q=c.getBoundingClientRect(),dx=q.left+q.width/2-mid,n=Math.abs(dx)||1,f=w*(big?.075:.035)*Math.min(1,w*1.3/n);run(c.firstElementChild,[[0,{translate:'0 0',rotate:'0deg'},'ease-out'],[55,{translate:`${dx/n*f}px ${-f*.4}px`,rotate:`${Math.sign(dx)*(big?2.4:1.1)}deg`},'ease-in'],[150,{translate:'0 0',rotate:'0deg'}]],{at:d+k.hit+n/w*12,fill:'none'});});}
+  cell.style.zIndex=2+L;o.undo.push(()=>{cell.style.zIndex='';});return d+k.hit;}
+
+/* ================= the films ================= e: what happened; w: the page before; p: the page now */
+const FILM={};
+
+/* ---- a pack is opened ----
+   Off its peg, to its place at the left, torn in two pulls along a line that is different every time, tipped over, and what is inside flies out onto the table, face down. Then it turns over by itself, the best thing last */
+FILM.open=(e,w,p)=>{const B0=q1('.mpl>.mtr'),row=q1('.popen'),cells=row?qa(':scope>.tw',row):[],o=RUN.open;if(p!=='pack'||!B0||!cells.length||!o)return false;
+  const B=box(B0),W=B.w,H=B.h,F=film(80),lx=B.x-W/2,ty=B.y-H/2,K=SHOP.tear(o),cs=SHOP.packInk(o.t);
+  const css=`left:${lx}px;top:${ty}px;width:${W}px;height:${H}px;--h:${H}px;--pk:${SHOP.wrapPic(o.t)};--po:${K.po};--pr:${K.pr};--pt:${K.pt};--ptr:${K.ptr}`;
+  F.lay.insertAdjacentHTML('beforeend',`<div class="mo-pk a" style="${css};z-index:1"><i class="in"></i></div><div class="mo-pk b" style="${css};z-index:12"><i class="out"><i class="rm"></i><i class="ar"></i></i><i class="w flat"><i class="k"><i class="ar top"></i></i></i></div><div class="mo-pk c" style="${css};z-index:14"><i class="strip"><i class="w up"><i class="k"><i class="rm trm"></i><i class="ar top"></i></i></i></i></div><div class="ink2" style="position:absolute;left:0;top:0;z-index:16"></div>`);
+  const q=s=>q1(s,F.lay),f0=e.from,T=f0?0:40,t1=T+330,p1=t1+105,p2=p1+45,t2=p2+185,D0=t2+75;B0.style.visibility='hidden';F.undo.push(()=>{B0.style.visibility='';});
+  // 1. into its place: 2. two pulls to the right, the pack is dragged along; 3. tipped over while the cards fly out, then it rests
+  const s0=f0?f0.w/W:1,x0=f0?f0.x-B.x:W*.1,y0=f0?f0.y-B.y:-(B.y+H*.6),step1=74,out=D0+(cells.length-1)*step1+120;
+  const G=[[T,{translate:`${x0}px ${y0}px`,scale:s0,rotate:(f0?0:11)+'deg'},'ease-in'],...(f0?[[T+50,{translate:`${x0}px ${y0+H*s0*.035}px`,scale:s0,rotate:'0deg'},E.out]]:[]),[T+235,{translate:'0px 0px',scale:1.04,rotate:'-4deg'},'ease-in-out'],[T+290,{translate:'0px 0px',scale:1,rotate:'-3deg'},'ease-out'],[t1,{translate:`${W*.02}px 0px`,scale:1,rotate:'1.6deg'},'ease-in'],
+    [p1,{translate:`${W*.035}px ${-H*.008}px`,scale:1.01,rotate:'-2.2deg'},'ease-out'],[p2,{translate:`${W*.015}px 0px`,scale:1,rotate:'-.6deg'},'ease-in'],[t2,{translate:`${W*.07}px ${-H*.015}px`,scale:1.02,rotate:'3.4deg'},E.out],[t2+95,{translate:`${W*.02}px ${H*.012}px`,scale:1,rotate:'17deg'},'linear'],[out,{translate:`${W*.02}px ${H*.012}px`,scale:1,rotate:'19deg'},'ease-in-out'],[out+130,{translate:'0px 0px',scale:1,rotate:'-1.4deg'},'ease-out'],[out+220,{translate:'0px 0px',scale:1,rotate:'0deg'}]];
+  ['.a','.b','.c'].forEach(s=>run(q('.mo-pk'+s),G));
+  const x=[[0,0],[t1,0,'ease-out'],[p1,.37],[p2,.37,'ease-in'],[t2,1.02]],wipe=(el,f)=>run(el,x.map(([t,v,z])=>[t,{translate:`${(f(v)*100).toFixed(2)}% 0`},z]));
+  wipe(q('.flat'),v=>v);wipe(q('.flat>.k'),v=>-v);wipe(q('.up'),v=>v-1);wipe(q('.up>.k'),v=>1-v);
+  run(q('.up'),[[0,{rotate:'0deg'}],[t1,{rotate:'0deg'},'ease-out'],[p1,{rotate:'19deg'}],[p2,{rotate:'15deg'},'ease-in'],[t2,{rotate:'38deg'}]]);
+  run(q('.strip'),[[0,{translate:'0px 0px',rotate:'0deg'}],[t2,{translate:'0px 0px',rotate:'0deg'},'cubic-bezier(.2,.6,.5,1)'],[t2+240,{translate:`${W*.5}px ${-(B.y+H*.62)}px`,rotate:'150deg'}]]);show2({el:q('.strip')},t2+240);
+  try{const m=ink(q('.ink2'));[[.1,25],[.34,95],[.62,240],[.95,330]].forEach(([u,d])=>m.scraps(B.x+(u-.5)*W,B.y-H*.39,{at:t1+d,n:4,d:W*.34,cs,a:-90,spread:170,up:H*.03,size:W*.04}));m.scraps(B.x+W*.3,B.y-H*.34,{at:t2+20,n:9,d:W*.6,cs,a:-50,spread:120,up:H*.06,size:W*.055});}catch(x){oops('ink',x);}
+  // 4. what is inside: out of the pack along its tilt, in a bow to its place, slapped down face down
+  const cw=W*.8,ch=cw*1.4,fl=300;row.classList.add('mo-row');F.undo.push(()=>row.classList.remove('mo-row'));const land=[];
+  cells.forEach((c,i)=>{const fr=c.firstElementChild,r=box(fr),k=lay({x:B.x+W*.02,y:B.y+H*.03,w:cw,h:ch},8-i),d=D0+i*step1,a=17*Math.PI/180,ox=Math.sin(a)*H*.62,oy=-Math.cos(a)*H*.5,s=r.w/cw;back(k);
+    const X=B.x+W*.02+ox,Y=B.y+H*.03+oy;run(k.el,[[0,at(k,k.x,k.y,.98,17),'linear'],[d,at(k,k.x,k.y,.98,17),'cubic-bezier(.4,.1,.7,.8)'],[d+fl*.4,at(k,X,Y,1,24),'cubic-bezier(.3,.3,.6,1)'],[d+fl*.78,at(k,X+(r.x-X)*.74,Math.min(Y,r.y)+(r.y-Math.min(Y,r.y))*.5,(1+s)/2+.03,14-i*5),'ease-in'],[d+fl,at(k,r.x,r.y,s,0)]]);
+    run(k.el,[[0,{opacity:0}],[t2-1,{opacity:0}],[t2,{opacity:1}],[d+fl,{opacity:1}],[d+fl+1,{opacity:0}]]);
+    land[i]=d+fl;const b=document.createElement('i');b.className='mo-bk';b.setAttribute('aria-hidden','true');b.style.cssText=`inset:auto;left:${fr.offsetLeft}px;top:${fr.offsetTop}px;width:${fr.offsetWidth}px;height:${fr.offsetHeight}px;z-index:1`;c.appendChild(b);F.undo.push(()=>b.remove());c.bk=b;
+    hide(b,land[i]);slap(b,land[i],{a:i%2?1.5:-1.5});});
+  // 5. they turn over: one after another as they come, the best one last
+  const L=cells.map((c,i)=>({c,i,it:o.items[i],L:lvlOf(o.items[i])})).sort((a,b)=>a.L-b.L||a.i-b.i);let last=0,end=0;
+  L.forEach((t,n)=>{const d=Math.max(land[t.i]+80,n?last+(n===L.length-1&&t.L>1?270:105):0,n===L.length-1?Math.max(...land)+80:0);last=d;end=Math.max(end,turn(t.c,t.c.bk,t.it,t.L,d,t.i%2?1:-1,row));const lab=q1('.mlbs>*',t.c);if(lab)pop(lab,end+50);});
+  veil(row,end-60);return true;};
+
+/* ---- one of them is kept, or none ----
+   What you keep goes where you will find it again: a card onto your deck, a legend into its place, a training or a rehearsal into "Run info". The rest falls, the wrapper goes back to its peg */
+FILM.keep=(e,w,p)=>{const F=film(80);let t=0;e.cells.forEach((k,i)=>{if(!k||i===e.j)return;lay(k,6);fall(k,40+i*28,i%2?1:-1);});
+  const peg=e.pack>=0&&seenEl(q1(`.shopv [data-pop="pack:${e.pack}"]`)),W=e.wrap;if(W){lay(W,4);if(peg){const n=q1(`.shopv [data-pop="pack:${e.pack}"]`),d=flight(W,{x:peg.x,y:peg.y,s:peg.w/W.w,a:-3.5},{at:30,lift:40,dur:260,a:-8,s:1.01});show2(W,d);hide(n,d);swing(n,d,5);}else fall(W,20,-1);}
+  const k=e.cells[e.j],it=e.it;if(!k||!it)return true;if(e.drop)Object.assign(k,{x:e.drop.x,y:e.drop.y,a:-3});lay(k,20);const quick=!!e.drop;
+  if(it.leg||it.lost){const id=it.leg||e.epic,n=id&&q1(`.myleg [data-pop="own:${id}"]`);if(!n){t=flight(k,{x:k.x,y:-k.h,s:.6},{at:20});return true;}return home(k,n,{tier:LEG[id].tier,quick}),true;}
+  if(it.train||it.plan){const b=q1('.oc-ptools [data-act="pats"]'),s=seenEl(b)||{x:20,y:innerHeight+60};t=flight(k,{x:s.x,y:s.y,s:.14,a:0},{at:quick?0:20,hold:quick?0:70,s:1.12,a:-7});show2(k,t);bump(b,t-10,1.16);return true;}
+  t=toDeck(k,{at:quick?0:20,hold:quick?0:50,s:1.1});return true;};
+// A legend lands on its place in your row
+function home(k,n,o={}){const c=n.closest('.tw')||n,b=box(n),t=flight(k,{x:b.x,y:b.y,s:b.w/k.w,a:0},{at:o.at||(o.quick?0:20),hold:o.quick?0:o.hold??40,s:1.1,a:b.x>k.x?7:-7,dur:260});show2(k,t);hide(c,t);slap(c,t,{s:1.16,a:3});
+  try{splash(under(c.parentNode),b.x,b.y,b.w,b.h,{at:t-6,n:18+(o.tier||1)*5,k:.8+(o.tier||1)*.14,cs:['#E3AA34',PAPER,'#FFE08A']});}catch(x){oops('ink',x);}return t;}
+
+/* ---- the Bodega: something is bought ---- the treats go to its price tag, it goes where it belongs */
+FILM.card=(e,w,p)=>{const k=e.card;if(!k||p!=='shop')return false;film(80);const t=e.drop?0:paid(e.n,e.tag||k);if(e.drop){Object.assign(k,{x:e.drop.x,y:e.drop.y,a:-3});paid(e.n,k);}lay(k,20);toDeck(k,{at:e.drop?60:Math.min(t,110),s:1.1});slide(e.was,90);return true;};
+FILM.leg=(e,w,p)=>{const k=e.card,n=q1(`:is(.myleg,.lgcards,.j-legs) :is([data-pop="own:${e.id}"],[data-zi="leg:${e.id}"])`);if(!k)return false;film(80);if(e.drop)Object.assign(k,{x:e.drop.x,y:e.drop.y,a:-3});const t=e.n?paid(e.n,e.drop?k:e.tag||k):0;lay(k,20);
+  (e.rest||[]).forEach((r,i)=>{if(r&&r!==k){lay(r,6);fall(r,40+i*30,i%2?1:-1);}});if(!n||!seenEl(n)){flight(k,{x:k.x,y:-k.h,s:.6},{at:20});return true;}
+  slide(e.was,90,[n.closest('.tw')]);home(k,n,{tier:LEG[e.id].tier,at:e.drop?50:e.n?Math.min(t,110):20,quick:!!e.drop});return true;};
+// Letting a legend go: it drops out of the row, and treats come back for it
+FILM.drop=(e,w,p)=>{const k=e.card;if(!k)return false;film(80);if(e.drop)Object.assign(k,{x:e.drop.x,y:e.drop.y});lay(k,20);fall(k,0,-1);got(e.n,k,60);slide(e.was,70);return true;};
+// Refresh: the old things are swept off the shelf, new ones are dealt
+FILM.roll=(e,w,p)=>{if(p!=='shop')return false;const F=film(80),S=seenEl(q1('.g-sale'));e.old.forEach((k,i)=>{if(!k)return;lay(k,6);run(k.el,[[0,at(k,k.x,k.y,1,0),E.in],[240,at(k,k.x-innerWidth*.75,k.y+R(-14,26),1,R(-22,-9))]],{at:i*26});});
+  paid(e.n,seenEl(q1('.reroll'))||{x:0,y:0,w:0});const N=qa('.g-sale .shoprow>.tw'),X=S?S.x+S.w/2:innerWidth;N.forEach((c,i)=>{const b=box(c),t=150+i*62,l=q1('.mlbs',c),f=c.firstElementChild;run(f,[[0,{opacity:1,translate:`${X-b.x+40}px ${R(-26,-10)}px`,rotate:R(9,19)+'deg',scale:1.06},E.go],[200,{opacity:1,translate:'0 0',rotate:'0deg',scale:1.05},'ease-in'],[238,{opacity:1,translate:'0 0',rotate:'0deg',scale:.975},'ease-out'],[310,{opacity:1,translate:'0 0',rotate:'0deg',scale:1}]],{at:t,fill:'backwards'});hide(f,t);if(l)[...l.children].forEach(z=>pop(z,t+215,1.5));});
+  slide(e.was.filter(q=>!/^(card|leg)\|/.test(q.k)));return true;};
+// Card removal: the card goes into the open box, then "Done" is stamped on it. In a clear-out you may take out more than one: the box only shakes
+FILM.cut=(e,w,p)=>{const k=e.card;if(!k)return false;film(80);lay(k,20);const n=q1('.shopv [data-pop="svc:rm"]')||q1('.mclr .mpci'),b=seenEl(n);if(!b){fall(k,0,1);return true;}
+  const t=flight(k,{x:b.x,y:b.y-b.h*.13,s:b.w*.36/k.w,a:14},{at:0,lift:70,dur:320,a:12,up:70,s:1.06});show2(k,t);bump(n,t-8,1.12);
+  if(p==='shop'){run(n,[[0,{opacity:0,scale:1.8},'ease-in'],[1,{opacity:1,scale:1.8},'ease-in'],[90,{opacity:1,scale:.94}],[140,{opacity:1,scale:1}]],{at:t+110,fill:'backwards',pseudo:'::after'});paid(1,b);}return true;};
+// Training or rehearsing something on the shelf: into "Run info"
+FILM.learn=(e,w,p)=>{const k=e.card;if(!k)return false;film(80);const t=paid(e.n,k),b=q1('.oc-ptools [data-act="pats"]'),s=seenEl(b)||{x:20,y:innerHeight+60};lay(k,20);const z=flight(k,{x:s.x,y:s.y,s:.14},{at:Math.min(t,110),hold:60,s:1.12,a:-7});show2(k,z);bump(b,z-10,1.16);return true;};
+
+/* ---- a finish, a quirk, a collar ---- the cat you picked comes to the middle; a finish turns it over, a quirk or a collar is stamped on it; then the words */
+const front=el=>{const p0=el.style.position,z0=el.style.zIndex;el.style.position='relative';el.style.zIndex=1;OP.undo.push(()=>{el.style.position=p0;el.style.zIndex=z0;});return el;};
+const still=el=>{if(el&&el.getAnimations)el.getAnimations().forEach(a=>{try{a.finish();}catch(x){}});};
+FILM.gild=(e,w,p)=>{const box1=q1('.rollv .rolled'),n=box1&&q1('.mrc .mc',box1),k=e.card;if(!n||!k)return false;still(box1);const F=film(180),b=box(n),L=!e.r||e.r==='none'?0:['gold','holo','first','signed'].includes(e.r)?3:2,row=q1('.mrc',box1);
+  lay(k,20);const t=flight(k,{x:b.x,y:b.y,s:b.w/k.w,a:0},{lift:60,dur:270,a:-6});paid(e.n,k);const cell=row,bk=k;   // it turns over in the air above its place: the old side is the copy, the new one the real card
+  const wd=front(box1.lastElementChild),P=`perspective(${Math.round(b.w*4.4)}px) `,T=TURN[Math.max(1,L)],d=t+90,C=inks({id:e.id,foil:e.r},L>2);
+  run(k.f,[[0,{transform:P+'rotateY(0deg)'}],[d+T.up*.7,{transform:P+'rotateY(0deg)'},'ease-in'],[d+T.ed,{transform:P+'rotateY(90deg)'}]]);show2(k,d+T.ed);hide(n,d+T.ed);
+  run(n,[[0,{transform:P+'rotateY(-90deg)',scale:T.s},'cubic-bezier(.2,.7,.4,1)'],[T.sh-T.ed,{transform:P+'rotateY(6deg)',scale:T.s},'ease-in-out'],[T.hit-T.ed,{transform:P+'rotateY(0deg)',scale:1}],[T.hit-T.ed+35,{transform:P+'rotateY(0deg)',scale:.972},'ease-out'],[T.hit-T.ed+105,{transform:P+'rotateY(0deg)',scale:1}]],{at:d+T.ed,fill:'none'});
+  if(L)try{const sc=under(cell),z=d+T.hit-8;splash(sc,b.x,b.y,b.w,b.h,{at:z,n:26+L*6,k:1+L*.14,cs:C});if(L>2){sc.burst(b.x,b.y,{at:z,r:b.h*.86,c:C[0],dur:260,z:1});sc.scraps(b.x,b.y,{at:z,n:12,d:b.h*.9,cs:C,up:b.h*.1,size:b.w*.08,z:6});}}catch(x){oops('ink',x);}
+  const u=d+T.hit;run(box1.lastElementChild,[[0,{opacity:0}],[u+30,{opacity:0}]],{fill:'none'});const h=q1('.mh',box1);if(h&&L)run(h,[[0,{scale:1.5,rotate:'-4deg'},'ease-in'],[80,{scale:.96,rotate:'0deg'},'ease-out'],[140,{scale:1,rotate:'0deg'}]],{at:u+30,fill:'none'});return true;};
+FILM.groom=(e,w,p)=>{const box1=q1('.rollv .rolled'),n=box1&&q1('.mrc .mc',box1),k=e.card;if(!n||!k)return false;still(box1);const F=film(180),b=box(n);lay(k,20);const t=flight(k,{x:b.x,y:b.y,s:b.w/k.w,a:0},{lift:60,dur:270,a:-6});paid(e.n,k);show2(k,t+110);hide(n,t+110);
+  const g=q1(e.t==='q'?'.mods,.oc-qcol,.oc-xt,.qcol':'.collar,.oc-collar',n),u=t+110;slap(n,u,{s:1.12});if(g)run(g,[[0,{scale:2.4,opacity:0},'ease-in'],[1,{scale:2.4,opacity:1},'ease-in'],[95,{scale:.9,opacity:1},'ease-out'],[150,{scale:1,opacity:1}]],{at:t+30,fill:'backwards'});
+  front(box1.lastElementChild);try{splash(under(q1('.mrc',box1)),b.x,b.y,b.w,b.h,{at:u-6,n:24,k:1,cs:e.t==='q'?['#E4475A',PAPER,'#FF7F95']:[COLLAR[e.id]?COLLAR[e.id].c:GOLD,PAPER,GOLD]});}catch(x){oops('ink',x);}
+  run(box1.lastElementChild,[[0,{opacity:0}],[u+60,{opacity:0}]],{fill:'none'});return true;};
+
+/* ---- the packs swing on their pegs ---- when you come into the shop */
+const swing=(el,t,a)=>{el.style.transformOrigin='50% 3.8%';OP.undo.push(()=>{el.style.transformOrigin='';});return run(el,[[0,{rotate:a+'deg'},'ease-in-out'],[170,{rotate:-a*.62+'deg'},'ease-in-out'],[350,{rotate:a*.34+'deg'},'ease-in-out'],[530,{rotate:-a*.14+'deg'},'ease-in-out'],[700,{rotate:'0deg'}]],{at:t,fill:'none'});};
+const pegs=t=>qa('.shopv .g-pack .mst>.tile').forEach((e,i)=>swing(e,t+i*35,(i%2?1:-1)*R(5,8)));
+FILM.enter=(e,w,p)=>{if(!qa('.shopv .g-pack .mst>.tile').length)return false;film(80);pegs(0);return true;};
+// The treats you won fly from the button into the counter
+FILM.collect=(e,w,p)=>{film(80);got(w.treats!=null?w.now-w.treats:0,w.go||{x:innerWidth*.7,y:innerHeight*.35,w:1,h:1},0);pegs(120);return true;};
+
+/* ---- a match is won, a run is won ----
+   The poster is printed: strip after strip slides in along its slant, the ink is pulled up from the foot, the word is stamped */
+function strips(m,t,o={}){const S=qa(':scope>.mse:not(.raw)',m),H=m.offsetHeight,ln=H*.17,big=S.slice().sort((a,b)=>b.offsetWidth-a.offsetWidth)[0],mid=S.filter(s=>q1('.hc,.mlg,.oc-pz',s)),hero=o.hero===false?null:(mid[Math.floor(mid.length/2)]||big),L=S.filter(s=>s!==hero).concat(hero||[]);let z=t;
+  L.forEach((s,i)=>{const h=s===hero,up=i%2?-1:1,d=t+i*(o.gap||46)+(h?40:0),D=h?210:175;run(s,[[0,{translate:`${-up*ln}px ${up*H}px`},'cubic-bezier(.3,0,.3,1)'],[D,{translate:`${up*ln*.03}px ${-up*H*.03}px`},'ease-in-out'],[D+80,{translate:'0px 0px'}]],{at:d,fill:'backwards'});z=Math.max(z,d+D);});return z;}
+const word=(l,t,k=1)=>{run(l,[[0,{scale:1+.5*k,rotate:-5*k+'deg'},'linear'],[88,{scale:1,rotate:'0deg'}],[126,{scale:1-.03*k,rotate:'0deg'}],[210,{scale:1,rotate:'0deg'}]],{at:t,fill:'backwards'});hide(l,t);};
+FILM.won=(e,w,p)=>{const m=q1('.mwp'),s=m&&q1('.mss',m),b=q1('.sumbox');if(!s)return false;film(80);const z=strips(s,0),B=q1('.mnk',m);run(B,[[0,{translate:'0 104%'},'cubic-bezier(.3,0,.2,1)'],[190,{translate:'0 0'}]],{at:z-110,fill:'backwards'});
+  const u=z+40;qa('.mwd .l',B).forEach((l,i)=>word(l,u+i*90));jolt(s,u+88,6);if(q1('.mtag',B))pop(q1('.mtag',B),u+150,1.5);let v=u+190;qa('.mfa>span',B).forEach(x=>{step(x,v);v+=45;});
+  // what you earned: line by line, treat by treat, and then the button
+  if(b){let y=u+130;qa('.sls>.sl',b).forEach(l=>{step(l,y,6);const D=qa('.pkd',l);D.forEach((x,i)=>run(x,[[0,{scale:0},'ease-out'],[70,{scale:1.35},'ease-in-out'],[130,{scale:1}]],{at:y+60+i*34,fill:'backwards'}));y+=70+D.length*30;});qa('.sumnews',b).forEach(l=>{step(l,y);y+=50;});const g=q1('.sumgo',b);if(g){pop(g,y+20,1.3);hide(g,y+20);veil(b,y+60);}}return true;};
+FILM.end=(e,w,p)=>{const m=q1('.mep'),s=m&&q1('.mss',m),B=m&&q1('.mnk',m);if(!s||!B||p!=='lost'&&p!=='crown')return false;film(80);let v;const q=seenEl(q1('.mwd',B));
+  if(p==='crown'){const z=strips(s,0,{gap:42});run(B,[[0,{translate:'0 104%'},'cubic-bezier(.3,0,.2,1)'],[190,{translate:'0 0'}]],{at:z-110,fill:'backwards'});const u=z+40;qa('.mwd .l',B).forEach((l,i)=>word(l,u+i*90));jolt(s,u+88,7);if(q1('.mtag',B))pop(q1('.mtag',B),u+150,1.5);v=u+200;
+    try{if(q){const d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;z-index:3';OP.lay.appendChild(d);ink(d).scraps(q.x,q.y+q.h*.3,{at:u+80,n:18,d:q.w*.5,cs:[GOLD,PAPER,'#E3AA34'],a:90,spread:200,up:0,size:15});}}catch(x){oops('ink',x);}}
+  // lost: the night comes down behind the cat, the word is simply there
+  else{qa('.mse:not(.raw)>.mgr',s).forEach((g,i)=>run(g,[[0,{translate:'0 -101%'},'cubic-bezier(.3,0,.15,1)'],[340,{translate:'0 0'}]],{at:60+i*55,fill:'backwards'}));run(B,[[0,{translate:'0 104%'},'cubic-bezier(.3,0,.2,1)'],[210,{translate:'0 0'}]],{at:280,fill:'backwards'});qa('.mwd .l',B).forEach(l=>step(l,520,0));if(q1('.mtag',B))step(q1('.mtag',B),560);v=600;}
+  qa('.recs>div',B).forEach(x=>{step(x,v);v+=34;});qa(':scope>p',B).forEach(x=>{step(x,v);v+=50;});const A=q1('.row',B);qa('.row>button',B).forEach(x=>{step(x,v,8);v+=26;});veil(A,v-20);return true;};
+
+/* ---- on the way to a match ----
+   A new round: its three posters are pasted up, the boss last and hardest. After a match: WON is stamped on its poster, and the gold frame moves on to the next */
+const paste=(P,t0)=>P.forEach((x,n)=>{const boss=x.classList.contains('boss'),t=t0+n*105+(boss?70:0),s=boss?1.26:1.13,a=boss?-3.5:n%2?2.2:-2.2;run(x,[[0,{opacity:0,scale:s,rotate:a+'deg',translate:'0 -10px'}],[1,{opacity:1,scale:s,rotate:a+'deg',translate:'0 -10px'},'ease-in'],[125,{opacity:1,scale:.978,rotate:'0deg',translate:'0 0'},'ease-out'],[215,{opacity:1,scale:1,rotate:'0deg',translate:'0 0'}]],{at:t,fill:'backwards'});
+      if(boss)[...P].slice(0,n).forEach(y=>jolt(y,t+122,3));});
+FILM.way=(e,w,p)=>{const P=qa('.mpanels>.mp');if(!P.length)return false;const i=P.findIndex(x=>x.classList.contains('next')),F=film(80);
+  if(i<=0){paste(P,0);return true;}
+  const old=P[i-1],nx=P[i],s=q1('.mpd',old),bn=qa('.mpx>button',nx),T=60;if(s){run(s,[[0,{opacity:0,scale:2.3,rotate:'-9deg'}],[1,{opacity:1,scale:2.3,rotate:'-9deg'},'ease-in'],[105,{opacity:1,scale:.9,rotate:'0deg'},'ease-out'],[170,{opacity:1,scale:1,rotate:'0deg'}]],{at:T,fill:'backwards'});jolt(old,T+100,3.5);}
+  qa('.mba,.mpn,.tg',old).forEach(x=>run(x,[[0,{filter:'grayscale(0)',opacity:1}],[T+150,{filter:'grayscale(0)',opacity:1},'ease-in'],[T+330,{filter:'grayscale(1)',opacity:.5}]],{fill:'none'}));
+  const a=box(old),b=box(nx),f=document.createElement('div');f.style.cssText=`position:absolute;left:${a.x-a.w/2}px;top:${a.y-a.h/2}px;width:${a.w}px;height:${a.h}px;border-radius:12px;box-shadow:0 0 0 1.5px ${INK},0 0 0 4px ${GOLD};z-index:2;transform-origin:0 0`;F.lay.appendChild(f);const g=T+200,k=g+230;
+  run(f,[[0,{translate:'0 0',scale:'1 1'}],[g,{translate:'0 0',scale:'1 1'},E.io],[k,{translate:`${b.x-b.w/2-a.x+a.w/2}px ${b.y-b.h/2-a.y+a.h/2}px`,scale:`${b.w/a.w} ${b.h/a.h}`}]]);show2({el:f},k);run(nx,[[0,{boxShadow:`0 0 0 1.5px ${INK}`}],[k,{boxShadow:`0 0 0 1.5px ${INK}`}]],{fill:'none'});bump(nx,k-10,nx.classList.contains('boss')?1.045:1.03);bn.forEach((x,n)=>{hide(x,k-30+n*50);pop(x,k-30+n*50,1.35);veil(x,k);});return true;};
+
+/* ---- you are given something ---- the toys to choose from are put down one after another; the sign of a favor or a toy is stamped on its poster; a toy you choose flies to its place beside the table */
+FILM.deal=()=>{const L=qa('.giftv .gift,.mstray .popen>.tw>:first-child');if(!L.length)return false;film(80);L.forEach((x,i)=>{const a=i%2?2:-2;run(x,[[0,{opacity:0,scale:1.15,rotate:a+'deg',translate:'0 -8px'}],[1,{opacity:1,scale:1.15,rotate:a+'deg',translate:'0 -8px'},'ease-in'],[115,{opacity:1,scale:.98,rotate:'0deg',translate:'0 0'},'ease-out'],[195,{opacity:1,scale:1,rotate:'0deg',translate:'0 0'}]],{at:40+i*95,fill:'backwards'});const m=x.nextElementSibling;if(m)hide(m,40+i*95+115);});return true;};
+FILM.sign=(e,w,p)=>{const m=q1('.mgp'),s=m&&q1('.mdc',m);if(!s)return false;const F=film(80),b=box(m),r=s.getBoundingClientRect();run(s,[[0,{opacity:0,scale:2.1,rotate:'-16deg'}],[1,{opacity:1,scale:2.1,rotate:'-16deg'},'ease-in'],[125,{opacity:1,scale:.93,rotate:'-5deg'},'ease-out'],[215,{opacity:1,scale:1,rotate:'-5deg'}]],{at:60,fill:'backwards'});
+  const d=document.createElement('div');d.className='mt';d.style.cssText='position:absolute;left:0;top:0;width:0;height:0';m.insertBefore(d,s);F.undo.push(()=>d.remove());try{const g=m.getBoundingClientRect();splash(ink(d),r.left-g.left+r.width/2,r.top-g.top+r.height/2,r.width*.66,r.height*.66,{at:178,n:26,k:1.15,cs:[PAPER,GOLD,INK]});}catch(x){oops('ink',x);}jolt(q1('.mgr',m),180,3);let v=250;qa('.mgt>*').forEach(x=>{step(x,v);v+=36;});return true;};
+FILM.gift=(e,w,p)=>{const k=e.card;if(!k)return false;const n=q1(`.toybar [data-toyi="${e.id}"],.mtoys [data-toyi="${e.id}"]`),b=seenEl(n);film(80);(e.rest||[]).forEach((r,i)=>{if(r&&r!==k){lay(r,6);fall(r,40+i*30,i%2?1:-1);}});if(e.drop)Object.assign(k,{x:e.drop.x,y:e.drop.y,a:-3});lay(k,20);
+  if(!b){const t=flight(k,{x:innerWidth+k.w*.3,y:k.y,s:.4},{at:20});show2(k,t);const P=qa('.mpanels>.mp');if(P.length&&P[0].classList.contains('next'))paste(P,170);return true;}const t=flight(k,{x:b.x,y:b.y,s:b.w/k.w,a:0},{at:20,hold:40,s:1.1,a:8});show2(k,t);hide(n,t);bump(n,t,1.3);const P=qa('.mpanels>.mp');if(P.length&&P[0].classList.contains('next'))paste(P,170);return true;};
+
+/* ---- "Make your cat" ----
+   A new breed is slapped on over the old one, a new coat is pulled down over it with one stroke of the squeegee, new eyes are stamped */
+FILM.cat=(e,w,p)=>{const C=q1('.hmk .lkp-c'),n=C&&q1('.hc',C),o=w.mk,m=ui.pf;if(!n||!o||!m||!w.mkEl)return false;const what=o.breed!==m.breed?'b':o.coat!==m.coat?'c':o.eye!==m.eye?'e':'';if(!what)return false;const F=film(80),old=w.mkEl;old.style.zIndex=0;
+  if(what==='b'){C.insertBefore(old,n);F.undo.push(()=>old.remove());run(old,[[0,{opacity:1}],[112,{opacity:1}],[113,{opacity:0}]]);run(n,[[0,{scale:1.22,rotate:'-5deg'},'cubic-bezier(.5,0,.9,.6)'],[114,{scale:.965,rotate:'.8deg'},'cubic-bezier(.2,.7,.4,1)'],[198,{scale:1.012,rotate:'-.3deg'}],[300,{scale:1,rotate:'0deg'}]],{fill:'none'});}
+  else if(what==='c'){const win=()=>{const a=document.createElement('div'),b=document.createElement('div');a.className='mo-win';a.appendChild(b);return [a,b];},[A,a]=win(),[B,b]=win(),bar=document.createElement('div'),H=C.offsetHeight,D=460,ez='cubic-bezier(.4,.05,.5,.96)';a.appendChild(old);b.appendChild(n.cloneNode(true));bar.className='mo-bar';C.append(A,B,bar);F.undo.push(()=>{A.remove();B.remove();bar.remove();});hide(n,D);
+    run(A,[[0,{transform:'translateY(0)'},ez],[D,{transform:'translateY(100%)'}]]);run(a,[[0,{transform:'translateY(0)'},ez],[D,{transform:'translateY(-100%)'}]]);run(B,[[0,{transform:'translateY(-100%)'},ez],[D,{transform:'translateY(0)'}]]);run(b,[[0,{transform:'translateY(100%)'},ez],[D,{transform:'translateY(0)'}]]);run(bar,[[0,{translate:`0 -100%`},ez],[D,{translate:`0 ${H}px`}]]);}
+  else{C.insertBefore(old,n);F.undo.push(()=>old.remove());run(n,[[0,{opacity:0,scale:1.045},'ease-out'],[200,{opacity:1,scale:1}]],{fill:'none'});}
+  const t=what==='b'?q1('.hgrid .on'):qa('.hsw .on')[what==='c'?0:1];if(t)run(t,[[0,{scale:1.2},'cubic-bezier(.2,.8,.3,1)'],[220,{scale:1}]],{fill:'none'});return true;};
+
+/* ---- a legend is unlocked ---- it arrives locked, as you know it from the Collection; then the cover comes off */
+const glory=(m,f,t)=>{try{const sc=ink(m),h=f.offsetHeight,w=f.offsetWidth,C=['#E3AA34',PAPER,'#FFE08A'];sc.burst(0,0,{at:t,r:h*.66,c:C[0],dur:270,z:1});sc.ring(0,0,{at:t+70,r:h*.74,c:C[2],dur:260,z:0});splash(sc,0,0,w,h,{at:t+10,n:36,k:.75,cs:C});}catch(x){oops('ink',x);}};
+const behind=f=>{const m=document.createElement('div');m.className='mt mo-m';m.style.cssText='position:absolute;z-index:-1;left:50%;top:50%';f.appendChild(m);const p0=f.style.position,i0=f.style.isolation;if(getComputedStyle(f).position==='static')f.style.position='relative';f.style.isolation='isolate';OP.undo.push(()=>{m.remove();f.style.position=p0;f.style.isolation=i0;});return m;};
+FILM.unlock=()=>{const z=q1('.zoom.unl:not(.lki,.jz,.xz)'),f=z&&q1('.flip',z);if(!f)return false;const F=film(0),s=document.createElement('i'),T=430,b=box(f);F.lay.style.zIndex='';s.className='mo-seal';s.innerHTML=typeof BINLOCK!=='undefined'?BINLOCK:'';f.style.position='relative';f.appendChild(s);F.undo.push(()=>{s.remove();f.style.position='';});
+  run(f,[[0,{scale:1.12,rotate:'-3deg'},'ease-in'],[95,{scale:.98,rotate:'0deg'},'ease-out'],[170,{scale:1,rotate:'0deg'}],[T+185,{scale:.95,rotate:'0deg'},'ease-out'],[T+260,{scale:1.09,rotate:'0deg'},'ease-in-out'],[T+350,{scale:.985,rotate:'0deg'},'ease-out'],[T+430,{scale:1,rotate:'0deg'}]],{fill:'none'});
+  run(s,[[0,{translate:'0 0',rotate:'0deg',opacity:1}],[T,{translate:'0 0',rotate:'0deg',opacity:1},'cubic-bezier(.5,-.08,.85,.5)'],[T+300,{translate:'46% -190%',rotate:'21deg',opacity:1}]]);
+  glory(behind(f),f,T+240);
+  const u=T+330,h=q1('.unlh',z);[h,q1('.unlf',z),q1('.go',z),q1('.zoom-in>p',z)].filter(Boolean).forEach(x=>{const p0=x.style.position,z0=x.style.zIndex;x.style.position='relative';x.style.zIndex=2;F.undo.push(()=>{x.style.position=p0;x.style.zIndex=z0;});});if(h){const b1=q1('b',h),em=q1('em',h);hide(b1,u);pop(b1,u,1.4);if(em){hide(em,u+90);run(em,[[0,{scale:1.5,rotate:'-4deg'},'ease-in'],[85,{scale:.97,rotate:'0deg'},'ease-out'],[160,{scale:1,rotate:'0deg'}]],{at:u+90,fill:'backwards'});}}const g=q1('.go',z);[q1('.unlf',z),g,q1('.zoom-in>p',z)].filter(Boolean).forEach((x,i)=>step(x,u+210+i*50));veil(g,u+260);return true;};
+// An Epic found in a pack: its large card opens by itself, slapped down on gold
+FILM.epic=()=>{const z=q1('.zoom:not(.unl)'),f=z&&(q1('.flip',z)||q1('.zoom-in>*',z));if(!f)return false;film(80);run(f,[[0,{scale:1.24,rotate:'-4deg'},'ease-in'],[110,{scale:.97,rotate:'0deg'},'ease-out'],[200,{scale:1.03,rotate:'0deg'},'ease-in-out'],[320,{scale:1,rotate:'0deg'}]],{fill:'none'});glory(behind(f),f,104);return true;};
+// The large card: laid down on the dark table
+FILM.zoom=()=>{const z=q1('.zoom:not(.unl)'),f=z&&q1('.zoom-in>*',z);if(!f)return false;film(0);run(f,[[0,{scale:.93,rotate:'-1.4deg',opacity:.3},'cubic-bezier(.2,.8,.2,1)'],[200,{scale:1,rotate:'0deg',opacity:1}]],{fill:'none'});return true;};
+
+/* ================= noting what happens ================= every one of these functions of the game runs exactly as before; around it stands only what is needed to tell later what changed */
+const dropped=()=>GH&&performance.now()-GH.t<120?GH.b:null,by=s=>copy(q1(s)),tagOf=s=>{const n=q1(s),t=n&&n.closest('.tw'),l=t&&q1('.mlb',t);return l?box(l):null;};
+const note=(name,make,ok)=>{const f=window[name];if(typeof f!=='function')return;window[name]=function(RN){let e=null;if(RN===RUN&&can()&&!NOAUTO&&ui.inrun&&q1('.shopv,.packv,.pickv,.giftv,.mclr,.mstray,.mpanels'))try{e=make.apply(null,arguments);}catch(x){oops(name,x);}
+  const n0=e&&(RUN.picks||0),r=f.apply(this,arguments);if(e){try{if(!ok||ok(r,e)){if(e.n==null)e.n=Math.max(0,n0-(RUN.picks||0));EV=e;}}catch(x){oops(name,x);}}return r;};};
+if(typeof window!=='undefined'){
+  note('openPack',(RN,i)=>({k:'open',from:dropped()||seenEl(q1(`[data-pop="pack:${i}"]`))}),r=>r===true);
+  note('takePack',(RN,j)=>{const o=RN.open;return o&&{k:'keep',j,it:o.items[j],n:0,cells:qa('.popen>.tw').map(c=>copy(c.firstElementChild)),wrap:copy(q1('.mpl>.mtr')),pack:(RN.packs||[]).map((p,i)=>p.done&&p.t===o.t?i:-1).filter(i=>i>=0).pop()??-1,drop:j>=0?dropped():null,legs:(RN.legs||[]).slice()};},(r,e)=>{if(r)e.epic=(RUN.legs||[]).find(k=>!e.legs.includes(k));return r===true;});
+  note('takeReward',(RN,i)=>i>=0?{k:'card',card:by(`[data-pop="card:${i}"]`),tag:tagOf(`[data-pop="card:${i}"]`),was:places(),drop:dropped(),len:RN.deck.length}:null,(r,e)=>RUN.deck.length>e.len);
+  note('buyLeg',(RN,i)=>({k:'leg',id:(RN.legOffer||[])[i],card:by(`[data-pop="leg:${i}"]`),tag:tagOf(`[data-pop="leg:${i}"]`),was:places(),drop:dropped()}),r=>r===true);
+  note('takeLeg',(RN,i)=>i>=0?{k:'leg',id:(RN.toyOffer||[])[i],n:0,card:by(`[data-pop="toy:${i}"]`),rest:qa('.popen>.tw').map((c,j)=>j===i?null:copy(c.firstElementChild)),was:places(),drop:dropped()}:null,(r,e)=>(RUN.legs||[]).includes(e.id));
+  note('dropLeg',(RN,id)=>({k:'drop',n:legSell(id),card:by(`[data-pop="own:${id}"]`),was:places(),drop:dropped(),id}),(r,e)=>!(RUN.legs||[]).includes(e.id));
+  note('rerollOffer',()=>({k:'roll',old:qa('.g-sale .shoprow>.tw').map(c=>copy(c.firstElementChild)),was:places()}),r=>r===true);
+  note('cutCard',(RN,i)=>({k:'cut',n:0,card:by(`[data-rm="${i}"],[data-clr="${i}"]`)}));
+  note('buyPlan',()=>({k:'learn',card:by('.shopv [data-pop^="plan:"]')}),(r,e)=>!!e.card&&!!RUN.planOffer&&!!RUN.planOffer.done);
+  note('buyGroom',(RN,i,di)=>{const g=(RN.groom||[])[i];return !g?null:g.t==='train'?{k:'learn',card:by(`[data-pop="groom:${i}"]`)}:{k:'groom',t:g.t,id:g.id,di,card:by(`[data-apply="${di}"]`)};},r=>r===true);
+  note('gildCard',(RN,i)=>({k:'gild',i,card:by(`[data-gild="${i}"]`)}),(r,e)=>{if(!r)return false;e.r=r.r;e.id=r.id;return true;});
+  note('takeGift',(RN,i)=>({k:'gift',n:0,id:(RN.giftOffer||[])[i],card:by(`[data-gsel="${i}"]`),rest:qa('.gifts>.gift').map((c,j)=>j===i?null:copy(c)),drop:dropped()}),(r,e)=>!!e.id);
+  {const f=window.buyGroom;window.buyGroom=function(RN,i,di){const g=(RN.groom||[])[i],r=f.apply(this,arguments);if(r===true&&RN===RUN&&!NOAUTO&&g&&(g.t==='q'||g.t==='col')&&di!=null)GR={t:g.t,id:g.id,di};return r;};}
+  if(typeof TI==='string'&&typeof document!=='undefined'){const pre=()=>['pack-in','back'].forEach(n=>{const i=new Image();i.src=`look/tex/${n}.webp`;if(i.decode)i.decode().catch(()=>{});});setTimeout(pre,1500);}
+}
+
+/* ================= when ================= */
+const PAGES=[['.mtw','match'],['.sumx','sum'],['.shopv','shop'],['.mstray','stray'],['.packv','pack'],['.pickv','pick'],['.giftv','gift'],['.mpanels','way'],['.mclr','clear'],['.mep.got','got'],['.mep.won','crown'],['.mep.lost','lost'],['.hmk','maker'],['.hhm','home']];
+const page=()=>(PAGES.find(([s])=>q1('#view '+s))||[0,''])[1];
+const before=()=>{const w={p:page(),run:RUN,board:RUN?RUN.board:-1};if(w.p==='sum'){const e=purse();w.treats=e?+e.textContent.replace(/\D/g,''):null;w.go=seenEl(q1('.sumgo'));}if(w.p==='maker'){w.mk=ui.mk0;const c=q1('.hmk .lkp-c>.hc');w.mkEl=c&&c.cloneNode(true);}return w;};
+// A run has just ended: its poster is printed first, and only then come the legends it unlocked (the game would lay their card over the poster at once)
+let HOLD=false;const later=()=>{const R0=RUN;setTimeout(()=>{if(RUN===R0&&!OP)try{showUnlock();}catch(x){oops('unlock',x);}},450);};
+const WAY=new WeakMap();   // the last match of a run whose posters have been seen
+function play(e,w){const p=page(),go=(k,x)=>!OFF.has(k)&&FILM[k](x||{},w,p);ui.mk0=ui.pf?{...ui.pf}:null;w.now=RUN?RUN.picks||0:0;
+  const way0=RUN&&WAY.get(RUN);if(p==='way'&&RUN)WAY.set(RUN,RUN.board);
+  if(p==='match'||q1('.zoom'))return;                    // the match has its own motion, and so has a large card that has just opened
+  if(e&&FILM[e.k]&&go(e.k,e))return;
+  if(p==='maker'&&w.p==='maker')return void go('cat');
+  if(p===w.p||w.p==='home'&&p!=='shop'&&p!=='way')return;  // a run that is taken up again stands still
+  if(p==='pack')return void go('open');
+  if(p==='sum')return void go('won');
+  if(p==='shop')return void(w.p==='sum'?go('collect'):!['pack','pick'].includes(w.p)&&go('enter'));
+  if(p==='crown'||p==='lost')return void go('end');
+  if(p==='got')return void go('sign');
+  if(p==='gift'||p==='stray')return void go('deal');
+  if(p==='way'&&way0!==RUN.board&&!(way0==null&&w.p==='home'&&RUN.board>0))return void go('way');}
+if(typeof window!=='undefined'&&typeof document!=='undefined'){
+  render=(f=>function(){const e=EV;EV=null;const ok=can(),w=ok?before():null,ep=RUN&&RUN.epicNew;stop();
+    // the box that tells of a quirk or a collar shows the cat that got it, as the one for a finish does (also when nothing moves)
+    const g=GR;GR=null;if(g&&ui.note&&RUN&&RUN.deck[g.di]!=null){const h=pk(RUN.deck[g.di]),X=g.t==='q'?QUIRK[g.id]:COLLAR[g.id];ui.note=`<span class="mrc">${miniHTML(CARD[h.id],{foil:h.foil,h,hand:true,cost:CARD[h.id].cost})}</span><span><b class="mh">${X.n}!</b> Your ${CARD[h.id].name} now has it: ${X.d}</span>`;}
+    const end=ok&&!OFF.has('end')&&!!RUN&&ui.inrun&&ui.tab==='play'&&(RUN.phase==='over'||RUN.phase==='crown')&&!['crown','lost'].includes(w.p);let r;HOLD=end;try{r=f.apply(this,arguments);}finally{HOLD=false;}if(!ok)return r;
+    try{if(ep&&!OFF.has('epic')&&q1('.zoom:not(.unl)'))FILM.epic();else play(e,w);if(end){if(OP)OP.undo.push(later);else later();}roll();}catch(x){stop();oops('play',x);if(end)later();}return r;})(render);
+  showUnlock=(f=>function(){if(HOLD)return false;const r=f.apply(this,arguments);if(r&&can()&&!OFF.has('unlock'))try{FILM.unlock();roll();}catch(x){stop();oops('unlock',x);}return r;})(showUnlock);
+  ['openZoom','openZoomItem'].forEach(n=>{const f=window[n];window[n]=function(){const r=f.apply(this,arguments);if(can()&&!OFF.has('zoom'))try{FILM.zoom();roll();}catch(x){stop();oops('zoom',x);}return r;};});
+}
+// at: every movement held still at one moment (for pictures and films); len: how long the film is
+return {stop,OFF,FILM,playing:()=>!!OP,len:()=>OP?OP.end:0,at:t=>{if(!OP)return false;[...OP.an,OP.clock].forEach(a=>{if(a){a.pause();a.currentTime=t;}});return true;}};
+})();
 function bootUI(){
 LOOK.start();
 // A page cannot turn the phone's screen itself, so a phone held upright gets a screen asking for a turn (with a way to play upright anyway).
