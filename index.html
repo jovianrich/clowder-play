@@ -894,7 +894,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rvl{background:#B4236A;color:#fff;border-radius:99px;padding:2px 10px;font-size:.9rem;min-width:46px;text-align:center}.rct{text-align:right;font-size:.9rem;color:#B4730A}.rct small{font-weight:600;font-size:.68rem;color:var(--muted)}.rct.wide{color:inherit}
 @media (orientation:landscape) and (max-height:520px){.riw{width:min(720px,97vw)}.riw .f-top h2{font-size:1rem;margin:0}.rtabs{margin:0 0 5px}.rtabs button{padding:4px}.ril{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}.ril>p{grid-column:1/-1;margin:2px 0 0}.rir{grid-template-columns:40px 1fr auto 62px;gap:5px;padding:2px 6px}.rir.plain{grid-template-columns:1fr auto}.rlv{font-size:.66rem}.rnm b{font-size:.8rem}.rnm small{font-size:.6rem}.rvl{font-size:.78rem;min-width:38px;padding:1px 6px}.rct{font-size:.8rem}}
 .mytoys{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}.mytoys .label{margin:0 4px 0 0}.mytoys .ghost{margin-left:auto}
-.mty{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #8A5A1E;background:#FFF6E6;color:#3A2A05;border-radius:99px;padding:3px 10px 3px 5px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}.mty.on{background:#F5B700}.mty .mtg{display:inline-grid;width:1.3em;height:1.3em}.mty .mtg svg{width:100%;height:100%}
+
 @media (orientation:landscape) and (max-height:520px){.infight main>.fight>.f-top .tools{gap:2px}.infight main>.fight>.f-top .tools .small{padding-left:4px;padding-right:4px;letter-spacing:-.01em}}
 .pjt{font-size:.8rem;font-weight:700;white-space:nowrap;order:3}.pjt.ok{color:var(--good)}.pjt.no{color:#B4730A}@media (prefers-color-scheme:dark){.pjt.no{color:#F2B84B}}.rh{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.rh>div{display:flex;flex-direction:column;gap:1px;min-width:0}.rh span{font-size:.86rem}.rh small{color:var(--muted);font-size:.74rem;line-height:1.2}.patl u{text-decoration:none;font-weight:700;color:var(--ink)}.moder{font-size:.85rem;gap:8px;align-items:center}
 .patl{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px;font-size:.84rem}.patl>div{display:grid;grid-template-columns:auto auto 1fr;gap:6px;align-items:baseline}.patl i{font-style:normal;font-weight:800;color:#B4530A}.patl span{color:var(--muted);font-size:.78rem;line-height:1.2}.patl .stry{opacity:.7}
@@ -2471,6 +2471,8 @@ body[data-sdrag] .dropbox{border-color:#FFC52E;background:rgba(11,9,10,.9);gap:5
 #app .mms .hc,.ipan .phead.sign .mms .hc{width:calc(var(--w)*1cqw)!important;height:auto!important;max-width:none!important}
 .mmf{position:absolute;left:0;right:0;bottom:0;height:calc(7cqw + 26cqh);background:url(look/tex/tear.webp) 0 0/100% auto no-repeat,linear-gradient(transparent 12cqw,#0C1121 12cqw);display:flex;align-items:flex-end;justify-content:center;padding-bottom:3.400cqh;box-sizing:border-box;z-index:2}
 .mmf b{font:italic 900 min(26cqw,33cqh)/.74 var(--press);text-transform:uppercase;letter-spacing:.005em;color:#FFC52E;white-space:nowrap}
+/* the line under the name (owner, December 29, 2026) */
+.mmf{height:calc(7cqw + 31.5cqh);flex-wrap:wrap;align-content:flex-end;row-gap:2.2cqh}.mmf b{width:100%;text-align:center}.mmf small{font:italic 800 clamp(8px,5.2cqw,17px)/1 var(--press);letter-spacing:.02em;color:#F6EAD0;white-space:nowrap}
 .mmw{position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 2.5px #0B090A,inset 0 0 0 4px #C9952C}
 @media (orientation:landscape) and (max-height:520px){
  :root .shopv .ipan .scorebar{display:none!important}
@@ -3494,7 +3496,7 @@ img,.mt,.mt *,.mtw,.mtw *{-webkit-touch-callout:none;-webkit-user-select:none;us
 .mt .oc-sqh.oc-shut-r{--sqr:91.5%}
 .mt .oc-sqh.oc-shut-t{--sqr:91.5%;--sqry:8.5%;--sqtr:76%;--sqtq:-5%}
 .mt .oc-mc.oc-px.oc-sq .oc-pz{top:calc(var(--y)*1%)}
-.mt .oc-mc.oc-px.oc-sq .oc-pz-c .oc-o{display:none}
+.mt .oc-mc.oc-px.oc-cat.oc-sq .oc-pz-c .oc-o{fill:var(--co);stroke:var(--co);stroke-width:calc(var(--oc-pw)*9);vector-effect:non-scaling-stroke;stroke-linejoin:miter;stroke-miterlimit:3}      /* the paper edge round the ears, as on the other cats: also in stone */
 .mt .oc-mc.oc-px.oc-sq .oc-pz-c .oc-i{fill:var(--k);stroke:none}
 .mt .oc-mc.oc-px.oc-sq :is(.oc-mc-sp,.oc-mc-nv,.oc-mc-df){z-index:4}      /* the numbers stand on the ends of the strip, the word between them */
 .mt .oc-mc.oc-px.oc-sq .oc-mc-sp{left:calc(var(--oc-mu)*-11);bottom:calc(var(--oc-mu)*-5);width:calc(var(--oc-mu)*41)}
@@ -5986,7 +5988,7 @@ function stockShop(RN,rare,boss,r){OFFRN=RN;RN.r10=0;const n=Math.min(SHOPN+2,SH
   if((RN.legs||[]).includes('maneki')&&RN.offer.length)pick(RN.offer).free=1;}   // Maneki-neko: one card is free
 const PACKS={cat:{n:'Cat pack',c:2,k:3,w:3,col:'#3F7FBF',d:'Three cats for your deck. Keep one.'},
   trick:{n:'Trick pack',c:1,k:3,w:3,col:'#D2691E',d:'Three tricks for your deck. Keep one.'},
-  show:{n:'Show pack',c:3,k:3,w:2,col:'#7C3BC0',d:'Three cats, each with a finish, a quirk or a collar already on it. Keep one.'},
+  show:{n:'Fancy pack',c:3,k:3,w:2,col:'#7C3BC0',d:'Three cats, each with a finish, a quirk or a collar already on it. Keep one.'},
   leg:{n:'Legend pack',c:4,k:2,w:1,col:'#B8860B',d:'Two legendary cats. Keep one. You need a free place in your row.'},
   train:{n:'Training pack',c:1,k:3,w:4,col:'#2E7D5B',d:'Three families you could train. Keep one: it goes up a level.'},
   reh:{n:'Rehearsal pack',c:1,k:3,w:4,col:'#B4236A',d:'Three patterns you could rehearse. Keep one: it goes up a level.'}};
@@ -6670,7 +6672,7 @@ function howView(){
      ${[4,3,2,1].map(t=>{const ids=LEGIDS.filter(k=>LEG[k].tier===t&&!(LEG[k].lock&&!nineOpen())&&!(t===4&&k!=='nine'&&!((SV.best.legs||{})[k])));if(!ids.length)return'';return `<h3><b class="tier t${t}">${LTIER[t].n}</b> · ${t===4?`${ids.length} found`:`${LTIER[t].price} or ${LTIER[t].price+1}${TI} · ${ids.length} cats`}</h3><p class="muted" style="margin:0">${LTIER[t].d}</p><table class="legtab">${ids.map(k=>{const x=LEG[k];return `<tr><td>${x.n}${x.shape?' ★':''}${isOpen(k)?'':' <i class="muted">(locked)</i>'}</td><td>${x.t}${x.shape?` <b>Changed:</b> ${x.t2}`:''}<br><i class="muted">${x.lore}</i></td></tr>`;}).join('')}</table>`;}).join('')}
      <p class="muted">★ = shapeshifter. There are ${LEGIDS.length} legendary cats.</p>
       <h2>Collection level and locked cats</h2><ul class="b"><li>Some legendary cats are <b>locked</b> at first: they are never offered until you open them. Each opens by a feat: in the Collection tab it is a padlocked card with how far along you are; tap it for the feat. Only what you do in your own matches counts.</li><li>Collection level counts what you have done across all your runs. Each of these is worth 1 point: a card found, a card played, a card played 25 times; a legendary cat found, a legendary cat held through 5 wins; a pattern scored, a pattern scored 10 times; a family trained, a family trained to level 3; each finish, quirk and collar you have had in your deck; each toy taken.</li><li>A level comes every ${COLFAST} points up to level ${COLTURN}, then every ${COLSLOW}. A cat you open stays open for every later run. Cats you opened during a run are shown to you when the run ends.</li></ul></section>
-   <section><h2>Rewards</h2><p><b>Treats:</b> ${WINPICKS} for a win and 1 more for each turn you did not need (${MAXPICKS} at most). Some legendary cats, toys and collars earn more. <b>The shop after a win</b> has three cards for sale (each a legendary cat or a cat for your deck), two packs and one service. A pack costs 1 to 4 treats; you open it, see two or three things and keep one. Cat packs, Trick packs, Show packs (cats with a finish, quirk or collar), Legend packs, Training packs (three families: the one you keep goes up a level) and Rehearsal packs (three patterns: the one you keep goes up a level) turn up at random. The service changes every visit: removing one card, then grooming (a quirk or collar, and a roll for a finish). <b>Prices</b> follow size, rarity and how much a thing does. A cat costs 1 for 1 or 2 Energy, then 2, 3, 4 and 5 for 3, 4, 5 and 6 Energy; 1 more if it is Rare or better; 1 more for each finish, quirk or collar on it (2 for Gold). Tricks cost 1 to 3. Legendary cats cost 1 or 2 (Folk Tale), 3 or 4 (Saga), 7 or 8 (Myth). Big cats turn up as the run goes on: up to 3 Energy in rounds 1 and 2, then 4, then 5, and 6 from round 7. Removing a card from your deck costs 1, and only one card can go each time the service turns up. <b>Refresh</b> deals a fresh set of cards for sale: ${REROLL} treat the first time, and ${REROLL} more each time in the same visit. On a grooming visit there is a quirk or a collar, and a roll for a finish on one of your plain cats (no more than ${GILDMAX} tries in one shop), for ${GILD} to ${GILD+2} (more for a rarer cat): ${ROLLODDS.map(([k,n,w])=>`${w} ${k==='none'?'nothing':ED[k].n}`).join(', ')}. Treats you do not spend are saved, with no limit. </p>
+   <section><h2>Rewards</h2><p><b>Treats:</b> ${WINPICKS} for a win and 1 more for each turn you did not need (${MAXPICKS} at most). Some legendary cats, toys and collars earn more. <b>The shop after a win</b> has three cards for sale (each a legendary cat or a cat for your deck), two packs and one service. A pack costs 1 to 4 treats; you open it, see two or three things and keep one. Cat packs, Trick packs, Fancy packs (cats with a finish, quirk or collar), Legend packs, Training packs (three families: the one you keep goes up a level) and Rehearsal packs (three patterns: the one you keep goes up a level) turn up at random. The service changes every visit: removing one card, then grooming (a quirk or collar, and a roll for a finish). <b>Prices</b> follow size, rarity and how much a thing does. A cat costs 1 for 1 or 2 Energy, then 2, 3, 4 and 5 for 3, 4, 5 and 6 Energy; 1 more if it is Rare or better; 1 more for each finish, quirk or collar on it (2 for Gold). Tricks cost 1 to 3. Legendary cats cost 1 or 2 (Folk Tale), 3 or 4 (Saga), 7 or 8 (Myth). Big cats turn up as the run goes on: up to 3 Energy in rounds 1 and 2, then 4, then 5, and 6 from round 7. Removing a card from your deck costs 1, and only one card can go each time the service turns up. <b>Refresh</b> deals a fresh set of cards for sale: ${REROLL} treat the first time, and ${REROLL} more each time in the same visit. On a grooming visit there is a quirk or a collar, and a roll for a finish on one of your plain cats (no more than ${GILDMAX} tries in one shop), for ${GILD} to ${GILD+2} (more for a rarer cat): ${ROLLODDS.map(([k,n,w])=>`${w} ${k==='none'?'nothing':ED[k].n}`).join(', ')}. Treats you do not spend are saved, with no limit. </p>
      <h2>Endless rounds and records</h2><p>Beating the last boss wins the run. You may then carry on into endless rounds: each asks for ${ENDGROW} times the score of the one before, until your lives run out. The home screen keeps your best single turn, best match, best run total and the furthest endless round you have reached.</p>
      <h2>Toys and the Toy Drawer</h2><p>Toys change the run. Beating a boss lets you choose one of three, free. Most are good toys; about one time in three, one of the three is one of the best. You are never offered a toy you already hold; only Copycat makes a second one. The toys you hold show as round icons; tap one to read it. There are three kinds: <b>Durable</b> toys (brown) last the whole run; <b>Flimsy</b> toys (green) work for the next few matches (the number on the icon; a match counts when you win it); <b>Single-use</b> toys (purple) wait until you tap them during a match and press Use.</p><dl>${Object.values(TREATS).filter(t=>t.tier>0).map(t=>`<dt>${t.n} · ${TKIND[t.kind]}</dt><dd>${t.t}</dd>`).join('')}</dl><p><b>Getting distracted.</b> Cats are easily distracted by toys and shiny things. Before either ordinary match of a round you may let them <b>get distracted</b> instead of playing it. You play no match, earn no treats and see no shop, but you get that match’s <b>favour</b>, which is shown before you choose. Cats never get distracted from a boss.</p><dl>${Object.keys(FAVS).map(k=>`<dt>${favIcon(k)}${FAVS[k].n}</dt><dd>${FAVS[k].t}</dd>`).join('')}</dl>
      <h2>Finishes, quirks and collars</h2><p>A card can carry one of each. When you stack copies of a cat, everything on every card in the stack counts.</p>
@@ -7104,7 +7106,7 @@ function strayPage(o){const art=`<span class="mba door oc-px oc-t-trick" style="
    Owner's "Yes to all, close-up sign" to board 126, December 28, 2026. Drawing only. On the sign: the owner's cat Jett, cut out of a photo and not changed, in front of a real shop.
    The name on it is SHOPNAME in protoc.html, the styles are at the end of legends-shop.css. */
 const JETT='258 -15 320 -5 375 23 492 159 587 164 652 184 786 66 840 44 907 45 927 140 865 363 871 424 932 652 988 779 1000 851 985 945 928 1034 867 1051 622 1047 540 1071 321 1074 228 1056 99 1008 24 948 0 880 30 755 74 667 150 595 213 447 220 382 248 302 229 202 224 67';
-const sign=()=>`<div class="mms" role="img" aria-label="${SHOPNAME}"><i class="mmg"></i><div class="mmc"><svg class="hc lt" style="--x:50;--y:53.2;--w:87" viewBox="0 0 1000 1063" aria-hidden="true"><polygon class="o" points="${JETT}" stroke-width="56"/><polygon class="i" points="${JETT}"/><image href="look/c/jett.webp" width="1000" height="1063"/></svg></div><div class="mmf"><b>${SHOPNAME}</b></div><i class="mmw"></i></div>`;
+const sign=()=>`<div class="mms" role="img" aria-label="${SHOPNAME}"><i class="mmg"></i><div class="mmc"><svg class="hc lt" style="--x:50;--y:53.2;--w:87" viewBox="0 0 1000 1063" aria-hidden="true"><polygon class="o" points="${JETT}" stroke-width="56"/><polygon class="i" points="${JETT}"/><image href="look/c/jett.webp" width="1000" height="1063"/></svg></div><div class="mmf"><b>${SHOPNAME}</b><small>Spend wisely to level up</small></div><i class="mmw"></i></div>`;
 // A pack you have opened hangs there torn, with its silver inside
 const torn=t=>`<span class="mop"><i></i>${wrapper(t)}</span>`;
 // Your toys at the side of the table: small prints, each drawing as a sign on the ground of its kind
@@ -7464,7 +7466,7 @@ function giftView(){const of=RUN.giftOffer||[],g=ui.gsel!=null&&of[ui.gsel]?ui.g
   return SHOP.giftPage({skip:RUN.fromSkip===RUN.board,rule:bb&&bb.boss?bb.rule:'',
     cards:of.map((id,i)=>`<button class="gift mtl ocx k-${TREATS[id].kind}${g===i?' sel':''}" data-gsel="${i}" aria-label="${TREATS[id].n}. ${TKIND[TREATS[id].kind]}. ${TREATS[id].t}">${SHOP.toyItem(id)}<i class="gk">${TKIND[TREATS[id].kind]}</i></button>`).join(''),
     tip:T?`<div class="info gtip"><p><b>${T.n}.</b> ${T.t}${toyN(RUN,of[g])?` <span class="muted">You hold ${toyN(RUN,of[g])} already.</span>`:''}</p>${toyNote(of[g])}<button class="go mbt" data-gift="${g}">Take it</button></div>`:'<div class="info gtip"><p class="muted">Tap a toy to read it, or drag it to the box that appears to take it.</p></div>',
-    mine:`<div class="mytoys"><span class="label">Your toys</span>${(RUN.toys||[]).length?RUN.toys.map(t=>{const T=TREATS[t.id];return `<button class="mty k-${T.kind}${ui.toytip===t.id?' on':''}" data-toyi="${t.id}" aria-label="${T.n}. ${T.t}"><span class="mtg">${T.g}</span>${T.n}${t.n>1?` ×${t.n}`:''}</button>`;}).join(''):'<span class="muted">None yet.</span>'}</div>`,
+    mine:`<div class="mytoys"><span class="label">Your toys</span>${(RUN.toys||[]).length?RUN.toys.map(t=>{const T=TREATS[t.id];return `<button class="tyb k-${T.kind}${ui.toytip===t.id?' on':''}" data-toyi="${t.id}" aria-label="${T.n}. ${T.t}">${SHOP.toyPrint(t.id)}${t.n>1?`<i>${t.n}</i>`:''}</button>`;}).join(''):'<span class="muted">None yet.</span>'}</div>`,
     rest:`${toyInfoHTML(null)}${dropBoxHTML()}${ui.ovl==='deck'?overlay():''}`});}
 function toyView(){const full=legFull(RUN);
   return SHOP.strayPage({legs:myLegHTML(),text:`Choose one, free. It stays beside your table for the rest of the run.${full?` <b>Your ${slotsOf(RUN)} places are full:</b> let one go first, or carry on without.`:''} <b>Tap</b> to read, <b>hold</b> for the whole card, <b>drag</b> one to the box in the middle to take it.`,
@@ -7501,7 +7503,9 @@ function stand(a,grd){const T=a.T,k=grd?'g':'c';let was=standOf.get(a);if(!was)s
 /* ---- a guard is a square tile, not a card: you never draw one (owner, December 21 and 28, 2026) ---- its head in a frame, all heads about as large, only the ears stand over the edge.
    KOPF: where the head is in its photo: left, right, tip of the ear, chin, in parts of the photo's width (read by eye from the sheet of tools/tiles.mjs, grid=1, December 28, 2026). Then, where a cat needs it: the ear's place in the tile (hundredths from the top), size, and what else of the cat has to stay inside the frame: l, r (a body beside the head), t (a back or a tail over it on the right) */
 const KOPF={dsh:[.153,.8,.163,.789],dsh_g:[.138,.85,.069,.788],dsh_t:[.221,.841,.059,.666],dsh_c:[.275,.829,.079,.638],dlh:[.198,.902,.083,.663],dlh_t:[.11,.606,.065,.657,3,1,'r'],dlh_w:[.087,.773,.08,.813,3,1.06],dlh_c:[.27,.799,.096,.569],coon:[.316,.907,.11,.718],rag:[.278,.778,.043,.44],persian:[.37,.847,.039,.416,4.5,1,'lr'],brit:[.499,.942,.054,.482],brit_l:[.294,.945,.067,.661],brit_c:[.119,.701,.094,.662,3,1,'r'],brit_s:[.205,.967,.069,.876],siam:[.086,.486,.002,.441,3,1,'r'],exotic:[.105,.84,.04,.603,5,1.07],bengal:[.318,.572,.193,.362,8,1,'t'],sphynx:[.076,.893,.058,.782],aby:[.382,.848,.086,.568],fold:[.16,.596,.07,.415,4,1],russian:[.121,.723,.111,.642],nfc:[.746,.895,.026,.208],burmese:[.483,.986,.082,.493,3,1,'l'],siberian:[.599,.913,.081,.356],devon:[.155,.882,.098,.929],birman:[.19,.734,.045,.462,3,1,'r'],tonk:[.265,.779,.102,.73],cornish:[.298,.999,.06,.719],mau:[.688,.956,.064,.299],chart:[.243,.715,.062,.486,3,1,'lr'],van:[.089,.486,.059,.471,3,1,'r'],korat:[.094,.547,.001,.497,3,1,'r'],singa:[.138,.512,.101,.448],savannah:[.152,.643,.068,.724],havana:[.187,.811,.142,.7],laperm:[.126,.908,.108,.839,3,1,'l'],lykoi:[.098,.948,.05,.827,3,1.06],burm:[.039,1.04,.041,.828,27.6,1.09,'lr'],sokoke:[.65,.949,.052,.404,3,1,'l'],kuril:[.515,.935,.063,.388,3,1,'l'],wire:[.261,.872,.083,.629],manx:[.042,.349,.135,.421,3,1,'t'],oci:[.058,.331,.04,.384,3,1,'r']};
-function headOf(A){const a=ART[A],[fx,fy,fw]=a.F,[l,r,t,c,top=3,k=1,shut='']=KOPF[A]||[fx-.47*fw,fx+.47*fw,fy*a.a-.5*fw,fy*a.a+.42*fw],w=Math.min(74/(r-l),70/(c-t))*k;return {at:[X1(50-((l+r)/2-.5)*w),X1(top-(t-a.a/2)*w),X1(w),0],shut};}
+// how far the ears of a guard stand over its frame, with the cut-paper edge of its family round them as on every other cat (owner, December 29, 2026)
+const EARUP=3;
+function headOf(A){const a=ART[A],[fx,fy,fw]=a.F,[l,r,t,c,top=3,k=1,shut='']=KOPF[A]||[fx-.47*fw,fx+.47*fw,fy*a.a-.5*fw,fy*a.a+.42*fw],w=Math.min(74/(r-l),70/(c-t))*k;return {at:[X1(50-((l+r)/2-.5)*w),X1(top-EARUP-(t-a.a/2)*w),X1(w),0],shut};}
 
 /* ---- a card on the table or in the hand ---- the button is the card itself, as in the main game. The numbers are the ones that count right now (the same sums as LOOK.mini).
    o: inst, side, hand, cost, foil, h, cls, style, attr, gd (drawn as a guard, without its match), pose ('up' a standing copy without its match) */
@@ -7512,7 +7516,7 @@ function card(d,o={}){const c=o.inst,s=o.side,live=!!(c&&s&&G),f=o.foil||(c&&c.f
   // the name is one line, or two broken where the longer line is shortest (seen on large cards only)
   const nm=cat?d.name:K.w||WORD[d.id]||String(d.name).split(' ')[0],W=nm.split(' '),wide=L=>Math.max(...L.map(nameW)),lines=(cat&&nameW(nm)>6.7?W.slice(1).map((_,i)=>[W.slice(0,i+1).join(' '),W.slice(i+1).join(' ')]):[]).sort((p,q)=>wide(p)-wide(q))[0]||[nm],z=Math.min(cat?(lines[1]?13.2:17):23,(cat?92:86)/wide(lines));
   const n=F?Math.max(1,d.r):d.r,q=hs.map(h=>h&&h.q).filter(Boolean).slice(0,3),col=(hs.find(h=>h&&h.col)||{}).col,sp=hs.find(x=>x&&x.foil==='first'&&x.sn),words=hs.flatMap(h=>modWords(h||{})),md=hs.filter(x=>x&&(x.foil||x.q||x.col)).map(x=>[x.foil||'',x.q||'',x.col||''].join('|')).join(';');
-  let art,hd=null;if(sq){hd=headOf(A);const O=a.o,I=a.i;a.i=a.I||I;a.o=grd?a.i:a.O||O;const P0=pz(A,hd.at,grd?'g':'s');a.o=O;a.i=I;const P=P0.replace('class="pz-i"',`class="pz-i${grd?' stone':''}" data-p="${A}"`);art=`<span class="sqa"><i class="sqf"></i><span class="sqg">${bgI(t+'-rays')}</span><span class="sqh${hd.shut&&' '+hd.shut.split('').map(q=>'shut-'+q).join(' ')}">${P}</span></span>`;}else if(g){const M=a.M,O=a.o,I=a.i;a.M=g.M;a.i=a.I||I;a.o=grd?a.i:a.O||O;try{art=grd?bgI(t+'-rays')+pz(A,a.M,'g').replace('class="pz-i"',`class="pz-i stone" data-p="${A}"`):withCollar(smallArt(d,F,joined),d,col);}finally{a.M=M;a.o=O;a.i=I;}}else art=withCollar(smallArt(d,F,joined),d,col);
+  let art,hd=null;if(sq){hd=headOf(A);const O=a.o,I=a.i;a.i=a.I||I;a.o=a.i;const P0=pz(A,hd.at,grd?'g':'s');a.o=O;a.i=I;const P=P0.replace('class="pz-i"',`class="pz-i${grd?' stone':''}" data-p="${A}"`);art=`<span class="sqa"><i class="sqf"></i><span class="sqg">${bgI(t+'-rays')}</span><span class="sqh${hd.shut&&' '+hd.shut.split('').map(q=>'shut-'+q).join(' ')}">${P}</span></span>`;}else if(g){const M=a.M,O=a.o,I=a.i;a.M=g.M;a.i=a.I||I;a.o=grd?a.i:a.O||O;try{art=grd?bgI(t+'-rays')+pz(A,a.M,'g').replace('class="pz-i"',`class="pz-i stone" data-p="${A}"`):withCollar(smallArt(d,F,joined),d,col);}finally{a.M=M;a.o=O;a.i=I;}}else art=withCollar(smallArt(d,F,joined),d,col);
   const tag=!c?'':grd?'Guard':c.stared?'Stared':c.fresh&&s==='you'?canChallenge(G,'you',c)?'Pounce':'New':'';
   const cls=['mc','px','r'+d.r,'t-'+t,cat?'cat':'item',F,f==='signed'?'signed':'',cat&&d.tribe==='all'?'fall':'',joined?'joined':'',tired?'tired rest':'',grd?'onguard':'',sq?'sq':'',K.al?'alt':'',o.hand?'inhand':'',up?'up':'',o.cls||''].filter(Boolean).join(' ');
   return pre(`<button class="${cls}" style="--f:var(--f-${famOf(d)});${joined?`--fj:var(--f-${joined});`:''}--z:${z.toFixed(1)};${g?g.css.slice(1)+';':''}${o.style||''}" ${o.attr||''}${md?` data-mods="${md}"`:''} data-key="${d.id}${f?'*'+f:''}"${sp?` data-sn="${sp.sn}"`:''} aria-label="${fullName(d)}${cat?`, ${FAM[d.tribe].n}, ${TN[d.sig]} ${spec}, Nerve ${nerve}, scores ${pts}`:''}${grd?', on guard':''}${tired?', tired':''}${words.length?', '+words.join(', '):''}${sp?`, number ${sp.sn} of ${SPN}`:''}">${up?'<i class="rim"></i>':''}${f==='stuck'&&o.hand?`<span class="mstk">${bgI(t+'-rays')}</span>`:''}<span class="mc-mt"></span>${sq?art:`<span class="mc-art">${art}${n>1&&!grd?sheets(n,0,K.al):''}<span class="mc-ft"></span></span><span class="mc-nm">${lines.join('<br>')}</span>`}${
@@ -8161,26 +8165,19 @@ SCENES.challenge = function (sc, e) {
   const D = fighter(e.d, r && r.win === 'd' ? 8 : 10), A = fighter(first, 9); if (!A || !D) return sc.kids(e);
   if (r) [A, D].forEach(x => { const n = x.looks.before && x.looks.before.firstElementChild; if (n) n.classList.add('oc-fxduel'); });      // the two numbers that count are struck between them: no other Specialty shows meanwhile
   const gang = ids.slice(1).map((u, i) => fighter(u, 6 - i)).filter(Boolean), all = [A, ...gang]; [...all, D].forEach(x => { if (x.gone) { x.home = { ...seat[x.uid], a: 90 }; x.lying(); } });
-  // where: beside the defender's place, a little toward the middle of the table. q: the side the challenger comes from
-  const H = D.h, S = Math.max(1.5, Math.min(1.95, 146 / H)), Z = H * S, B = r && r.win ? r.n >= 5 ? PACE.big : r.n >= 2 ? PACE.clear : PACE.small : PACE.small, d0 = seat[e.d], k = gang.length;
+  // where: the challenger comes from side q, slides past the front of the other cat's place and curves home: one line, without a stop
+  const H = D.h, S = Math.max(1.04, Math.min(1.2, 96 / H)), Z = H * S, B = r && r.win ? r.n >= 5 ? PACE.big : r.n >= 2 ? PACE.clear : PACE.small : PACE.small, d0 = seat[e.d], k = gang.length;
   const fs = fxAll('.oc-match .oc-field').map(x => x.getBoundingClientRect()), l = Math.min(...fs.map(b => b.left)), R = Math.max(...fs.map(b => b.right)), dx = A.p.x - d0.x;
-  const q = Math.abs(dx) > H * .6 ? Math.sign(dx) : d0.x < (l + R) / 2 ? 1 : -1, wide = s => Z * (.84 + (s === q ? k * .26 : 0));
-  const F = { x: Math.max(l + wide(-1), Math.min(R - wide(1), d0.x + q * Z * .4)), y: d0.y + low * Z * .3 };
-  const pose = (side, lo, a) => ({ x: F.x + side * Z * .4, y: F.y + lo * Z * .07, a: -side * a, s: S }), pa = pose(q, low, 8), pd = pose(-q, -low, e.guard ? 3 : 8);
-  // they get up. A cat let go of on top of the other only has to draw back
-  const run = t + (held ? 0 : 55), there = run + B.run, sleeps = amb && r;
-  all.forEach((x, i) => { const at = i * 45; if (!held || i) x.fly({ at: t + at, dur: 55, ease: E.out, y: x.p.y + low * H * .06, a: x.p.a + q * 5, s: x.p.s * 1.04, up: H * .04 });
-    x.fly({ at: run + at, dur: B.run, ease: E.out, ...(i ? { x: pa.x + q * Z * .26 * i, y: pa.y - Z * .035 * i, a: pa.a + q * 13 * i, s: S * .92 } : pa), up: H * .16 }); });
-  if (held) [[A.el, 13], [A.sh, 12]].forEach(([el, z]) => sc.a(el, { zIndex: [z, z] }, { at: t, dur: there - t, ease: 'linear', fill: 'backwards' }));      // it was in your hand, above the other: it stays above until it has drawn back
-  const rise = at => D.stand(at + 40).fly({ at, dur: 180, ease: E.back, easeS: E.out, ...pd, up: H * .14 }); if (!sleeps) rise(t + 60);
-  // the numbers. Helpers add theirs as they arrive
-  const ny = F.y + Z * .42, z = Z * .42, na = r && sc.trait(F.x + q * Z * .21, ny, r.t, z), nd = r && sc.trait(F.x - q * Z * .21, ny, r.t, z);
-  if (r) { na.strike(there - 40, r.a - k * CHAL.team); gang.forEach((x, i) => na.tick(there + 45 + i * 75, r.a - (k - 1 - i) * CHAL.team)); nd.strike(there + 30, r.d - (sleeps ? FD.asleep : 0)); }
-  // the stare: nothing moves but a hair
-  let go = there + B.stare + k * 60; const creep = (x, p, side, from, to) => x.fly({ at: from, dur: to - from, ease: 'linear', x: p.x - side * Z * .015, a: p.a - side * 1.5 });
-  creep(A, pa, q, there, go);
-  if (sleeps) { sc.t = go; sc.run(amb); rise(sc.t); nd.tick(sc.t + 120, r.d); go = sc.t + 330; } else creep(D, pd, -q, t + 240, go);
-  const home = (x, at) => { if (x.gone) return; x.show('after', at + (x.home.a ? 130 : 0)); x.fly({ at, dur: 250, ease: E.io, x: x.home.x, y: x.home.y, a: x.home.a, s: 1, up: 0 }).squash({ at: at + 250, k: .94, dur: 160 }); };
+  const q = Math.abs(dx) > H * .2 ? Math.sign(dx) : d0.x < (l + R) / 2 ? 1 : -1, near = Math.hypot(dx, A.p.y - d0.y) < H * .75, keep = x => Math.max(Z * .4, Math.min(innerWidth - Z * .4, x));
+  const F = { x: d0.x, y: d0.y + low * Z * .2 }, pa = { x: keep(d0.x + q * Z * .55), y: d0.y + low * Z * .3, a: -q * 5, s: S }, pb = { x: keep(d0.x - q * Z * .3), y: d0.y + low * Z * .62 };
+  let go = t;
+  if (amb) { A.fly({ at: t, dur: 170, ease: E.out, ...pa, up: H * .14 }); go = t + 200; }      // an ambush needs a cat that is just arriving
+  if (held) [[A.el, 13], [A.sh, 12]].forEach(([el, z]) => el && sc.a(el, { zIndex: [z, z] }, { at: t, dur: 120, ease: 'linear', fill: 'backwards' }));      // it was in your hand, above the other
+  // the numbers. Helpers add theirs
+  const sleeps = amb && r, ny = d0.y + H * .3, z = Math.max(30, Z * .4), nx = keep(d0.x + q * z * .62), na = r && sc.trait(nx, ny, r.t, z), nd = r && sc.trait(nx - q * z * 1.24, ny, r.t, z);
+  if (r) { na.strike(t + 10, r.a - k * CHAL.team); gang.forEach((x, i) => na.tick(t + 90 + i * 60, r.a - (k - 1 - i) * CHAL.team)); nd.strike(t + 50, r.d - (sleeps ? FD.asleep : 0)); }
+  if (sleeps) { sc.t = go; sc.run(amb); nd.tick(sc.t + 60, r.d); go = sc.t + 160; }
+  const home = (x, at) => { if (x.gone) return; x.show('after', at + (x.home.a ? 110 : 0)); x.fly({ at, dur: 210, ease: E.io, x: x.home.x, y: x.home.y, a: x.home.a, s: 1, up: 0 }); };
   const stack = () => zs.forEach((z, x) => x.over(z));       // the scenes this one plays may have put them lower
   if (!r) {   // stopped in the middle of its leap: it goes home with what it lost, and the others of the team carry on
     const c = go + 40, h = hurts.find(x => x.uid === A.uid); A.fly({ at: go, dur: 45, ease: E.out, x: pa.x + q * Z * .09, a: q * 9 }).fly({ at: c, dur: 34, ease: 'linear', x: F.x + q * Z * .3, y: pa.y - Z * .05, a: -q * 9 }); sc.t = c + 34; const y0 = A.p.y; if (amb) sc.run(amb);
@@ -8190,29 +8187,34 @@ SCENES.challenge = function (sc, e) {
     if (next) { zs.clear(); zs.set(A, 12); sc.t = on; sc.run(next); return stack(); }
     gang.forEach((x, i) => home(x, on + 40 + i * 40)); home(D, on + 60); stack(); sc.t = Math.max(sc.t, on + 200); return;
   }
-  // the slip. W: the one that wins, L: the one that loses (in a tie they pass each other, and both lose Nerve); to: the way W goes
-  const hit = go + 90, off = hit + 300, tie = !r.win, W = r.win === 'd' ? D : A, L = W === A ? D : A, to = W === A ? -q : q, up = W.p.y > L.p.y ? 1 : -1, Y = W.p.y, path = [[W.p.x, Y]]; let done = off + 40;
-  // a crouch, both of them
-  W.fly({ at: go, dur: 90, ease: E.out, a: to * 5, s: S * .97 }); L.fly({ at: go, dur: 90, ease: E.out, x: L.p.x + to * Z * .07, a: to * 7, s: S * .97 });
-  // the leap goes through the place where the winner was. A guard leaps out of its stone
-  L.freed(hit); if (tie) W.freed(hit); L.fly({ at: hit, dur: 230, ease: E.io, x: F.x - to * Z * .34, y: L.p.y + up * Z * .02, a: -to * 13, s: S * 1.02, up: H * .2 });
-  // the winner pours round it: out, past, and in behind
-  W.over(12); W.fly({ at: hit - 30, dur: 130, ease: E.in, x: F.x - to * Z * .16, y: Y + up * Z * .4, a: to * 16, s: S * .94, up: H * .1 }); path.push([W.p.x, W.p.y]);
-  W.fly({ at: hit + 100, dur: 190, ease: E.out, x: F.x + to * Z * .46, y: Y + up * Z * .06, a: -to * 5, s: S, up: H * .14 }); path.push([W.p.x, W.p.y]); sc.trail(path, hit - 20, Z, to, up);
-  // the one that missed: a wobble, and it trots home without some of its Nerve
-  const missed = (L, to) => {
-    const h = hurts.find(x => x.uid === L.uid), naps = h && sc.find(h, 'nap'), at = off + 150, dur = 300, from = L.spot(.3, .4);
-    L.fly({ at: off - 40, dur: 90, ease: E.io, a: to * 7 }).fly({ at: off + 50, dur: 100, ease: E.io, a: -to * 4 });
-    L.show('after', at + (L.home.a ? 130 : 0)); L.fly({ at, dur, ease: E.io, x: L.home.x, y: L.home.y, a: L.home.a, s: 1, up: 0 }).squash({ at: at + dur, k: .95, dur: 160 });
-    const gone = sc.loss(r.n, from, L.spot(.3, .4), { at: off, go: at, dur, ease: E.io, stay: naps ? 120 : B.stay, size: Math.max(32, H * .4) }); if (naps) done = Math.max(done, gone);
-  };
-  missed(L, to); if (tie) missed(W, -to); else { W.fly({ at: off + 20, dur: 110, ease: E.io, a: to * 4 }); home(W, off + 160); }
+  // the slip. pass: when it is in front of the other cat; off: when it is past it and the loss shows
+  go += k * 60; const dur = 480, pass = go + 170, off = go + 325, tie = !r.win, W = r.win === 'd' ? D : A, L = W === A ? D : A;
+  const run = A.glide({ at: go, dur, pts: [...(near || amb ? [] : [[pa.x, pa.y]]), [F.x, d0.y + low * Z * .42], [pb.x, pb.y], [A.home.x, A.home.y]], a: A.gone ? 0 : A.home.a, lean: -q * 7, s: S, up: H * .16 });
+  if (!A.gone) A.show('after', go + dur * (A.home.a ? .8 : .62)); if (W === A) A.over(12); else D.over(12);
+  if (L === D || tie) D.freed(pass); if (L === A || tie) A.freed(pass);
+  // the other cat: beaten, it tips a little and settles; the winner leans out of the way, once
+  D.fly({ at: pass - 90, dur: 130, ease: E.out, ...(W === D ? { x: D.p.x + q * H * .1, y: D.p.y - low * H * .12, a: D.p.a + q * 6 } : { a: D.p.a - q * 6 }), up: H * .05 }); home(D, off + 40);
+  // the loss stays on its cat
+  let done = off + 40; const lose = X => {
+    const h = hurts.find(x => x.uid === X.uid), naps = h && sc.find(h, 'nap'), size = Math.max(30, H * .4), stay = naps ? 100 : B.stay;
+    if (X === A) { const w = (off - go) / dur, P = Array.from({ length: 13 }, (_, i) => A.spot(.3, .4, run(w + (1 - w) * i / 12))); const gone = sc.loss(r.n, P[0], P[12], { at: off, dur: go + dur - off, stay, size, path: P.map(p => `${p.x}px ${p.y}px`) }); if (naps) done = Math.max(done, gone); }
+    else { const p = X.gone ? X.spot(.3, .4) : X.spot(.3, .4, { x: X.home.x, y: X.home.y, a: X.home.a || 0, s: 1 }), gone = sc.loss(r.n, p, p, { at: off, stay: stay + 160, size }); if (naps) done = Math.max(done, gone); } };
+  lose(L); if (tie) lose(W);
   // the numbers: the larger one lifts, the other tips over and slides off
-  const more = W === A ? na : nd, less = more === na ? nd : na; less.tip(hit + 120, -to); if (tie) more.tip(hit + 120, to); else more.lift(hit + 60, off + 300);
-  // the others of the team only stand in the way, and step back
-  gang.forEach((x, i) => { x.fly({ at: hit, dur: 180, ease: E.io, x: x.p.x - q * Z * .07, a: x.p.a - q * 5 }); home(x, off + 150 + i * 50); });
+  const more = W === A ? na : nd, less = more === na ? nd : na; less.tip(off, less === na ? q : -q); if (tie) more.tip(off, more === na ? q : -q); else more.lift(off - 20, off + 190);
+  // the others of the team only lean in
+  gang.forEach((x, i) => { x.fly({ at: t + i * 40, dur: 130, ease: E.out, y: x.p.y - low * H * .08, a: x.p.a - q * 3, up: H * .05 }); home(x, off + i * 40); });
   // what came of it
-  sc.src = { x: W.p.x, y: W.p.y }; sc.t = done; hurts.forEach(x => x.uid === L.uid || tie ? sc.kids(x) : sc.run(x)); e.kids.filter(x => x.k !== 'hurt' && x !== amb).forEach(x => sc.run(x)); sc.src = null; stack(); sc.t = Math.max(sc.t, off + 300);
+  sc.src = { x: W.p.x, y: W.p.y }; sc.t = done; hurts.forEach(x => x.uid === L.uid || tie ? sc.kids(x) : sc.run(x)); e.kids.filter(x => x.k !== 'hurt' && x !== amb).forEach(x => sc.run(x)); sc.src = null; stack(); sc.t = Math.max(sc.t, off + 200);
+};
+// One smooth line through a few places, slow at both ends and quick in the middle. a: the angle it ends at, lean: how far it leans on the way. Gives back where it is at any part of the way
+Actor.prototype.glide = function ({ at, dur, pts, a = 0, lean = 0, s = 1, up = 0 }) {
+  if (!this.sh) this.fly({ at, dur: 1 }); const p = { ...this.p }, u0 = this.up || 0, V = [[p.x, p.y], ...pts], n = V.length - 1, D = [0]; for (let i = 0; i < n; i++) D.push(D[i] + Math.max(1, Math.hypot(V[i + 1][0] - V[i][0], V[i + 1][1] - V[i][1])));
+  const ease = w => w < .5 ? 2 * w * w : 1 - 2 * (1 - w) * (1 - w), soft = w => { w = Math.max(0, Math.min(1, w)); return w * w * (3 - 2 * w); }, T = i => { const x = Math.max(0, i - 1), y = Math.min(n, i + 1); return [0, 1].map(c => (V[y][c] - V[x][c]) / (D[y] - D[x])); }, M = V.map((_, i) => i && i < n ? T(i) : [0, 1].map(c => i ? (V[n][c] - V[n - 1][c]) / (D[n] - D[n - 1]) : (V[1][c] - V[0][c]) / D[1]));
+  const where = w => { const d = ease(w) * D[n]; let i = 0; while (i < n - 1 && d > D[i + 1]) i++; const h = D[i + 1] - D[i], x = (d - D[i]) / h, x2 = x * x, x3 = x2 * x, lift = soft(w / .3) * soft((1 - w) / .35), at = c => (2 * x3 - 3 * x2 + 1) * V[i][c] + (x3 - 2 * x2 + x) * h * M[i][c] + (3 * x2 - 2 * x3) * V[i + 1][c] + (x3 - x2) * h * M[i + 1][c];
+    const e = soft((w - .62) / .38); return { x: at(0), y: at(1), a: p.a + (a - p.a) * e + lean * lift, s: p.s + (1 - p.s) * soft(w / .3) + (s - 1) * lift, up: u0 * (1 - soft(w / .3)) + up * lift }; };
+  const K = Array.from({ length: 25 }, (_, i) => where(i / 24)), o = { at, dur, ease: 'linear', fill: 'forwards' }, sc = this.sc, pic = (el, f) => { sc.a(el, { translate: K.map(k => `${k.x + f * k.up * .55}px ${k.y + f * k.up}px`) }, o); sc.a(el, { rotate: K.map(k => k.a + 'deg') }, o); sc.a(el, { scale: K.map(k => k.s) }, o); };
+  pic(this.el, 0); pic(this.sh, 1); this.up = 0; this.p = { x: V[n][0], y: V[n][1], a, s: 1 }; return where;
 };
 Scene.prototype.picked = function (u, z) { const w = this.was.c[u], up = w && !w.held && !this.acts[u] && w.node.matches('.oc-field.oc-you .oc-sel:not(.oc-tired)'), A = this.actor(u, z); if (A && up) { A.p.s = PICK; A.el.style.scale = PICK; A.up = A.h * .07; } if (A && z) A.over(z); return A; };
 Actor.prototype.over = function (z) { z = Math.max(z, +this.el.style.zIndex || 0); this.el.style.zIndex = z; if (this.sh) this.sh.style.zIndex = z - 1; return this; };
@@ -8260,9 +8262,9 @@ Scene.prototype.trait = function (x, y, i, z) {
     tip(at, s) { sc.a(box, { translate: ['0 0', `${s * z * .2}px ${z * .1}px`, `${s * z * .5}px ${z * .9}px`], rotate: ['0deg', s * 14 + 'deg', s * 40 + 'deg'], opacity: [1, 1, 0], offset: [0, .5, 1] }, { at, dur: 320, ease: 'ease-in', fill: 'forwards' }); }
   }; return T;
 };
-Scene.prototype.loss = function (n, p, q, { at, go = at, dur = 0, ease = THROW, stay = 220, size = 40, z = 30 }) {
+Scene.prototype.loss = function (n, p, q, { at, go = at, dur = 0, ease = THROW, stay = 220, size = 40, z = 30, path }) {
   const e = this.el('oc-fxt', q.x, q.y, `<b data-t="−${n}">−${n}</b>`, `--z:${size};--to:#5A49C4;z-index:${z}`), b = e.firstChild, out = go + Math.max(dur, 100) + stay;      // go: when it sets off
-  if (dur) this.a(e, { translate: [`${p.x}px ${p.y}px`, `${q.x}px ${q.y}px`] }, { at: go, dur, ease });
+  if (dur) this.a(e, { translate: path || [`${p.x}px ${p.y}px`, `${q.x}px ${q.y}px`] }, { at: go, dur, ease: path ? 'linear' : ease });
   this.a(b, { opacity: [0, 1] }, { at, dur: 1, ease: 'steps(1,end)' }); this.a(b, { scale: [1.9, .92, 1.05, 1], rotate: ['-15deg', '-4.4deg', '-4.4deg', '-4.4deg'], offset: [0, .5, .75, 1] }, { at, dur: 150, ease: E.out });
   if (dur) this.a(b, { scale: [1, 1.34, .94, 1], offset: [0, .3, .7, 1] }, { at: go + dur, dur: 130, ease: 'ease-out', fill: 'none' });
   this.a(b, { translate: ['0 0', `${size * .1}px ${-size * .5}px`], rotate: ['-4.4deg', '9deg'], scale: [1, 1.14] }, { at: out, dur: 75, ease: 'ease-in', fill: 'forwards' }); this.a(b, { opacity: [1, 0] }, { at: out + 75, dur: 1, ease: 'steps(1,end)', fill: 'forwards' });
