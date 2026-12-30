@@ -3772,6 +3772,12 @@ html body .wrap .mt .mpan .paws .paw:not(#z#z){flex:none!important;width:16px!im
 .mt .oc-mc.oc-px.oc-ptsbdg .oc-mc-pt.oc-d2{font-size:calc(var(--oc-mu)*21)}
 .mt .oc-mc.oc-px.oc-ptsbdg .oc-mc-pt.oc-d3{font-size:calc(var(--oc-mu)*16.5)}
 .mt .oc-mc.oc-px.oc-ptsbdg .oc-mc-pt.oc-d4{font-size:calc(var(--oc-mu)*12.5)}
+
+/* the details of a boss with a long name */
+.itip.mbln .ih{grid-template-columns:minmax(0,1fr) auto!important}.itip.mbln .ih>.muted{grid-row:2;grid-column:1/-1}.itip.mbln .ih>button{grid-row:1;grid-column:2}
+/* The Beast of Bodmin: a cat of the hand that lies face down. The back is the one of the deck beside it; only the cost stands on it. */
+.mt .oc-mc.oc-fdn{background:none}
+.mt .oc-fdn .oc-fdb{position:absolute;inset:0;box-sizing:border-box;border-radius:calc(var(--w,60px)*.06);border:2px solid #F6EAD0;background:var(--pawbk2,var(--pawbk))}
 /* ================= Motion outside the match =================
    How things look while they move. What moves, and when, is in legends-motion.js. */
 
@@ -4954,8 +4960,8 @@ function comboPay(F){const me=G.you,last=F.turn>=F.turns;combosNow(F).forEach(c=
   if(k==='temple+odd'&&!F.rn.omen){F.rn.omen=1;say(G,`${c.n}: the next shop offers one more card.`);}
   if(k==='hearth+way'&&!last){F.seaNext=1;say(G,`${c.n}: your first cat next turn costs 2 Energy less.`);}
   if(k==='way+wild'){const gs=G.riv.table.filter(x=>!x.hidden);if(gs.length){say(G,`${c.n}: every guard cat loses 1 Nerve.`);gs.forEach(t=>fluster(G,'riv',t,1));}}
-  if(k==='way+odd'){F.swaps=(F.swaps|0)+1;say(G,`${c.n}: 1 more discard for the rest of this match.`);}
-  if(k==='wild+odd'){const h=me.hand.concat(me.deck).find(x=>CARD[x.id].type==='cat'&&!x.foil);if(h){h.foil='gold';h.tmp=true;h.gfx=true;say(G,`${c.n}: your ${CARD[h.id].name} turns Gold for this match.`);}}});}
+  if(k==='way+odd'&&F.bd.rule!=='bigears'){F.swaps=(F.swaps|0)+1;say(G,`${c.n}: 1 more discard for the rest of this match.`);}
+  if(k==='wild+odd'){const h=me.hand.concat(me.deck).find(x=>CARD[x.id].type==='cat'&&!x.foil&&!facedown(x));if(h){h.foil='gold';h.tmp=true;h.gfx=true;say(G,`${c.n}: your ${CARD[h.id].name} turns Gold for this match.`);}}});}
 // Gift markers shown while you play: a family appears once you are one cat short of its gift, fills in when the cats
 // on your table are enough, and gets a tick when it has fired this turn.
 // done: fired by the cats that have schemed. on: fires if every cat on your table schemes. alt: it could fire, but your
@@ -5458,6 +5464,11 @@ const RULES={
  lynx:{f:0.9,b:'The Lynx',face:'siberian',lore:'In the old bestiaries the lynx could see straight through walls.',n:'Seen through',t:'The family you have most cats of in your deck scores half Points, and so do every-family cats, which belong to it too. Purr and flat bonuses are not touched.',min:4,blocks:()=>''},
  onza:{f:0.9,b:'The Onza',face:'aby',lore:'A lean wild cat of the Sierra Madre, talked of for centuries and never caught.',n:'Never the same way twice',t:'Turns that score the pattern you have scored most often this run score half.',min:4,blocks:()=>''},
  chimera:{f:0.95,b:'The Chimera',face:'wire',lore:'Part lion, part goat, part snake.',n:'Three in one',t:'It always has three guards.',min:3,blocks:()=>''},
+ // Four for the early rounds (owner, 29 December 2026: "All four").
+ bigears:{f:0.95,b:'Big Ears',face:'sphynx',lore:'The demon cat of a dark Highland ceremony that, once begun, went on for four days and nights.',n:'No turning back',t:'You cannot discard.',blocks:()=>''},
+ quest:{f:1.2,b:'The Questing Beast',face:'bengal',lore:'Snake’s head, leopard’s body, lion’s haunches. King Pellinore hunted it for years and never caught it.',n:'The long chase',t:'Its target is much higher.',blocks:()=>''},
+ bodmin:{f:1.05,b:'The Beast of Bodmin',face:'coon',lore:'A black cat seen again and again on a Cornish moor. In 1995 the government went looking and found no proof.',n:'Only a glimpse',t:'Each turn, up to two cats in your hand are face down. You see only what they cost.',min:2,blocks:()=>''},
+ vampire:{f:1.05,b:'The Vampire Cat',face:'kuril',lore:'In the tale from Nabeshima it took the shape of a prince’s favorite and drained him every night while his guards slept.',n:'Drained in the night',t:'Cats that schemed last turn score half Points this turn. Purr and flat bonuses are not touched.',min:2,blocks:()=>''},
  final:{b:'The Nemean Lion',face:'kuril',lore:'The lion whose hide nothing could pierce.',n:'Hide like iron',t:'Its guards have 3 more Nerve, and your tricks cannot touch them.',min:7,hard:1,blocks:()=>''},
  gate:{f:1.15,b:'The Guardian Lions',face:'chart',lore:'The pair of stone lions that sit on either side of a temple gate.',n:'The gate stays shut',t:'Its guards take no toll. Instead, while one is on guard, none of your cats can scheme.',min:7,hard:1,blocks:()=>''},
  tarasque:{b:'The Tarasque',face:'sokoke',lore:'A beast of Provence with a lion’s head and a turtle’s shell, tamed in the end by gentleness.',n:'Shell like a fortress',t:'No single turn can add more than half of its target to your score.',min:7,hard:1,blocks:()=>''}};
@@ -5470,6 +5481,12 @@ const HUSHCHANCE=1/3;
 const starterFam=RN=>topFam((STARTERS[RN&&RN.starter]||STARTERS.house).deck);
 const topFam=deck=>{const n={};(deck||[]).forEach(k=>{const c=CARD[pk(k).id];if(c.type==='cat'&&c.tribe!=='all')n[c.tribe]=(n[c.tribe]||0)+1;});return WORDER.slice().sort((a,b)=>(n[b]||0)-(n[a]||0))[0];};
 const lynxHit=(F,c)=>F.bd.rule==='lynx'&&(def(c).tribe===F.lynx||def(c).tribe==='all');
+// The Vampire Cat: the cats that schemed on the turn before (F.who0) score half. A stack is one cat.
+const vampHit=(F,c)=>!!F&&F.bd.rule==='vampire'&&(F.who0||[]).includes(c.uid),halfHit=(F,c)=>lynxHit(F,c)||vampHit(F,c);
+// The Beast of Bodmin: h.fd marks a card of the hand that lies face down. facedown(h): is it hidden right now? (Loophole turns them all over.)
+const GLIMPSE=2,facedown=h=>!!(h&&h.fd&&CF&&CF.bd.rule==='bodmin');
+// A face-down cat cannot be stacked on purpose, and nothing on the screen may say that a copy of it is on the table.
+const copiesOf=h=>facedown(h)?[]:copies(G,'you',h.id);
 Object.defineProperty(RULES,'ovinnik',{value:RULES.cactus,enumerable:false});   // a run saved while this boss was briefly called the Ovinnik still loads
 function bossBoard(id,r){
   const bd=genBoard(r,2,id==='chimera'?3:null);
@@ -5582,15 +5599,15 @@ const CHS=[
  {id:'small',n:'Small Cats Only',face:'singa',starter:'big',tf:1,t:'Forty small cats, and no room for a big one.',r:['Cats that cost more than 2 Energy cannot be played, and none are offered.','1 discard a match.','You start with 40 cards: small cats from every family and six tricks.'],
   deck:['dsh','dsh','dsh','dsh','dlh','dlh','dlh','singa','singa','singa','siam','siam','siam','siam','burmese','burmese','burmese','exotic','exotic','exotic','exotic','sphynx','sphynx','sphynx','devon','devon','cornish','cornish','russian','russian','russian','ocicat','ocicat','ocicat','laser','wand','catnip','cream','cream','lap'],L:{maxcost:2,swaps:1,nolegs:['benin','tepe']}},
  {id:'committee',n:'The Committee',face:'chart',starter:'big',tf:1,t:'Five legendary cats have already sat down, and nobody asked you.',r:['Larry, Dewey Readmore Books, Tomcat Murr, Simon and Scarlett are in your row for the whole run. None can be let go and no others are offered.','No discards.'],
-  legs:['larry','dewey','murr','simon','scarlett'],L:{noleg:1,swaps:0,notoys:['tree','ext']}},
+  legs:['larry','dewey','murr','simon','scarlett'],L:{noleg:1,swaps:0,notoys:['tree','ext'],norule:['bigears']}},
  {id:'famous',n:'Nobody Famous',face:'dlh',starter:'wildbig',tf:1,t:'No legends. Just cats, and what you find in the Toy Drawer.',r:['No legendary cats at all, for the whole run.','You start with a Scratching Post, a Window Perch and the Wild Country deck.'],toys:['post','perch'],L:{noleg:1,notoys:['tree','ext']}},
  {id:'night',n:'The Night Shift',face:'chart',starter:'big',tf:.8,t:'Nothing gets past them until they are off duty.',r:['Every match has guards. They take no toll, but while one is on guard none of your cats can scheme.','You start with a Wind-up Mouse: your first challenge each turn does not tire the cat.'],toys:['mouse'],L:{gate:1,norule:['gate','chimera','tatzel','final']}},
  {id:'herd',n:'Herding Cats',face:'devon',starter:'big',tf:1,t:'The one run where nobody should match.',r:['Patterns multiply nothing.','Strays, a group that fits no pattern, multiply Purr by 2, and by 0.5 more for each house you have beaten.','No Rehearsal packs and no pattern legends.'],L:{stray:2,strayUp:.5,norule:['onza']}},
  {id:'mice',n:'Church Mice',face:'cornish',starter:'oddbig',tf:.4,t:'Winning pays nothing. Curious cats still find things.',r:['Winning a match gives no treats, however well it went.','Schrödinger’s Cat stays in your row: a Curious Coat bond turns up 1 more treat. It cannot be let go.','You start with the Curiosity Shop deck.'],legs:['schro'],L:{nopay:1}},
  {id:'paw',n:'One Paw at a Time',face:'savannah',starter:'wildbig',tf:1,t:'Everyone else watches.',r:['Only one cat may scheme each turn. If something wakes that same cat, it may scheme again.','Delilah stays in your row: a Lone Hunter turn has ×3 Purr. It cannot be let go.','You start with the Wild Country deck.'],
   legs:['delilah'],L:{cap:1,norule:['demon','onza'],nolegs:['freyja','splinter','lincoln','apedemak','scarlett','allball','jock','humphrey','kuniyoshi','twain','socks','calico','larry','mike','merlin','cafe','grain','arcturus','wain','gayer','stewie']}},
- {id:'stay',n:'Nobody Stays',face:'laperm',starter:'templebig',tf:.3,t:'They came, they schemed, they went home.',r:['At the end of every turn all your cats leave the table. They go to your discard pile, not for a nap.','You start with the Temple Bells deck.'],L:{leave:1,norule:['yule'],nolegs:['unrinji','simon']}},
- {id:'evening',n:'One Evening',face:'burm',starter:'big',tf:.3,t:'No second chances, and no second turn.',r:['Every match is one turn long.','You have 7 Energy and 9 cards for it, and 3 discards.','Nothing that adds a turn is offered.'],L:{turns:1,e0:7,hand:9,norule:['sith','yule','nunda','cactus','tarasque','giant','bakeneko','nodraw'],nolegs:['felicette','mayajag','king','puff','matagot','larry','unrinji','haenang','cafe'],notoys:['wind','helping']}},
+ {id:'stay',n:'Nobody Stays',face:'laperm',starter:'templebig',tf:.3,t:'They came, they schemed, they went home.',r:['At the end of every turn all your cats leave the table. They go to your discard pile, not for a nap.','You start with the Temple Bells deck.'],L:{leave:1,norule:['yule','vampire'],nolegs:['unrinji','simon']}},
+ {id:'evening',n:'One Evening',face:'burm',starter:'big',tf:.3,t:'No second chances, and no second turn.',r:['Every match is one turn long.','You have 7 Energy and 9 cards for it, and 3 discards.','Nothing that adds a turn is offered.'],L:{turns:1,e0:7,hand:9,norule:['sith','yule','nunda','cactus','tarasque','giant','bakeneko','nodraw','vampire'],nolegs:['felicette','mayajag','king','puff','matagot','larry','unrinji','haenang','cafe'],notoys:['wind','helping']}},
  {id:'doors',n:'Every Door a Monster',face:'lykoi',starter:'big',tf:1,t:'All twenty-seven of them.',r:['Every match has a boss’s rule, not only the last of each house.','2 hearts.'],L:{every:1,lives:2}}];
 const CHBY={};CHS.forEach((c,i)=>{c.i=i;CHBY[c.id]=c;});
 function newChal(id){const C=CHBY[id];let RN;CHMAKE=C;try{RN=newRun(C.starter,0);}finally{CHMAKE=null;}
@@ -5641,7 +5658,7 @@ function toyUse(RN,F,id){const T=TREATS[id];if(!T||T.kind!=='use'||toyN(RN,id)<1
   if(id==='dinner'&&!G.riv.table.length)return'There are no guard cats on the table.';
   if(id==='catnap'&&!G.you.table.some(c=>c.tired))return'None of your cats are tired.';
   const t=RN.toys.find(x=>x.id===id);t.n--;RN.toys=RN.toys.filter(x=>x.n>0);(RN.active.used=RN.active.used||[]).push(id);CF=F;
-  if(id==='loophole'){say(G,`Loophole: ${RULES[F.bd.rule].n} is switched off for this match${F.bd.hush?', and your legendary cats wake up':''}.`);if(F.bd.rule==='sith'){F.turns++;F.last=F.turn>=F.turns;GUARDWALL=wallOn(F);}F.bd={...F.bd,rule:null,loop:1,hush:null};F.asleep=[];LEGS=RN.legs||[];}
+  if(id==='loophole'){say(G,`Loophole: ${RULES[F.bd.rule].n} is switched off for this match${F.bd.hush?', and your legendary cats wake up':''}.`);if(F.bd.rule==='sith'){F.turns++;F.last=F.turn>=F.turns;GUARDWALL=wallOn(F);}if(F.bd.rule==='bigears')F.swaps=swapsOf(RN)+(F.disc0||0);F.bd={...F.bd,rule:null,loop:1,hush:null};F.asleep=[];LEGS=RN.legs||[];}
   if(id==='wind'){F.turns++;F.last=F.turn>=F.turns;GUARDWALL=wallOn(F);say(G,`Second Wind: this match now has ${F.turns} turns.`);}
   if(id==='dinner'){say(G,'Dinner Bell: every guard cat runs home.');G.riv.table=[];}
   if(id==='catnap'){G.you.table.forEach(c=>{c.tired=false;});say(G,'Catnap: all your cats are ready again.');}
@@ -5652,7 +5669,7 @@ function youStart(F){
   if(F.bd.shapes&&!F.bd.loop){const id=F.bd.shapes[(F.turn-1)%F.bd.shapes.length];F.bd={...F.bd,rule:id};say(G,`The Bakeneko takes the shape of ${RULES[id].b}. ${RULES[id].n}: ${RULES[id].t}`);}
   // Guards take a toll; only the Guardian Lions' guards stop scheming (wallOn).
   F.last=F.turn>=F.turns;GUARDWALL=wallOn(F);
-  F.pile=0;F.purr=1;F.tfeed=[];if(F.sanct){F.purr+=F.sanct;feed(F,'Sanctuary',`+${F.sanct} Purr`);say(G,`Sanctuary: you start this turn with +${F.sanct} Purr.`);F.sanct=0;}F.sea=F.seaNext|0;F.seaNext=0;F.twin=0;F.wpts=0;F.tsch=0;F.ttrick=0;F.tarr=0;F.schemed=[];F.who=[];F.whoc=[];F.whos=[];F.used={};if(F.turn===1||F.swaps==null)F.swaps=swapsOf(F.rn)+(F.disc0||0);F.played=0;
+  F.pile=0;F.purr=1;F.tfeed=[];if(F.sanct){F.purr+=F.sanct;feed(F,'Sanctuary',`+${F.sanct} Purr`);say(G,`Sanctuary: you start this turn with +${F.sanct} Purr.`);F.sanct=0;}F.sea=F.seaNext|0;F.seaNext=0;F.twin=0;F.wpts=0;F.tsch=0;F.ttrick=0;F.tarr=0;F.schemed=[];F.who0=F.who||[];F.who=[];F.whoc=[];F.whos=[];F.used={};if(F.turn===1||F.swaps==null)F.swaps=F.bd.rule==='bigears'?0:swapsOf(F.rn)+(F.disc0||0);F.played=0;
   const eb=Math.max(1,Math.min(e0Of(F.rn)-1+F.turn,MAXE)-(F.bd.rule==='lowe'||F.bd.rule==='nostack'?1:0)),ex=[[me.table.some(c=>def(c).k==='home')?1:0,'Homebody'],[bx('post'),'Scratching Post'],[buff('helping')?1:0,'Extra Helping'],[buff('snack')&&F.turn===1?1:0,'Snack'],[F.carry||0,'kept from last turn'],[F.warm|0,'Warm hearth'],[F.hardy|0,'Hardy'],[F.turn===1&&reunOn(F.rn,'tale')?1:0,'An old story'],[F.eggE|0,'Five of a kind']].filter(x=>x[0]);F.warm=0;F.eggE=0;F.hardy=0;
   me.energy=eb+ex.reduce((n,x)=>n+x[0],0);F.trp={};
   const kept=F.carry||0;F.carry=0;me.oddUsed=false;me.stacked=false;me.schemes=0;me.cutUsed=false;
@@ -5663,6 +5680,7 @@ function youStart(F){
   nextWave(F);
   // Every turn starts with a full hand of HANDN cards (owner's rule, 18 December 2026): cards you kept stay, and you draw back up to HANDN.
   // The Kasha makes that 2 fewer; the Troll Cat gives 9 at the start and no new hand after. Things that add cards to a starting hand add to the first turn only. Never more than 9 in hand.
+  const seen0=new Set(me.hand);
   {const hn=handOf(F.rn)-(F.bd.rule==='hand3'?2:0);
    if(F.turn===1){for(let i=(F.bd.rule==='nodraw'?9:hn)+(F.hand0||0)+(SD(F.rn).hand||0)+(buff('bowl')?2:0)+2*bx('bed')+(buff('six')?1:0);i>0;i--)if(!drawOne(F))break;}
    else if(F.bd.rule!=='nodraw'){while(me.hand.length<hn&&drawOne(F));for(let i=F.xdraw|0;i>0;i--)if(!drawOne(F))break;}F.xdraw=0;}
@@ -5672,6 +5690,8 @@ function youStart(F){
   if(F.turn===1&&leg('myobu')&&!me.hand.some(h=>h.foil==='holo')){const cats=me.hand.filter(h=>CARD[h.id].type==='cat'),di=me.deck.findIndex(h=>h.foil==='holo');
     if(di>=0&&me.hand.length){const out=me.hand.splice(rnd(me.hand.length),1)[0],inn=me.deck.splice(di,1)[0];me.deck.splice(rnd(me.deck.length+1),0,out);me.hand.push(inn);say(G,`Myobu no Otodo: your Holo ${CARD[inn.id].name} is in your opening hand.`);}
     else{const h=cats.find(x=>!x.foil)||cats[0];if(h){h.foil='holo';h.tmp=true;say(G,`Myobu no Otodo: your ${CARD[h.id].name} turns Holo for this match.`);}}}
+  // Two cats of the hand lie face down: those that already did, then cats that came with this hand (one you have seen is never turned over).
+  if(F.bd.rule==='bodmin')shuffle(me.hand.filter(h=>!seen0.has(h)&&CARD[h.id].type==='cat')).slice(0,Math.max(0,GLIMPSE-me.hand.filter(h=>h.fd).length)).forEach(h=>{h.fd=1;});
   if(G.riv.table.some(isGuard))say(G,wallOn(F)?(F.bd.rule==='gate'?'The gate stays shut: while a guard is on guard, none of your cats can scheme.':'While a guard is on guard, none of your cats can scheme.'):tollN()?`Guards on duty: they keep ${tollPct()}% of this turn’s score. Beat a guard in a challenge and its toll is gone.`:'Under the Radar: the guard takes no toll.');
   F.emax=Math.max(F.emax||0,me.energy);say(G,`Turn ${F.turn} of ${F.turns}. You have ${me.energy} Energy${ex.length?` (${eb} for turn ${F.turn}${ex.map(x=>`, +${x[0]} ${x[1]}`).join('')})`:''}.`);
   legPay(F,legAsk(F,'turn'));if(buff('perch'))legPay(F,[{n:'Window Perch',r:{purr:2*bx('perch')}}]);legShift(F);
@@ -5701,6 +5721,7 @@ function tidy(F){tidy0(F);autoWin(F);}
 // Several cats scheming together all get their turn before the match can end, so the whole group and its pattern count.
 function together(F,fn){const was=F.ending;F.ending=1;let r;try{r=fn();}finally{F.ending=was;}autoWin(F);return r;}
 function tidy0(F){
+  [G.you.deck,F.discard,...G.you.table.map(c=>c.stack)].forEach(L=>L.forEach(h=>{if(h.fd)delete h.fd;}));   // a card that has left the hand is face up again
   settle(G);drain(F,'Ability');seat(F);const me=G.you;me.table.forEach(c=>{if(c.born==null)c.born=F.turn;});eggTable(F);
   // Here a cat can scheme and challenge on the turn it arrives (except against the Yule Cat).
   if(F.bd.rule!=='yule'||F.last)me.table.forEach(c=>{c.fresh=false;});
@@ -5731,7 +5752,7 @@ const chBlock=(F,h)=>{const m=chL(F.rn).maxcost,d=CARD[h.id];return m&&d.type===
 SCHEMEBAR=c=>{const k=CF&&chL(CF.rn).cap;if(!k||!G||!G.you.table.includes(c))return false;const w=new Set(CF.who||[]);return w.size>=k&&!w.has(c.uid);};
 // Can this hand card go anywhere at all, Energy aside? A cat needs a free place or a copy to stack on (owner, 24 December 2026: grey when all five places are full).
 const noPlace=(F,h)=>{const d=CARD[h.id];if(d.type!=='cat')return !!blocked(F,h,false);
-  return (G.you.table.length>=openSeats(F)||!!blocked(F,h,false))&&!(copies(G,'you',h.id).length&&!blocked(F,h,true));};
+  return (G.you.table.length>=openSeats(F)||!!blocked(F,h,false))&&!(copiesOf(h).length&&!blocked(F,h,true));};
 const blocked=(F,h,st)=>{const r=ruleOf(F),b=chBlock(F,h);return b?b:r?r.blocks(CARD[h.id],st,F):'';};
 const bossOf=h=>BOARDS.find(b=>b.house===h&&b.boss),MINDECK=8;
 // Playing a trick: counted, then the legendaries that care about tricks have their say.
@@ -5780,7 +5801,7 @@ function fGuard(){}
 // in its stack, and your legendaries. base: the card Points the scheme itself is about to score.
 const trainKey=(F,d)=>{const t=(F.rn&&F.rn.train)||{};return d.tribe==='all'?(Object.keys(t).sort((a,b)=>t[b]-t[a])[0]||'all'):d.tribe;};
 const trainOf=(F,d)=>{const t=(F.rn&&F.rn.train)||{};return d.tribe==='all'?Math.max(0,...Object.values(t)):t[d.tribe]||0;};
-function schemeExtra(F,c){const d=def(c),base=Math.ceil(schemePts(G,'you',c,true)/(lynxHit(F,c)?2:1)),rs=[],L=trainOf(F,d);
+function schemeExtra(F,c){const d=def(c),base=Math.ceil(schemePts(G,'you',c,true)/(halfHit(F,c)?2:1)),rs=[],L=trainOf(F,d);
   // Training: the cat's own Points count once more for each level, and the family's first scheme each turn gives +1 Purr a level.
   if(L){const key=trainKey(F,d),first=!(F.trp||{})[key];rs.push({n:`Training (level ${L})`,r:{p:base*L,...(first?{purr:TRAINPURR*L,tr:key}:{})}});}
   const k=(f,r)=>{const n=nFin(c,f);for(let i=0;i<n;i++)rs.push({n:ED[f].n,r});};
@@ -5793,7 +5814,7 @@ function fScheme(F,uid){const c=G.you.table.find(x=>x.uid===uid);if(F.state!=='p
   if(!canScheme(G,'you',c))return SCHEMEBAR(c)?`${chOf(F.rn).n}: only one cat may scheme each turn.`:c.tired?'That cat is tired.':c.fresh?'No new clothes: a cat cannot scheme on the turn it arrives in this match.':'That cat cannot scheme this turn.';
   drain(F);
   if(F.bd.rule==='demon'&&F.tsch===0){c.tired=true;G.you.schemes=(G.you.schemes||0)+1;say(G,`${cap(cn('you',c))} schemes, but the Demon Cat looms over it and it scores nothing.`);}
-  else{const rs=schemeExtra(F,c),p0=F.pile;scheme(G,'you',c,0);drain(F);if(lynxHit(F,c)&&F.pile>p0){F.pile-=Math.floor((F.pile-p0)/2);say(G,`Seen through: your ${FAM[F.lynx].n} cats score half Points.`);}if(F.pile>p0)feed(F,def(c).name,`+${fmt(F.pile-p0)} Points`,'cat',F.pile-p0);
+  else{const rs=schemeExtra(F,c),p0=F.pile;scheme(G,'you',c,0);drain(F);if(halfHit(F,c)&&F.pile>p0){F.pile-=Math.floor((F.pile-p0)/2);say(G,vampHit(F,c)?`Drained in the night: your ${def(c).name} schemed last turn and scores half Points.`:`Seen through: your ${FAM[F.lynx].n} cats score half Points.`);}if(F.pile>p0)feed(F,def(c).name,`+${fmt(F.pile-p0)} Points`,'cat',F.pile-p0);
     // Saucer of Cream: the Points this scheme added (the cat's own and its bonuses) count again. Purr multipliers are paid after.
     const xs=rs.filter(x=>x.r.x);legPay(F,rs.filter(x=>!x.r.x));if(c.cream&&F.pile>p0){const ex=(F.pile-p0)*c.cream;F.pile+=ex;feed(F,'Saucer of Cream',`+${fmt(ex)} Points`);say(G,`Saucer of Cream: +${fmt(ex)} Points.`);}legPay(F,xs);if(famJ(c)==='wild'&&F.pile>p0)F.wpts=(F.wpts|0)+(F.pile-p0);}
   F.tsch++;F.nsch++;F.schemed.push(famJ(c));F.who.push(c.uid);(F.whoc=F.whoc||[]).push(def(c).cost);(F.whos=F.whos||[]).push(def(c).sig);
@@ -5807,6 +5828,7 @@ function schemeAll(F){return together(F,()=>{let m='';for(let k=0;k<30&&F.state=
 // Discard: SWAPS times a match, put up to DISCN cards from your hand on the discard pile and draw as many new ones.
 // A discard always brings the hand back to DISCFILL: if you hold fewer after it, you draw the difference too.
 function fDiscard(F,is){const me=G.you,hs=[...new Set(is)].map(i=>me.hand[i]).filter(Boolean);if(F.state!=='play'||!hs.length)return'';
+  if(F.bd.rule==='bigears')return 'No turning back: you cannot discard in this match.';
   if(F.swaps<=0)return 'You have used all your discards this match.';
   if(hs.length>DISCN)return `One discard can put away ${DISCN} cards at most.`;
   refillDeck(F);if(!me.deck.length&&!F.discard.length)return'There are no cards left to draw.';
@@ -5831,16 +5853,16 @@ function botTurn(F){const RN=F.rn,has=id=>toyN(RN,id)>0;
   for(let k=0;k<120&&F.state==='play';k++){const me=G.you;famAuto(F);
     if(has('dinner')&&wallCat('you')&&!F.last&&!wallBreak('you')&&k>2&&!toyUse(RN,F,'dinner'))continue;
     const hs=me.hand.map((h,i)=>({h,i,d:CARD[h.id],cost:costOf(G,'you',h)})).filter(x=>x.cost<=me.energy);
-    const cat=hs.filter(x=>x.d.type==='cat').sort((a,b)=>b.cost-a.cost).find(x=>{const st=copies(G,'you',x.h.id)[0];return st?!blocked(F,x.h,true):me.table.length<TABLE&&!blocked(F,x.h,false);});
+    const cat=hs.filter(x=>x.d.type==='cat').sort((a,b)=>b.cost-a.cost).find(x=>{const st=copiesOf(x.h)[0];return st?!blocked(F,x.h,true):me.table.length<TABLE&&!blocked(F,x.h,false);});
     // use(id, choose): play that trick if it is in hand and affordable; choose picks its target from the cats it can go on.
     const use=(id,choose)=>{const x=hs.find(x=>x.h.id===id&&!blocked(F,x.h,false));if(!x)return false;const tg=soloTargets(id),t=choose&&tg?choose(tg):null;if(tg&&!t)return false;return !fPlay(F,x.i,t?t.uid:null);};
     const top=a=>a.slice().sort((p,q)=>def(q).pts-def(p).pts)[0];
     if(use('treat')||use('tin'))continue;
     if(!hs.length&&F.swaps>0&&me.hand.length&&k<6){const is=me.hand.map((h,i)=>({i,c:costOf(G,'you',h)})).sort((a,b)=>b.c-a.c).slice(0,DISCN).map(x=>x.i);if(!fDiscard(F,is))continue;}
-    if(cat&&patOn(RN)&&!BOTSPAM){const tb=me.table.map(c=>({...patCat(c),pts:def(c).pts})),ok=hs.filter(x=>x.d.type==='cat'&&(copies(G,'you',x.h.id)[0]?!blocked(F,x.h,true):me.table.length<TABLE&&!blocked(F,x.h,false)));
-      const bx=ok.map(x=>({x,v:patTable(RN,tb.concat([{t:x.d.tribe,cost:x.d.cost,sig:x.d.sig,pts:x.d.pts}]))+x.cost*.01})).sort((a,b)=>b.v-a.v)[0];
-      if(bx){const st=copies(G,'you',bx.x.h.id)[0];if(!fPlay(F,bx.x.i,st?st.uid:null))continue;}}
-    else if(cat){const st=copies(G,'you',cat.h.id)[0];if(!fPlay(F,cat.i,st?st.uid:null))continue;}
+    if(cat&&patOn(RN)&&!BOTSPAM){const tb=me.table.map(c=>({...patCat(c),pts:def(c).pts})),ok=hs.filter(x=>x.d.type==='cat'&&(copiesOf(x.h)[0]?!blocked(F,x.h,true):me.table.length<TABLE&&!blocked(F,x.h,false)));
+      const bx=ok.map(x=>({x,v:facedown(x.h)?patTable(RN,tb)+x.cost*.01:patTable(RN,tb.concat([{t:x.d.tribe,cost:x.d.cost,sig:x.d.sig,pts:x.d.pts}]))+x.cost*.01})).sort((a,b)=>b.v-a.v)[0];
+      if(bx){const st=copiesOf(bx.x.h)[0];if(!fPlay(F,bx.x.i,st?st.uid:null))continue;}}
+    else if(cat){const st=copiesOf(cat.h)[0];if(!fPlay(F,cat.i,st?st.uid:null))continue;}
     // A guard in the way: send a cat that beats it, or move it with a trick.
     const w=wallCat('you');
     if(w){const wb=wallBreak('you');if(wb&&!fChallenge(F,wb.c.uid,wb.D.uid))continue;
@@ -6780,7 +6802,7 @@ function overlay(){
     ui.dkList=[];const all=RUN.deck.map(pk),enh=all.filter(modded),tr=Object.entries(RUN.train||{}).filter(x=>x[1]);
     const notes=`${tr.length?`<p class="modl"><b>Training:</b> ${tr.map(([f,l])=>`${FAM[f].n} level ${l}`).join(', ')}. Each level: that family’s cats score their own Points one more time, and its first scheme each turn gives +${TRAINPURR} Purr.</p>`:''}${enh.length?`<div><p class="label" style="margin-bottom:4px">Improved cards · ${enh.length}</p><ul class="enh">${enh.map(h=>`<li><b>${CARD[h.id].name}:</b> ${modLines([h]).join(' · ')}</li>`).join('')}</ul></div>`:''}`;
     return `<div class="ovl" data-act="close"><div class="ovl-in fight" role="dialog" aria-label="Your deck"><div class="f-top"><h2>${(STARTERS[RUN.starter]||{}).n||'Your deck'} (${RUN.deck.length})</h2><button class="ghost small" data-act="close">Close</button></div>
-      <p class="muted" style="margin:0"><b>Tap</b> a card to read it. <b>Double-tap or hold</b> for the whole card.</p>${FT&&FT.state==='play'?sec('Still to draw',G.you.deck)+sec('Used, will be shuffled back in',FT.discard):sec('All cards',all)}${notes}${popHTML()}</div></div>`;
+      <p class="muted" style="margin:0"><b>Tap</b> a card to read it. <b>Double-tap or hold</b> for the whole card.</p>${FT&&FT.state==='play'?(q=>sec(q.length?'Still to draw, or face down in your hand':'Still to draw',G.you.deck.concat(q)))(G.you.hand.filter(facedown))+sec('Used, will be shuffled back in',FT.discard):sec('All cards',all)}${notes}${popHTML()}</div></div>`;
   }
   return '';
 }
@@ -7029,7 +7051,7 @@ const finDot=k=>`<i class="mfd f-${k}">${k==='signed'?'':k==='first'?'7/99':''}<
 
 /* ================= bosses =================
    Every boss is the breed whose face it borrowed before, as a photo on a ground that fits its story. [photo, ground, family colors of the paper, mirrored] */
-const BOSSP={bakeneko:['kuril','temple-warp','temple'],nostack:['lykoi','ambush-rays','ambush'],hand3:['aby_r','hearth-slash','hearth'],max3:['van','trick-warp','trick'],notricks:['chart','temple-rays','temple'],lowe:['mau','way-slash','way'],nunda:['savannah','wild-warp','wild'],yule:['nfc','way-rays','way'],one:['sokoke','wild-slash','wild'],demon:['dlh','ambush-glow','ambush'],nodraw:['devon_b','odd-marks','odd'],giant:['coon','trick-slash','trick'],sith:['fold','trick-glow','trick'],tatzel:['cornish','odd-warp','odd'],cactus:['russian','odd-glow','odd'],lynx:['siberian','trick-window','trick'],onza:['aby','hearth-warp','hearth'],chimera:['wire','all-warp','all'],final:['kuril','icon-rays','gold',1],gate:['chart','hearth-rays','hearth'],tarasque:['sokoke','wild-rays','wild',1]};
+const BOSSP={bigears:['sphynx','ambush-slash','ambush'],quest:['bengal','way-glow','way'],bodmin:['coon_b','trick-marks','trick'],vampire:['jbob','odd-rays','odd'],bakeneko:['kuril','temple-warp','temple'],nostack:['lykoi','ambush-rays','ambush'],hand3:['aby_r','hearth-slash','hearth'],max3:['van','trick-warp','trick'],notricks:['chart','temple-rays','temple'],lowe:['mau','way-slash','way'],nunda:['savannah','wild-warp','wild'],yule:['nfc','way-rays','way'],one:['sokoke','wild-slash','wild'],demon:['dlh','ambush-glow','ambush'],nodraw:['devon_b','odd-marks','odd'],giant:['coon','trick-slash','trick'],sith:['fold','trick-glow','trick'],tatzel:['cornish','odd-warp','odd'],cactus:['russian','odd-glow','odd'],lynx:['siberian','trick-window','trick'],onza:['aby','hearth-warp','hearth'],chimera:['wire','all-warp','all'],final:['kuril','icon-rays','gold',1],gate:['chart','hearth-rays','hearth'],tarasque:['sokoke','wild-rays','wild',1]};
 const flipC=h=>h.replace('class="hc','class="mfl hc');
 // A boss in a frame w wide and h high (any unit): at = where the head goes, [top, chin, widest] in 1/100 of the width. The Guardian Lions are two
 // A photo that ends at the side has to reach the frame's edge: there the head grows a little rather than moving out of the middle. m: seen in a mirror
@@ -7146,7 +7168,7 @@ function panelHTML(o){const ct=(l,v,k)=>`<div class="pct ${k||''}"><b>${v}</b><s
 const SHOPNAME='Bodega';   // the shop's name (owner, 28 December 2026; it was Meow Mart from 20 December on). Its sign: SHOP.sign
 function runPanel(o){const bd=o.bd,sh=bossPlus(RUN,bd),R1=bd.rule?RULES[bd.rule]:null;
   const score=`<div class="scorebar pre"><span class="sreq">Target <b>${fmt(sh.target)}</b></span><span class="sbig"><small>Score</small><b>0</b></span><span class="trk"><i style="width:0"></i></span><span class="tiles dim" aria-hidden="true"><span class="tbtn"><span class="tl kp"><b>0</b><small>Points</small></span><i>×</i><span class="tl ku"><b>1</b><small>Purr</small></span></span><span class="tt">= 0</span></span></div>`;
-  return panelHTML({bd,kind:o.kind||(bd.boss?'boss':''),label:o.label,name:(o.pre||'')+(R1?R1.b:bd.name),rule:o.rule?o.rule(R1):'',score,acts:o.acts,head:o.head,paws:o.paws,en:[e0Of(RUN),e0Of(RUN)],turns:turnsOf(RUN),disc:swapsOf(RUN)});}
+  return panelHTML({bd,kind:o.kind||(bd.boss?'boss':''),label:o.label,name:(o.pre||'')+(R1?R1.b:bd.name),rule:o.rule?o.rule(R1):'',score,acts:o.acts,head:o.head,paws:o.paws,en:[e0Of(RUN),e0Of(RUN)],turns:turnsOf(RUN),disc:bd.rule==='bigears'?0:swapsOf(RUN)});}
 // The pop-up for whatever is picked.
 const F_tollTxt=()=>{const t=tollLv(lvOf(RUN));return `Each guard still on guard keeps ${Math.round(t[0]*100)}% of a turn’s score (${Math.round(t[1]*100)}% at most); a guard stays on guard until it loses a challenge.`;};
 const cpopHTML=(h,rival,anc)=>h?`<div class="cpop${rival?' rival':''}" data-anc="${(anc||'').replace(/"/g,'&quot;')}" style="visibility:hidden">${rival?'':'<button class="cpx" data-act="cpx" aria-label="Close">×</button>'}<div class="mid2">${h}</div></div>`:'';
@@ -7169,7 +7191,7 @@ function besideEl(el,a,o,x0,x1,y0,y1,how){const bw=el.offsetWidth,bh=el.offsetHe
 function sortHand(){const k=SV.hsort,h=G&&G.you&&G.you.hand;if(!k||!h||h.length<2)return;const fo=Object.keys(FAM),
     fam=x=>{const d=CARD[x.id];return d.type!=='cat'?99:d.tribe==='all'?98:fo.indexOf(d.tribe);},cost=x=>CARD[x.id].cost||0,
     key=x=>k==='fam'?[fam(x),cost(x)]:[cost(x),CARD[x.id].type==='cat'?0:1];
-  const o=h.map((x,i)=>({x,i,k:key(x)})).sort((a,b)=>a.k[0]-b.k[0]||a.k[1]-b.k[1]||(CARD[a.x.id].name<CARD[b.x.id].name?-1:CARD[a.x.id].name>CARD[b.x.id].name?1:a.i-b.i));
+  const o=h.map((x,i)=>({x,i,k:facedown(x)?[999,cost(x)]:key(x)})).sort((a,b)=>a.k[0]-b.k[0]||a.k[1]-b.k[1]||(facedown(a.x)?a.i-b.i:0)||(CARD[a.x.id].name<CARD[b.x.id].name?-1:CARD[a.x.id].name>CARD[b.x.id].name?1:a.i-b.i));
   if(o.some((e,i)=>e.i!==i))G.you.hand=o.map(e=>e.x);}
 function fightView(){
   if(FT.state==='play'&&!ui.busy&&!(ui.sel&&ui.sel.t==='h')&&!(ui.pinfo&&ui.pinfo.t==='h'))sortHand();
@@ -7188,7 +7210,7 @@ function fightView(){
     return `<div class="slot${fx&&fx.act===D.uid?' fxact':fx&&fx.newc===D.uid?' fxnew':fx&&fx.rhit&&fx.rhit.includes(D.uid)?' fxhit':''}"><div class="cw">${miniHTML(def(D),{inst:D,side:'riv',cls:(ok?'valid':'')+(rsel===D?' sel2':''),attr:`data-r="${D.uid}"`})}${stamps(D,'riv')}</div><span class="cap ${it.c}${p?' odd':''}">${it.t}</span></div>`;});
   const rrow=withGone(rslots,fx&&fx.rgone,'good','Goes for a nap','Back to their hand');
   seat(F);const ycats=[],yslots=me.table.map(c=>{ycats.push(c);
-    const isT=dg&&tg&&tg.includes(c),st=hd&&hd.type==='cat'&&F.state==='play'&&copies(G,'you',hc.id).includes(c);
+    const isT=dg&&tg&&tg.includes(c),st=hd&&hd.type==='cat'&&F.state==='play'&&copiesOf(hc).includes(c);
     return `<div class="slot${fx&&(fx.hit===c.uid||(fx.hits&&fx.hits.includes(c.uid)))?' fxhit':fx&&fx.yacts&&fx.yacts.includes(c.uid)?' fxact':fx&&fx.ynew===c.uid?' fxnew':''}"><div class="cw">${miniHTML(def(c),{inst:c,side:'you',cls:(grp.includes(c)?'sel':'')+(isT||st?' valid':'')+(c.fam&&def(c).tribe==='all'?' joined':''),style:c.fam&&def(c).tribe==='all'?`--fj:var(--f-${c.fam})`:'',attr:`data-c="${c.uid}"`})}${stamps(c,'you')}</div><span class="cap">${st?'Stack here':c.tired?'Tired':c.guard?'On guard':walled(G,'you')&&!c.fresh&&!canScheme(G,'you',c)?'Cannot scheme':c.fresh?(canChallenge(G,'you',c)?'Can pounce':'Just arrived'):'Ready'}</span></div>`;});
   const ygone=(fx&&fx.gone)||[],canPut=F.state==='play'&&!ui.busy,nopen=openSeats(F);
   const yrow=Array.from({length:TABLE},(x,i)=>{const k=ycats.findIndex(c=>c.slot===i);if(k>=0)return yslots[k];
@@ -7209,7 +7231,7 @@ function fightView(){
   if(F.state==='play'&&!ui.busy){
     const pi=ui.pinfo,big='<div class="row"><button class="ghost small" data-act="pbig">Whole card</button></div>';
     if(ui.toytip&&toyN(RUN,ui.toytip)){mid+=toyInfoHTML(F,true);anc='.tyb.on';}   // a toy opens on a single tap (owner, 20 December 2026); cards need a hold
-    else if(pi&&pi.t==='h'&&me.hand[pi.i]){const h=me.hand[pi.i];mid+=infoFor(CARD[h.id],null,h.foil,null,h)+big;anc=`.fhand [data-h="${pi.i}"]`;}
+    else if(pi&&pi.t==='h'&&me.hand[pi.i]){const h=me.hand[pi.i];mid+=facedown(h)?`<div class="info"><div class="ih"><b>Face down</b><span class="muted">The Beast of Bodmin</span></div><p>A cat that costs ${costOf(G,'you',h)} Energy. It turns over when you play or discard it.</p></div>`:infoFor(CARD[h.id],null,h.foil,null,h)+big;anc=`.fhand [data-h="${pi.i}"]`;}
     else if(pi&&pi.t==='c'&&me.table.find(c=>c.uid===pi.uid)){const c=me.table.find(c=>c.uid===pi.uid);mid+=infoFor(def(c),c,c.foil,'you')+big;anc=`[data-c="${pi.uid}"]`;}
     else if(pi&&pi.t==='r'&&rv.table.find(c=>c.uid===pi.uid)){const D=rv.table.find(c=>c.uid===pi.uid);mid+=infoFor(def(D),D,D.foil,'riv')+`<p class="muted">${whyNot(G,null,D)}</p>`+big;anc=`[data-r="${pi.uid}"]`;}
     else if(pi&&pi.t==='l'&&LEG[pi.id]){mid+=legInfo(pi.id,F)+big;anc=`.lgc[data-leg="${pi.id}"]`;}
@@ -7226,7 +7248,7 @@ function fightView(){
     else if(multi||att){const sc=grp.filter(c=>canScheme(G,'you',c));
       if(sc.length)sch=`<button class="go alt" data-act="${ui.sel.all?'schemeall':'scheme'}">Scheme${sc.length===me.table.filter(c=>canScheme(G,'you',c)).length?' all':''}</button>`;}
   }
-  const hn=me.hand.length,hand=me.hand.map((h,i)=>{const d=CARD[h.id],cost=costOf(G,'you',h),o=i-(hn-1)/2;return miniHTML(d,{hand:true,cost,foil:h.foil,h:h,style:`--a:${(o*Math.min(5,24/hn)).toFixed(1)}deg;--y:${(o*o*Math.min(3,14/hn)).toFixed(1)}px`,cls:(hsel.includes(i)?'sel':'')+(h.gfx?(h.gt||(h.gt=setTimeout(()=>{h.gfx=false;},2600)),' goldfx'):'')+(cost>me.energy||noPlace(F,h)?' cant':''),attr:`data-h="${i}"`});}).join('');
+  const hn=me.hand.length,hand=me.hand.map((h,i)=>{const d=CARD[h.id],cost=costOf(G,'you',h),o=i-(hn-1)/2;if(facedown(h))return `<button class="mc fdn${hsel.includes(i)?' sel':''}" data-h="${i}" aria-label="A face-down cat, costs ${cost} Energy">${cost}</button>`;return miniHTML(d,{hand:true,cost,foil:h.foil,h:h,style:`--a:${(o*Math.min(5,24/hn)).toFixed(1)}deg;--y:${(o*o*Math.min(3,14/hn)).toFixed(1)}px`,cls:(hsel.includes(i)?'sel':'')+(h.gfx?(h.gt||(h.gt=setTimeout(()=>{h.gfx=false;},2600)),' goldfx'):'')+(cost>me.energy||noPlace(F,h)?' cant':''),attr:`data-h="${i}"`});}).join('');
   /* The pattern the picked cats would make (or the one made so far this turn), with its level and what it multiplies Purr by: shown above Points x Purr and changing as cats are picked (owner, 20 December 2026). */
   const spid=!patOn(F.rn)?null:pjr?pjr.pid:(F.state==='play'||F.state==='won')&&schemers(F).length?(patNow(F)||'none'):null;
   const spat=!patOn(F.rn)?'':`<span class="spat${pjr?' pv':''}${spid?'':' off'}">${spid&&spid!=='none'?`<b>${PATS[spid].n}</b><small>lvl.${planL(F.rn,spid)+1}</small><i>×${decs(fmx(patX(F.rn,spid)))}</i>`:spid?'<b>Strays</b><small>no pattern</small>':'<b>&nbsp;</b>'}</span>`;
@@ -7444,7 +7466,7 @@ function introView(){
   const close=`<button class="ghost small" data-itip="${ui.itip||''}">Close</button>`;
   let tip='';const m=/^m(\d+)$/.exec(ui.itip||'');
   if(m&&BOARDS[+m[1]]){const b=BOARDS[+m[1]],sh=bossPlus(RUN,b),R1=b.rule?RULES[b.rule]:null,cur=+m[1]===RUN.board;
-    tip=`<div class="info itip${R1?' mbt2':''}">${R1?SHOP.bossArt(b.rule,128,[30,104,80]):''}<div class="ih"><b>${R1?R1.b:b.name}</b><span class="muted">${b.boss?'Boss':'Match '+(b.k+1)} · ${bd.hn}</span>${close}</div>${R1?`<p class="muted"><i>${R1.lore}</i></p>`:''}<ul>${advantages(sh).map(a=>`<li>${a}</li>`).join('')}</ul>${cur?`<p class="muted">Win up to ${MAXPICKS} treats for cards and legendary cats: reach the target early to earn more. Miss it and it costs a life.</p>`:''}</div>`;}
+    tip=`<div class="info itip${R1?' mbt2':''}${R1&&R1.b.length>15?' mbln':''}">${R1?SHOP.bossArt(b.rule,128,[30,104,80]):''}<div class="ih"><b>${R1?R1.b:b.name}</b><span class="muted">${b.boss?'Boss':'Match '+(b.k+1)} · ${bd.hn}</span>${close}</div>${R1?`<p class="muted"><i>${R1.lore}</i></p>`:''}<ul>${advantages(sh).map(a=>`<li>${a}</li>`).join('')}</ul>${cur?`<p class="muted">Win up to ${MAXPICKS} treats for cards and legendary cats: reach the target early to earn more. Miss it and it costs a life.</p>`:''}</div>`;}
   else if(ui.itip==='skip'&&T)tip=`<div class="info itip"><div class="ih"><b>${favIcon(bag)}${T.n}</b><span class="muted">Something caught their eye</span>${close}</div><p>${T.t}</p><p class="muted">Your cats wander off after it. You get exactly this: no match, no treats and no shop this time.</p><div class="row">${ui.sure?`<button class="go" data-act="bagskip">Sure? Get distracted</button><button class="ghost" data-act="bagno">No</button>`:`<button class="go" data-act="bagskip">Get distracted</button>`}</div></div>`;
   else if(ui.itip==='plans'&&patOn(RUN))tip=`<div class="ovl" data-itip="plans">${runInfoHTML(RUN,'data-itip="plans"')}</div>`;
   else if(ui.itip==='plans'&&hasPlan)tip=`<div class="info itip"><div class="ih"><b>Plans</b><span class="muted">What you have rehearsed</span>${close}</div><p>${planLine(RUN)}</p></div>`;
@@ -7526,7 +7548,7 @@ function card(d,o={}){const c=o.inst,s=o.side,live=!!(c&&s&&G),f=o.foil||(c&&c.f
   const nm=cat?d.name:K.w||WORD[d.id]||String(d.name).split(' ')[0],W=nm.split(' '),wide=L=>Math.max(...L.map(nameW)),lines=(cat&&nameW(nm)>6.7?W.slice(1).map((_,i)=>[W.slice(0,i+1).join(' '),W.slice(i+1).join(' ')]):[]).sort((p,q)=>wide(p)-wide(q))[0]||[nm],z=Math.min(cat?(lines[1]?13.2:17):23,(cat?92:86)/wide(lines));
   const n=F?Math.max(1,d.r):d.r,q=hs.map(h=>h&&h.q).filter(Boolean).slice(0,3),col=(hs.find(h=>h&&h.col)||{}).col,sp=hs.find(x=>x&&x.foil==='first'&&x.sn),words=hs.flatMap(h=>modWords(h||{})),md=hs.filter(x=>x&&(x.foil||x.q||x.col)).map(x=>[x.foil||'',x.q||'',x.col||''].join('|')).join(';');
   let art,hd=null;if(sq){hd=headOf(A);const O=a.o,I=a.i;a.i=a.I||I;a.o=a.i;const P0=pz(A,hd.at,grd?'g':'s');a.o=O;a.i=I;const P=P0.replace('class="pz-i"',`class="pz-i${grd?' stone':''}" data-p="${A}"`);art=`<span class="sqa"><i class="sqf"></i><span class="sqg">${bgI(t+'-rays')}</span><span class="sqh${hd.shut&&' '+hd.shut.split('').map(q=>'shut-'+q).join(' ')}">${P}</span></span>`;}else if(g){const M=a.M,O=a.o,I=a.i;a.M=g.M;a.i=a.I||I;a.o=grd?a.i:a.O||O;try{art=grd?bgI(t+'-rays')+pz(A,a.M,'g').replace('class="pz-i"',`class="pz-i stone" data-p="${A}"`):withCollar(smallArt(d,F,joined),d,col);}finally{a.M=M;a.o=O;a.i=I;}}else art=withCollar(smallArt(d,F,joined),d,col);
-  const tag=!c?'':grd?'Guard':c.stared?'Stared':c.fresh&&s==='you'?canChallenge(G,'you',c)?'Pounce':'New':'';
+  const tag=!c?'':grd?'Guard':c.stared?'Stared':c.fresh&&s==='you'?canChallenge(G,'you',c)?'Pounce':'New':s==='you'&&FT&&vampHit(FT,c)?'Drained':'';
   const cls=['mc','px','r'+d.r,'t-'+t,cat?'cat':'item',F,f==='signed'?'signed':'',cat&&d.tribe==='all'?'fall':'',joined?'joined':'',tired?'tired rest':'',grd?'onguard':'',sq?'sq':'',K.al?'alt':'',o.hand?'inhand':'',up?'up':'',o.cls||''].filter(Boolean).join(' ');
   return pre(`<button class="${cls}" style="--f:var(--f-${famOf(d)});${joined?`--fj:var(--f-${joined});`:''}--z:${z.toFixed(1)};${g?g.css.slice(1)+';':''}${o.style||''}" ${o.attr||''}${md?` data-mods="${md}"`:''} data-key="${d.id}${f?'*'+f:''}"${sp?` data-sn="${sp.sn}"`:''} aria-label="${fullName(d)}${cat?`, ${FAM[d.tribe].n}, ${TN[d.sig]} ${spec}, Nerve ${nerve}, scores ${pts}`:''}${grd?', on guard':''}${tired?', tired':''}${words.length?', '+words.join(', '):''}${sp?`, number ${sp.sn} of ${SPN}`:''}">${up?'<i class="rim"></i>':''}${f==='stuck'&&o.hand?`<span class="mstk">${bgI(t+'-rays')}</span>`:''}<span class="mc-mt"></span>${sq?art:`<span class="mc-art">${art}${n>1&&!grd?sheets(n,0,K.al):''}<span class="mc-ft"></span></span><span class="mc-nm">${lines.join('<br>')}</span>`}${
     tag?`<span class="mc-tag">${tag}</span>`:''}${c&&c.lvl>1?`<span class="mc-lv">×${c.lvl}</span>`:''}${du?`<span class="mc-df" title="When challenged">${famI('hearth')}+${du}</span>`:''}${
@@ -7614,7 +7636,7 @@ function view(){
     return `<div class="oc-slot msq">${behind(D)}${card(def(D),{inst:D,side:'riv',cls:(ok?'valid':'')+(rsel===D?' sel2':'')+(!D.tired&&!isGuard(D)?' can':'')+stkOf(mk),attr:`data-r="${D.uid}" data-uid="${D.uid}"${ok&&(att||multi)?' data-challenge="1"':''}`})}${mk}${it.t?vsI(it.t.replace('<i class="zz"','<span class="zz"').replace('</i>','</span>'),x?'tie':it.c):''}</div>`;});
   // your places
   seat(F);const nopen=openSeats(F),canPut=play&&dg&&hd&&hd.type==='cat',at=[];
-  Y.table.forEach(c=>{const isT=!!(dg&&tg&&tg.includes(c)),st=hd&&hd.type==='cat'&&play&&copies(G,'you',hc.id).includes(c),mk=marks(c,'you'),act=play&&(canScheme(G,'you',c)||canChallenge(G,'you',c));
+  Y.table.forEach(c=>{const isT=!!(dg&&tg&&tg.includes(c)),st=hd&&hd.type==='cat'&&play&&copiesOf(hc).includes(c),mk=marks(c,'you'),act=play&&(canScheme(G,'you',c)||canChallenge(G,'you',c));
     at[c.slot]=`<div class="oc-slot">${behind(c)}${card(def(c),{inst:c,side:'you',cls:(grp.includes(c)?'sel':'')+(isT||st?' valid':'')+(act?' can':'')+stkOf(mk),attr:`data-c="${c.uid}" data-uid="${c.uid}"`})}${mk}</div>`;});
   const row=Array.from({length:TABLE},(x,i)=>at[i]||(i>=nopen?'<div class="oc-slot oc-empty shut"><span class="oc-ol">✕</span></div>':`<div class="oc-slot oc-empty${canPut?' oc-valid':''}" data-slot="${i}"><span class="oc-ol"></span></div>`)).join('');
   // what the score would be if the picked cats schemed now, with the end of the turn counted in
@@ -7623,7 +7645,7 @@ function view(){
   let mid='',anc='',acts='';const big='<div class="row"><button class="ghost small" data-act="pbig">Whole card</button></div>',sm=t=>`<small>${t}</small>`;
   if(play&&!dg){const pi=ui.pinfo;   // while a card is in the air no window stands in its way
     if(ui.toytip&&toyN(RUN,ui.toytip)){mid=toyInfoHTML(F,true);anc='.mtoy.on';const T=TREATS[ui.toytip];if(T.kind==='use'&&ui.toytip!=='copycat')mid+=`<div class="row"><button class="go small" data-act="toyuse">Use ${T.n}</button></div>`;}
-    else if(pi&&pi.t==='h'&&Y.hand[pi.i]){const h=Y.hand[pi.i];mid=infoFor(CARD[h.id],null,h.foil,null,h)+big;anc=`.j-hand [data-h="${pi.i}"]`;}
+    else if(pi&&pi.t==='h'&&Y.hand[pi.i]){const h=Y.hand[pi.i];mid=facedown(h)?`<div class="info"><div class="ih"><b>Face down</b><span class="muted">The Beast of Bodmin</span></div><p>A cat that costs ${costOf(G,'you',h)} Energy. It turns over when you play or discard it.</p></div>`:infoFor(CARD[h.id],null,h.foil,null,h)+big;anc=`.j-hand [data-h="${pi.i}"]`;}
     else if(pi&&pi.t==='c'&&Y.table.find(c=>c.uid===pi.uid)){const c=Y.table.find(c=>c.uid===pi.uid);mid=infoFor(def(c),c,c.foil,'you')+big;anc=`.j-you [data-c="${pi.uid}"]`;}
     else if(pi&&pi.t==='r'&&V.table.find(c=>c.uid===pi.uid)){const D=V.table.find(c=>c.uid===pi.uid),wn=whyNot(G,null,D);mid=infoFor(def(D),D,D.foil,'riv')+(isGuard(D)?`<p class="muted">${GUARDWALL?'On guard: none of your cats can scheme while it stands there.':F_tollTxt()}</p>`:'')+(wn?`<p class="muted">${wn}</p>`:'')+big;anc=`.j-riv [data-r="${pi.uid}"]`;}
     else if(pi&&pi.t==='l'&&LEG[pi.id]){mid=legInfo(pi.id,F)+big;anc=`.mleg[data-leg="${pi.id}"]`;}
@@ -7639,6 +7661,7 @@ function view(){
   if(F.state==='lost'){const gk=leg('gotoku'),n9=!gk&&nineSave(RUN),sv=gk||n9||(leg('sam')&&((RUN.legst||{}).sam||0)<3);bN=`<button class="mfail go" data-act="failed">${sv||RUN.lives>1?'Play again':'See the run'}</button>`;
     acts=`<b class="mres lost">Missed</b><span>${gk?'Tama saves you: no life lost':n9?'Nine lives: no life lost':sv?'Sam saves you: no life lost':'You lose a life'}</span>`;}
   const hn=Y.hand.length,hand=Y.hand.map((h,i)=>{const d=CARD[h.id],cost=costOf(G,'you',h);if(h.gfx&&!h.gt)h.gt=setTimeout(()=>{h.gfx=false;},2600);
+    if(facedown(h))return pre(`<button class="mc px inhand fan fdn${hsel.includes(i)?' sel':''}${play&&(cost>Y.energy||noPlace(F,h))?' dim':''}" style="--nth:${i-(hn-1)/2}" data-h="${i}" data-key="facedown" aria-label="A face-down cat, costs ${cost} Energy"><span class="fdb"></span><span class="mc-en${d2(cost)}">${cost}</span></button>`);
     return card(d,{hand:true,cost,foil:h.foil,h,style:`--nth:${i-(hn-1)/2}`,cls:'fan'+(hsel.includes(i)?' sel':'')+(h.gfx?' goldfx':'')+(play&&(cost>Y.energy||noPlace(F,h))?' dim':''),attr:`data-h="${i}"`});}).join('');
   const fd=s=>{const L=G[s].amb;if(!L.length)return '';return pre(`<div class="fdr${s==='riv'?' riv':''}">${L.map((id,i)=>`<i class="cb"></i>`).join('')}<b>${s==='riv'?'Theirs':'Yours'}</b></div>`);};
   const all=(F.all||[]).length,label=(bd.boss?'Boss':'Match '+((bd.k|0)+1))+' · '+bd.hn,tp=ui.tiles&&(play||parts.steps.length)?/<span class="tilepop"[\s\S]*?<\/span>(?=<\/span><span class="tsrc")/.exec(tilesHTML(parts,!!(pjr&&pjr.parts),F.lastT,'')):null;
@@ -7656,7 +7679,7 @@ return {card,behind,marks,vsI,energy,bolts,hearts,foePic,panel,view,fits,pre,sta
 })();
 // The same panel on every other screen of a run, in the same place and size (owner, 20 December 2026: one panel, only its top changes)
 const oldRunPanel=runPanel;runPanel=function(o){if(!MATCH.fits())return oldRunPanel(o);const bd=o.bd,R1=bd.rule?RULES[bd.rule]:null,rule=o.rule?o.rule(R1):'';
-  return `<div class="mt npan">${MATCH.panel({bd,kind:o.kind||(bd.boss?'boss':''),label:o.label,name:(o.pre||'')+(R1?R1.b:bd.name),rule:rule&&rule.replace('class="prule','class="oc-pedge j-rule'),pic:MATCH.foePic(bd),target:bossPlus(RUN,bd).target,head:o.head,paws:o.paws,acts:o.acts,en:[e0Of(RUN),e0Of(RUN)],turns:turnsOf(RUN),disc:swapsOf(RUN)})}</div>`;};
+  return `<div class="mt npan">${MATCH.panel({bd,kind:o.kind||(bd.boss?'boss':''),label:o.label,name:(o.pre||'')+(R1?R1.b:bd.name),rule:rule&&rule.replace('class="prule','class="oc-pedge j-rule'),pic:MATCH.foePic(bd),target:bossPlus(RUN,bd).target,head:o.head,paws:o.paws,acts:o.acts,en:[e0Of(RUN),e0Of(RUN)],turns:turnsOf(RUN),disc:bd.rule==='bigears'?0:swapsOf(RUN)})}</div>`;};
 // Your toys look the same on every screen of a run: the small prints, in the same corner
 const oldToyBar=toyBarHTML;toyBarHTML=function(lab,col){if(!col||!MATCH.fits())return oldToyBar(lab,col);const t=MATCH.toys();return t&&`<div class="mt ntoys">${t}</div>`;};
 const oldFightView=fightView;fightView=()=>MATCH.fits()?MATCH.view():oldFightView();
@@ -8127,7 +8150,7 @@ Scene.prototype.fan2 = function (uid, at) { const n = this.now.c[uid], b = n && 
 SCENES.play = function (sc, e) {
   if (e.type !== 'cat') return SCENES.item(sc, e);
   const t = sc.t, f = e.s === 'you', d = CARD[e.id], H = sc.cardH(), W = H * 5 / 7, kg = heft(d), big = !!d.leg, N = sc.now.c[e.uid], old = sc.was.c[e.uid]; let from = null, node = null;
-  if (f) { const w = e.hi < 0 ? sc.was.leg : sc.was.hand[e.hi]; from = sc.handBox(e); node = from && from.node || w && w.node; if (e.hi >= 0) sc.used.add(e.hi); }
+  if (f) { const w = e.hi < 0 ? sc.was.leg : sc.was.hand[e.hi]; from = sc.handBox(e); node = from && from.node || w && w.node; if (node && node.classList.contains('oc-fdn')) node = null; if (e.hi >= 0) sc.used.add(e.hi); }
   const held = !!(from && from.up != null), P = sc.pt('hand', e.s), to = N || old || { ...sc.pt('field', e.s), w: W, h: H, a: 0 }; from = from || { x: P.x, y: P.y - H * .1, w: W * .62, h: H * .62, a: (P.x - to.x) / H * 5 };
   const face = node ? node.cloneNode(true) : miniHTML(d, { foil: e.foil, sex: e.sex, sn: e.sn, hand: f, cost: d.cost }), k0 = from.h * (from.s || 1) / to.h;
   // A new cat is its own actor. A copy lands on the cat it belongs to. A grown cat lands on the kitten it was, which stays till then.
@@ -9061,7 +9084,7 @@ const rest=s=>fxAll('.oc-match '+s).forEach(n=>{if(n.fxg){n.fxg.cancel();n.fxg=n
 // The game's own dragging code calls these (see tools/hooks.mjs). The finger holds the card a little below its middle.
 const hold={w:null,near:el=>{const q=fxPlace(el);return {x:q.x,y:q.y,a:q.a,w:q.w};},wait(src,g,w,h,from){this.w={src,g,w,h,from};},
   move(x,y){const W=this.w,g=W&&W.g;if(!g)return;g.style.left=(x-W.w/2)+'px';g.style.top=(y-W.h*PIVOT)+'px';HELD.x=x;HELD.y=y;
-    if(HELD.g!==g){const c=W.src.t==='c',hd=!c&&G.you.hand[W.src.i],d=hd&&CARD[hd.id],el=fx1(c?`.j-you [data-c="${W.src.uid}"]`:`.j-hand [data-h="${W.src.i}"]`),t=!hd||costOf(G,'you',hd)>G.you.energy?null:{d,list:d.type==='trick'?soloTargets(hd.id):d.type==='cat'?copies(G,'you',hd.id):null,full:d.type==='cat'&&!!noPlace(FT,hd)};
+    if(HELD.g!==g){const c=W.src.t==='c',hd=!c&&G.you.hand[W.src.i],d=hd&&CARD[hd.id],el=fx1(c?`.j-you [data-c="${W.src.uid}"]`:`.j-hand [data-h="${W.src.i}"]`),t=!hd||costOf(G,'you',hd)>G.you.energy?null:{d,list:d.type==='trick'?soloTargets(hd.id):d.type==='cat'?copiesOf(hd):null,full:d.type==='cat'&&!!noPlace(FT,hd)};
       HELD.start({ghost:g,el,...(c?{cat:W.src.uid}:{i:W.src.i}),x,y,w:W.w,h:W.h,t,card:d||null,from:W.from});}
     else if(HELD.still)HELD.see(HELD.look(HELD.d,x,y));},
   // where a card is let go is judged by the places themselves: a cat that is still gliding home from the drag before must not be in the way
@@ -9438,7 +9461,7 @@ function dropAt(x,y){
   const h=G.you.hand[src.i];if(!h)return;const d=CARD[h.id],tg=d.type==='trick'?soloTargets(h.id):null;
   if(tg){const t=tg.find(c=>c.uid===ruid||c.uid===yuid);if(t){ui.msg=fxDo(()=>fPlay(F,src.i,t.uid));ui.sel=null;}else if(rc||yc||on('.frow,.oc-field'))ui.msg=tg.length?'Drop it on one of the highlighted cats.':'There is no cat to use that on right now.';return;}
   if(!on('.frow.you,.j-you')&&!on('.frow.riv,.j-riv')&&!on('.mid2')){ui.sel=null;return;}   // dropped back on the hand: nothing happens
-  const st=d.type==='cat'&&yuid!=null?copies(G,'you',h.id).find(c=>c.uid===yuid):null,sl=on('.frow.you [data-slot],.j-you [data-slot]');
+  const st=d.type==='cat'&&yuid!=null?copiesOf(h).find(c=>c.uid===yuid):null,sl=on('.frow.you [data-slot],.j-you [data-slot]');
   ui.msg=fxDo(()=>fPlay(F,src.i,st?st.uid:null,d.type==='cat'&&sl?+sl.dataset.slot:null));ui.sel=null;
 }
 const dragEnd=e=>{
@@ -9622,7 +9645,7 @@ document.addEventListener('click',e=>{
   if(ds.h!=null&&play){const i=+ds.h,cur=sel&&sel.t==='h'?(sel.is||[sel.i]):[],nu=cur.includes(i)?cur.filter(x=>x!==i):[...cur,i];ui.sel=nu.length?{t:'h',i:nu[nu.length-1],is:nu}:null;return render();}
   if(ds.c!=null&&play){const uid=+ds.c,c=G.you.table.find(x=>x.uid===uid);
     if(TAPPLAY&&sel&&sel.t==='h'){const h=G.you.hand[sel.i],d=CARD[h.id],tg=d.type==='trick'?soloTargets(h.id):null;
-      if((tg&&tg.includes(c))||(d.type==='cat'&&copies(G,'you',h.id).includes(c))){ui.msg=fxDo(()=>fPlay(F,sel.i,uid));ui.sel=null;return render();}}
+      if((tg&&tg.includes(c))||(d.type==='cat'&&copiesOf(h).includes(c))){ui.msg=fxDo(()=>fPlay(F,sel.i,uid));ui.sel=null;return render();}}
     const cur=selUids();let nu;
     if(cur.includes(uid))nu=cur.filter(u=>u!==uid);
     else if(cur.length&&c&&[c,...selCats()].every(x=>canScheme(G,'you',x)||canChallenge(G,'you',x)))nu=[...cur,uid];
