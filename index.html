@@ -6044,7 +6044,7 @@ const packKeys=L=>Object.keys(PACKS).filter(k=>!(k==='leg'&&L.noleg)&&!(k==='reh
 // What a pack costs to open. One that turned up free costs nothing.
 const packCost=p=>p.free?0:PACKS[p.t].c;
 Object.keys(PACKS).forEach(k=>{FAVS['pk_'+k]={pack:k,n:'Free '+PACKS[k].n,t:PACKS[k].d.replace(' You need a free place in your row.','')+' Free.'};});
-const FREEREH=3;FAVS.pk_reh.t='Three patterns you could rehearse. Keep one: it goes up three levels at once. Free.';
+const FREEUP=3;FAVS.pk_train.t='Three families you could train. Keep one: it goes up three levels at once. Free.';FAVS.pk_reh.t='Three patterns you could rehearse. Keep one: it goes up three levels at once. Free.';
 function offerPacks(RN){const ks=packKeys(chL(RN)),a=weighted(ks,k=>PACKS[k].w),b=weighted(ks.filter(k=>k!==a),k=>PACKS[k].w);return [{t:a},{t:b}];}
 // Any one card inside any pack may be The Lost Chapter instead (LOSTCHANCE each, one a pack at most, and only while there is an Epic left to bring).
 // RN.slotN and RN.lostN count the pack cards a run has shown and the Lost Chapters among them.
@@ -6070,7 +6070,7 @@ const NONEN=9;
 function takePack(RN,j){const o=RN.open;if(!o)return false;const it=o.items[j];
   if(it){if(it.lost){const pool=lostPool(RN);if(legFull(RN)||!pool.length)return false;const id=pick(pool);RN.legs=[...(RN.legs||[]),id];LEGS=RN.legs;RN.epicNew=id;epicFound(RN,id);}
     else if(it.leg){if(legFull(RN,it.leg))return false;RN.legs=[...(RN.legs||[]),it.leg];LEGS=RN.legs;}
-    else if(it.train){RN.train=RN.train||{};RN.train[it.train]=(RN.train[it.train]||0)+1;}
+    else if(it.train){RN.train=RN.train||{};RN.train[it.train]=(RN.train[it.train]||0)+(o.up||1);}
     else if(it.plan){RN.plan=RN.plan||{};RN.plan[it.plan]=planL(RN,it.plan)+(o.up||1);}
     else RN.deck.push(mk(it));}
   // A secret (owner, 19 December 2026; never in the rules): the ninth pack of a run opened with nothing kept. Schrödinger's Cat steps out
@@ -6133,7 +6133,7 @@ function skipMatch(RN,force){
   else if(id==='alarm')RN.nohush=bd.house;
   else if(id==='stray'){RN.got=null;RN.board++;RN.toyOffer=offerLegs(RN,3,true);;RN.fromSkip=RN.board;RN.phase=RN.toyOffer.length?'toy':'fight';}
   else if(id==='drawer'){RN.got=null;RN.board++;offerGift(RN);;RN.fromSkip=RN.board;}
-  else if(FAVS[id].pack){RN.got=null;RN.board++;RN.fromSkip=RN.board;const items=packItems(RN,FAVS[id].pack);RN.open=items.length?{t:FAVS[id].pack,items,free:1,...(FAVS[id].pack==='reh'?{up:FREEREH}:{})}:null;RN.phase=items.length?'pack':'fight';}
+  else if(FAVS[id].pack){RN.got=null;RN.board++;RN.fromSkip=RN.board;const items=packItems(RN,FAVS[id].pack);RN.open=items.length?{t:FAVS[id].pack,items,free:1,...(FAVS[id].pack==='reh'||FAVS[id].pack==='train'?{up:FREEUP}:{})}:null;RN.phase=items.length?'pack':'fight';}
 }
 function treatDone(RN){if(RN.phase!=='treat')return;const boss=RN.got&&RN.got.boss;RN.clear=0;RN.got=null;if(!boss)RN.board++;RN.phase='fight';}
 // The stand-in player's choices. It is a sensible shopper, not a clever one. It keeps its deck small (about 18 cards),
@@ -6532,7 +6532,7 @@ function popOf(p){if(!p||!RUN)return null;const [t,v]=p.split(':'),i=+v,full=leg
   if(t==='pki'&&RUN.open&&RUN.open.items[i]){const o=RUN.open.items[i];
     if(o.lost)return {zi:'lost:1',h:`<div class="info"><div class="ih"><b>The Lost Chapter</b><span class="muted"><b class="tier t4">Epic</b> · Rare find</span></div><p>${LOSTT}</p><p class="muted">It needs a free place in your row.</p></div>`,b:`<button class="go" data-pki="${i}" ${full?'disabled':''}>${full?'No room: let one go':'Take it'}</button>`};
     if(o.leg)return {zi:'leg:'+o.leg,h:legInfo(o.leg),b:`<button class="go" data-pki="${i}" ${legFull(RUN,o.leg)?'disabled':''}>${legFull(RUN,o.leg)?legWhy(o.leg):'Keep this one'}</button>`};
-    if(o.train){const L=(RUN.train||{})[o.train]||0;return {zi:'train:'+o.train,h:`<div class="info"><div class="ih"><b>Train the ${FAM[o.train].n} family</b><span class="muted">Training · level ${L} → ${L+1}</span></div><p>${TRAINTXT(FAM[o.train].n)}</p></div>`,b:`<button class="go" data-pki="${i}">Train this one</button>`};}
+    if(o.train){const L=(RUN.train||{})[o.train]||0;return {zi:'train:'+o.train,h:`<div class="info"><div class="ih"><b>Train the ${FAM[o.train].n} family</b><span class="muted">Training · level ${L} → ${L+(RUN.open.up||1)}</span></div><p>${RUN.open.up>1?'<b>Three levels at once.</b> ':''}${TRAINTXT(FAM[o.train].n)}</p></div>`,b:`<button class="go" data-pki="${i}">Train this one</button>`};}
     if(o.plan){const W=PLANS[o.plan],L=planL(RUN,o.plan),up=RUN.open.up||1,nw=(RUN.plays||{})[o.plan]||0;return {zi:'',h:`<div class="info"><div class="ih"><b>Rehearse ${W.n}</b><span class="muted">Rehearsal · level ${L} → ${L+up}</span></div><p>${patOn(RUN)?`A turn in which ${PATS[o.plan].t}. It multiplies the turn’s Purr by ×${fmx(patX(RUN,o.plan))} now, and by <b>×${fmx(patX(RUN,o.plan)+PATS[o.plan].s*up)}</b> after this.`:`A turn in which ${W.t}. Each level gives +${planPurr(o.plan)} Purr at the end of every turn that fits.`} For the rest of the run.</p><p class="muted">Played ${nw} time${nw===1?'':'s'} this run.</p></div>`,b:`<button class="go" data-pki="${i}">Rehearse this one</button>`};}
     const d=CARD[o.id];return {key:d.id+(o.foil?'*'+o.foil:'')+(o.sn?'#'+o.sn:''),mods:[o],h:`<div class="info"><div class="ih"><b>${d.name}</b><span class="muted">${d.type==='cat'?FAM[d.tribe].n:cap(d.type)} · ${R[d.r].n} · ${d.cost} Energy</span></div>${o.fit?'<p><span class="fit">Suggested</span></p>':''}${modLines([o]).map(l=>`<p>${l}</p>`).join('')}<p>${d.type==='cat'?`<b>${d.kn}.</b> `:''}${d.kt}</p></div>`,b:`<button class="go" data-pki="${i}">Keep this one</button>`};}
   if(t==='svc'&&SVC[v]){const S=SVC[v];return {zi:'svc:'+v,h:`<div class="info"><div class="ih"><b>${S.n}</b><span class="muted">Service</span></div><p>${S.d()}</p></div>`,b:`<button class="go" data-act="${v}" ${S.ok()?'':'disabled'}>${S.b} · ${S.free?'free':svcPay(S)}</button>`};}
@@ -7301,7 +7301,7 @@ function packsHTML(){return sgrp('pack','Packs',(RUN.packs||[]).map((p,i)=>tileW
 // An opened pack: what was inside. Keep one, or none.
 function packView(){const o=RUN.open,P=PACKS[o.t],full=legFull(RUN);
   const text=`<b>Keep one.</b> Tap to read it, then “Keep this one”, or drag it to the box in the middle.${o.t==='train'||o.t==='reh'?' The one you keep goes up '+(o.up>1?'three levels':'one level')+' for the rest of the run.':''}${o.t==='leg'&&full?' Your row is full: to keep one of these, first let one of yours go (tap it). Or keep none.':''}${o.items.some(x=>x.lost)?` <b>The Lost Chapter is in this pack.</b>${o.t!=='leg'&&full?' Your row is full: to take it, first let one of yours go (tap it).':''}`:''}`;
-  const items=o.items.map((it,i)=>it.lost?tileWrap(lostTile(i),''):it.leg?tileWrap(legTile(it.leg,'pki:'+i),''):it.train?tileWrap(`<button class="tile train mtl ocx" data-pop="pki:${i}" data-zi="train:${it.train}" aria-label="Train the ${FAM[it.train].n} family">${SHOP.trainItem(it.train,((RUN.train||{})[it.train]||0)+1)}</button>`,''):it.plan?tileWrap(`<button class="tile mtl ocx plan" data-pop="pki:${i}" aria-label="Rehearse ${PLANS[it.plan].n}">${SHOP.planItem(it.plan,planL(RUN,it.plan)+(o.up||1))}</button>`,''):tileWrap(miniHTML(CARD[it.id],{foil:it.foil,h:it,hand:true,cost:CARD[it.id].cost,attr:`data-pop="pki:${i}"`}),'',it.fit?'<span class="fit">Suggested</span>':'')).join('');
+  const items=o.items.map((it,i)=>it.lost?tileWrap(lostTile(i),''):it.leg?tileWrap(legTile(it.leg,'pki:'+i),''):it.train?tileWrap(`<button class="tile train mtl ocx" data-pop="pki:${i}" data-zi="train:${it.train}" aria-label="Train the ${FAM[it.train].n} family">${SHOP.trainItem(it.train,((RUN.train||{})[it.train]||0)+(o.up||1))}</button>`,''):it.plan?tileWrap(`<button class="tile mtl ocx plan" data-pop="pki:${i}" aria-label="Rehearse ${PLANS[it.plan].n}">${SHOP.planItem(it.plan,planL(RUN,it.plan)+(o.up||1))}</button>`,''):tileWrap(miniHTML(CARD[it.id],{foil:it.foil,h:it,hand:true,cost:CARD[it.id].cost,attr:`data-pop="pki:${i}"`}),'',it.fit?'<span class="fit">Suggested</span>':'')).join('');
   return SHOP.packPage(o,(o.free?'Free ':'')+P.n,text,o.t==='leg'||o.items.some(x=>x.lost)?myLegHTML():'',items,dropBoxHTML()+(ui.ovl==='deck'?overlay():popHTML()));}
 // After a win, before the shop: what you scored and where each treat came from.
 function summaryView(){const w=RUN.won1,dots=n=>n>6?pks(n):`<span class="pkds" aria-label="${pkw(n)}">${'<i class="pkd"></i>'.repeat(Math.max(0,n))}</span>`;
